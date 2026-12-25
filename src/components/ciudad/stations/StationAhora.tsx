@@ -1,5 +1,5 @@
 import type { Experience, PersonalInfo } from "~/lib/contentful";
-import { PANEL } from "./panel";
+import { BODY, HEADING, PANEL } from "./panel";
 import { RoleCard } from "./RoleCard";
 
 /** Station 01: the current role in full, then the About copy. */
@@ -14,15 +14,10 @@ export const StationAhora = ({
     {role ? <RoleCard experience={role} /> : null}
 
     <div className={PANEL}>
-      <h3 className="font-mono text-lg font-semibold text-text-primary">
-        About Me
-      </h3>
+      <h3 className={HEADING}>About Me</h3>
       <div className="mt-4 space-y-4">
         {personal.bio.map((paragraph) => (
-          <p
-            key={paragraph}
-            className="text-base leading-relaxed text-text-secondary"
-          >
+          <p key={paragraph} className={BODY}>
             {paragraph}
           </p>
         ))}
@@ -35,7 +30,9 @@ export const StationAhora = ({
                 aria-hidden="true"
                 className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
               />
-              <span className="text-sm text-text-secondary">{item}</span>
+              <span className="text-sm text-text-secondary lg:text-base">
+                {item}
+              </span>
             </li>
           ))}
         </ul>

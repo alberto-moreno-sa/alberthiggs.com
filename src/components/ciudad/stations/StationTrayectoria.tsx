@@ -1,5 +1,5 @@
 import type { Experience, SkillCategory } from "~/lib/contentful";
-import { PANEL, SUBHEAD } from "./panel";
+import { HEADING, ITEM, META, PANEL, SUBHEAD } from "./panel";
 import { RoleCard } from "./RoleCard";
 
 /** Station 02: every earlier role, then education, then the skill map. */
@@ -28,23 +28,21 @@ export const StationTrayectoria = ({
     {education ? (
       <div className={PANEL}>
         <h3 className={SUBHEAD}>Education</h3>
-        <p className="text-sm text-text-secondary">{education}</p>
+        <p className={ITEM}>{education}</p>
       </div>
     ) : null}
 
     {skills.length > 0 ? (
       <div className={PANEL}>
-        <h3 className="font-mono text-lg font-semibold text-text-primary">
-          Skills
-        </h3>
+        <h3 className={HEADING}>Skills</h3>
         <div className="mt-4 space-y-5">
           {skills.map((category) => (
             <div key={category.title}>
               <div className="mb-2 flex items-baseline justify-between">
-                <h4 className="font-mono text-sm font-semibold text-text-primary">
+                <h4 className="font-mono text-sm font-semibold text-text-primary lg:text-base">
                   {category.title}
                 </h4>
-                <span className="font-mono text-xs text-text-muted">
+                <span className={`font-mono text-text-muted ${META}`}>
                   {category.skills.length}
                 </span>
               </div>
@@ -52,7 +50,7 @@ export const StationTrayectoria = ({
                 {category.skills.map((skill) => (
                   <li
                     key={skill}
-                    className="rounded-lg border border-border/30 bg-surface/60 px-3 py-1.5 text-xs font-medium text-text-secondary"
+                    className={`rounded-lg border border-border/30 bg-surface/60 px-3 py-1.5 font-medium text-text-secondary ${META}`}
                   >
                     {skill}
                   </li>

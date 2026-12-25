@@ -188,6 +188,66 @@ body {
   background-size: 24px 24px;
 }
 
+/* ── /lab/ciudad ──
+   One set of measures for the page, read by the layout (CONTAINER and the
+   column caps in components/ciudad) and by the stage veil below, so the
+   opaque part of the veil always ends where the text does.
+   - container: the page is centred and capped at 100rem, so on a 2000 px
+     screen the copy starts ~260 px in instead of 64; up to 1600 px it is the
+     viewport and nothing moves.
+   - gutter: the horizontal padding, matching px-6 / sm:px-10 / lg:px-16.
+   - column: the text column, 40rem, 44rem from xl, 50rem from 2xl. */
+.ciudad {
+  --ciudad-container: 100rem;
+  --ciudad-gutter: 1.5rem;
+  --ciudad-column: 40rem;
+}
+@media (min-width: 40rem) {
+  .ciudad {
+    --ciudad-gutter: 2.5rem;
+  }
+}
+@media (min-width: 64rem) {
+  .ciudad {
+    --ciudad-gutter: 4rem;
+  }
+}
+@media (min-width: 80rem) {
+  .ciudad {
+    --ciudad-column: 44rem;
+  }
+}
+@media (min-width: 96rem) {
+  .ciudad {
+    --ciudad-column: 50rem;
+  }
+}
+
+/* Below lg the copy and the city share the width: a light scrim calms the
+   wire and each block of text brings its own band (BAND in stations/panel.ts).
+   From lg up the veil is opaque from the left edge to the end of the text
+   column — container margin + gutter + column — and clear 10rem later, so the
+   city stays whole beyond the text at 1024, 1440, 1920 and 2560 alike. The
+   `50%` is the gradient box, i.e. the viewport, so `max(50% - container/2, 0)`
+   is the container's margin. */
+.ciudad-veil {
+  background: rgb(5 7 10 / 0.5);
+}
+@media (min-width: 64rem) {
+  .ciudad-veil {
+    --ciudad-veil-edge: calc(
+      max(50% - var(--ciudad-container) / 2, 0px) + var(--ciudad-gutter) +
+        var(--ciudad-column) + 0.5rem
+    );
+    background: linear-gradient(
+      90deg,
+      #05070a 0,
+      #05070a var(--ciudad-veil-edge),
+      rgb(5 7 10 / 0) calc(var(--ciudad-veil-edge) + 10rem)
+    );
+  }
+}
+
 /* ── Nav Link ── */
 .nav-link {
   position: relative;

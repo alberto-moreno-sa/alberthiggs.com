@@ -25,7 +25,7 @@ import { StationAhora } from "./stations/StationAhora";
 import { StationContacto } from "./stations/StationContacto";
 import { StationProyectos } from "./stations/StationProyectos";
 import { StationTrayectoria } from "./stations/StationTrayectoria";
-import { BAND } from "./stations/panel";
+import { BAND, CONTAINER } from "./stations/panel";
 import { useScrollDrive } from "./useScrollDrive";
 
 const route = getRouteApi("/lab/ciudad");
@@ -71,7 +71,8 @@ class StageBoundary extends Component<
  * "La ciudad medida" — the hero prototype.
  *
  * Layered: a fixed stage behind everything (the canvas, or nothing), a fixed
- * legibility gradient on the left, the HUD, then the scrolling copy on top.
+ * legibility veil over the text column, the HUD, then the scrolling copy on
+ * top, centred in a 100rem container (CONTAINER in stations/panel.ts).
  * The copy and the coordinates card are server-rendered; the canvas mounts on
  * the client only when motion is allowed and WebGL exists, and the card fades
  * out once the first tile has painted.
@@ -115,7 +116,7 @@ export const CiudadHero = () => {
   useEffect(() => () => ciudadStore.resetAll(), []);
 
   return (
-    <div className="relative min-h-screen bg-[#05070a] text-text-primary">
+    <div className="ciudad relative min-h-screen bg-[#05070a] text-text-primary">
       {/* Stage */}
       <div
         className={cn("fixed inset-0 z-0", !live && "dot-grid")}
@@ -133,15 +134,16 @@ export const CiudadHero = () => {
             </Suspense>
           </StageBoundary>
         ) : null}
-        {/* Legibility. From lg up: opaque over the text column — the wider
-            of 45 % and 36rem, which is the column's padding plus its max-w-xl
-            copy, or the h1 at 1024 — then fading to clear by 68 % (47rem at
-            1024), so the city stays whole on the right. Below lg the copy and
-            the city share the width: a light scrim calms the wire, and every
-            block of text brings its own band (BAND in stations/panel.ts). */}
+        {/* Legibility. From lg up: opaque from the left edge to where the
+            text column ends — container margin, gutter and column, all read
+            from the same CSS variables the layout uses — then fading to clear
+            over 10rem, so the city stays whole beyond the text at any width.
+            Below lg the copy and the city share the width: a light scrim calms
+            the wire, and every block of text brings its own band (BAND in
+            stations/panel.ts). The gradient lives in styles.css. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[#05070a]/50 lg:bg-[linear-gradient(90deg,#05070a_0,#05070a_max(45%,36rem),rgba(5,7,10,0)_max(68%,47rem))]"
+          className="ciudad-veil pointer-events-none absolute inset-0"
         />
       </div>
 
@@ -157,81 +159,86 @@ export const CiudadHero = () => {
       <main id="main-content" className="relative z-10">
         <section
           aria-labelledby="hero-name"
-          className="flex min-h-screen items-center px-6 pb-24 pt-28 sm:px-10 lg:px-16"
+          className="flex min-h-screen items-center pb-24 pt-28"
         >
-          {/* Left-aligned, not centred: the copy then starts at the same
-              64 px as the stations and ends inside the opaque part of the
-              stage gradient. */}
-          <div className="grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
-            <div className={cn(BAND, "max-lg:py-8")}>
-              <span className="section-label" lang="es">
-                // la ciudad medida
-              </span>
-              <h1
-                id="hero-name"
-                className="mt-4 font-mono text-5xl font-bold leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl"
+          <div className={CONTAINER}>
+            {/* Starts at the container's left edge, like the stations, so the
+              copy ends inside the opaque part of the stage veil. The grid is
+              as wide as the column plus the card's track, so in the fallback
+              the card sits next to the copy rather than at the far right. */}
+            <div className="grid w-full max-w-[calc(var(--ciudad-column)_+_29rem)] grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+              <div
+                className={cn(BAND, "max-lg:py-8 lg:max-w-(--ciudad-column)")}
               >
-                {firstName}
-                <br />
-                <span className="text-accent">{lastName}</span>
-              </h1>
-              <p className="mt-6 font-mono text-sm tracking-wide text-accent/70 sm:text-base">
-                {personal.title}
-              </p>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary md:text-xl">
-                {personal.heroTagline}
-              </p>
+                <span className="section-label" lang="es">
+                  // la ciudad medida
+                </span>
+                <h1
+                  id="hero-name"
+                  className="mt-4 font-mono text-5xl font-bold leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl 2xl:text-9xl"
+                >
+                  {firstName}
+                  <br />
+                  <span className="text-accent">{lastName}</span>
+                </h1>
+                <p className="mt-6 font-mono text-sm tracking-wide text-accent/70 sm:text-base 2xl:text-lg">
+                  {personal.title}
+                </p>
+                <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary md:text-xl lg:max-w-none 2xl:text-2xl">
+                  {personal.heroTagline}
+                </p>
 
-              <dl
-                className="mt-10 grid max-w-md divide-x divide-border"
-                style={{
-                  gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))`,
-                }}
-              >
-                {stats.map((s, i) => (
-                  <div
-                    key={s.label}
-                    className={cn("pr-4 sm:pr-6", i > 0 && "pl-4 sm:pl-6")}
+                <dl
+                  className="mt-10 grid max-w-md divide-x divide-border 2xl:max-w-lg"
+                  style={{
+                    gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))`,
+                  }}
+                >
+                  {stats.map((s, i) => (
+                    <div
+                      key={s.label}
+                      className={cn("pr-4 sm:pr-6", i > 0 && "pl-4 sm:pl-6")}
+                    >
+                      <dt className="mb-1 font-mono text-2xl font-bold text-accent sm:text-3xl 2xl:text-4xl">
+                        {s.value}
+                      </dt>
+                      <dd className="text-balance font-mono text-[10px] uppercase tracking-wider text-text-muted sm:text-xs 2xl:text-[13px]">
+                        {s.label}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+                  <a
+                    href="#ahora"
+                    lang="es"
+                    className="group whitespace-nowrap rounded-lg border border-accent px-8 py-3.5 text-center font-mono text-sm text-accent transition-all duration-300 hover:bg-accent hover:text-bg 2xl:text-base"
                   >
-                    <dt className="mb-1 font-mono text-2xl font-bold text-accent sm:text-3xl">
-                      {s.value}
-                    </dt>
-                    <dd className="text-balance font-mono text-[10px] uppercase tracking-wider text-text-muted sm:text-xs">
-                      {s.label}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-
-              <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-                <a
-                  href="#ahora"
-                  lang="es"
-                  className="group whitespace-nowrap rounded-lg border border-accent px-8 py-3.5 text-center font-mono text-sm text-accent transition-all duration-300 hover:bg-accent hover:text-bg"
-                >
-                  Recorrer la ciudad
-                  <span className="ml-2 inline-block transition-transform duration-300 group-hover:translate-y-1">
-                    ↓
-                  </span>
-                </a>
-                <Link
-                  to="/lab/survey"
-                  className="whitespace-nowrap rounded-lg border border-border px-8 py-3.5 text-center font-mono text-sm text-text-secondary transition-all duration-300 hover:border-accent hover:text-accent"
-                >
-                  Open the full viewer →
-                </Link>
+                    Recorrer la ciudad
+                    <span className="ml-2 inline-block transition-transform duration-300 group-hover:translate-y-1">
+                      ↓
+                    </span>
+                  </a>
+                  <Link
+                    to="/lab/survey"
+                    className="whitespace-nowrap rounded-lg border border-border px-8 py-3.5 text-center font-mono text-sm text-text-secondary transition-all duration-300 hover:border-accent hover:text-accent 2xl:text-base"
+                  >
+                    Open the full viewer →
+                  </Link>
+                </div>
               </div>
-            </div>
 
-            <div className="flex justify-center lg:justify-end">
-              <CoordinatesCard
-                name={personal.name}
-                role={personal.title}
-                className={cn(
-                  showCard ? "opacity-100" : "opacity-0",
-                  cardHidden && "invisible",
-                )}
-              />
+              <div className="flex justify-center lg:justify-end">
+                <CoordinatesCard
+                  name={personal.name}
+                  role={personal.title}
+                  className={cn(
+                    showCard ? "opacity-100" : "opacity-0",
+                    cardHidden && "invisible",
+                  )}
+                />
+              </div>
             </div>
           </div>
         </section>
@@ -256,21 +263,23 @@ export const CiudadHero = () => {
           />
         </StationSection>
 
-        <footer className="px-6 pb-10 pt-4 sm:px-10 lg:px-16">
-          <p
-            className={cn(
-              BAND,
-              "max-w-[40rem] font-mono text-[11px] leading-relaxed text-text-muted max-lg:py-4",
-            )}
-          >
-            Elevation data —{" "}
-            <span lang="es">
-              Fuente: INEGI, Modelos Digitales de Elevación de alta resolución
-              LiDAR 1.5 m
-            </span>
-            , sheets E14A39 B1–B4, 2020 edition. Building footprints © Overture
-            Maps Foundation / © OpenStreetMap contributors (ODbL).
-          </p>
+        <footer className="pb-10 pt-4">
+          <div className={CONTAINER}>
+            <p
+              className={cn(
+                BAND,
+                "font-mono text-[11px] leading-relaxed text-text-muted max-lg:py-4 lg:max-w-(--ciudad-column) 2xl:text-xs",
+              )}
+            >
+              Elevation data —{" "}
+              <span lang="es">
+                Fuente: INEGI, Modelos Digitales de Elevación de alta resolución
+                LiDAR 1.5 m
+              </span>
+              , sheets E14A39 B1–B4, 2020 edition. Building footprints ©
+              Overture Maps Foundation / © OpenStreetMap contributors (ODbL).
+            </p>
+          </div>
         </footer>
       </main>
     </div>

@@ -1,7 +1,7 @@
 import type { ResolvedProject } from "~/lib/contentful";
 import { Pill } from "~/components/ui/Pill";
 import { ExternalLinkIcon, GitHubIcon } from "~/components/ui/icons";
-import { EXTERNAL, PANEL, SUBHEAD } from "./panel";
+import { CHIP, EXTERNAL, HEADING, ITEM, META, PANEL, SUBHEAD } from "./panel";
 
 const Links = ({ project: p }: { project: ResolvedProject }) => (
   <div className="flex shrink-0 items-center gap-3">
@@ -41,20 +41,24 @@ const FeaturedCard = ({
       <div className="flex flex-wrap items-center gap-2">
         {flyover ? (
           <span lang="es">
-            <Pill tone="accent-strong">La ciudad de arriba</Pill>
+            <Pill tone="accent-strong" className={CHIP}>
+              La ciudad de arriba
+            </Pill>
           </span>
         ) : null}
-        {p.featured ? <Pill tone="accent-strong">Featured</Pill> : null}
-        <Pill>{p.category}</Pill>
+        {p.featured ? (
+          <Pill tone="accent-strong" className={CHIP}>
+            Featured
+          </Pill>
+        ) : null}
+        <Pill className={CHIP}>{p.category}</Pill>
       </div>
       <Links project={p} />
     </div>
-    <h3 className="mt-4 font-mono text-xl font-bold text-text-primary">
+    <h3 className="mt-4 font-mono text-xl font-bold text-text-primary lg:text-2xl">
       {p.name}
     </h3>
-    <p className="mt-3 text-sm leading-relaxed text-text-secondary">
-      {p.longDescription}
-    </p>
+    <p className={`mt-3 ${ITEM}`}>{p.longDescription}</p>
     {p.highlights.length > 0 ? (
       <ul className="mt-4 space-y-2">
         {p.highlights.map((h) => (
@@ -63,7 +67,7 @@ const FeaturedCard = ({
               aria-hidden="true"
               className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
             />
-            <span className="text-xs text-text-muted">{h}</span>
+            <span className={`text-text-muted ${META}`}>{h}</span>
           </li>
         ))}
       </ul>
@@ -72,7 +76,9 @@ const FeaturedCard = ({
     <ul className="flex flex-wrap gap-2">
       {p.technologies.map((tech) => (
         <li key={tech}>
-          <Pill tone="accent">{tech}</Pill>
+          <Pill tone="accent" className={CHIP}>
+            {tech}
+          </Pill>
         </li>
       ))}
     </ul>
@@ -94,18 +100,18 @@ export const StationProyectos = ({
 
     {more.length > 0 ? (
       <div className={PANEL}>
-        <h3 className="font-mono text-lg font-semibold text-text-primary">
-          More Projects
-        </h3>
+        <h3 className={HEADING}>More Projects</h3>
         <ul className="mt-4 divide-y divide-border/40">
           {more.map((p) => (
             <li key={p.slug} className="py-4 first:pt-0 last:pb-0">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <h4 className="font-mono text-sm font-semibold text-text-primary">
+                  <h4 className="font-mono text-sm font-semibold text-text-primary lg:text-base">
                     {p.name}
                   </h4>
-                  <p className="mt-1 text-xs leading-relaxed text-text-secondary">
+                  <p
+                    className={`mt-1 leading-relaxed text-text-secondary ${META}`}
+                  >
                     {p.shortDescription}
                   </p>
                 </div>
@@ -114,7 +120,7 @@ export const StationProyectos = ({
               <ul className="mt-2 flex flex-wrap gap-1.5">
                 {p.technologies.map((tech) => (
                   <li key={tech}>
-                    <Pill>{tech}</Pill>
+                    <Pill className={CHIP}>{tech}</Pill>
                   </li>
                 ))}
               </ul>
