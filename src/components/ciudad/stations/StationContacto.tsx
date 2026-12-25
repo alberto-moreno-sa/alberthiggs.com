@@ -36,12 +36,13 @@ const Quote = ({ t }: { t: Testimonial }) => {
       </div>
     </>
   );
+  const shell = "group block border-t border-white/10 pt-6";
   return t.linkedInUrl ? (
-    <a href={t.linkedInUrl} {...EXTERNAL} className={`group block ${PANEL}`}>
+    <a href={t.linkedInUrl} {...EXTERNAL} className={shell}>
       {body}
     </a>
   ) : (
-    <div className={PANEL}>{body}</div>
+    <div className={shell}>{body}</div>
   );
 };
 
@@ -93,7 +94,7 @@ export const StationContacto = ({
     </div>
 
     {testimonials.length > 0 ? (
-      <div className="space-y-4">
+      <div className={`${PANEL} space-y-6`}>
         <h3 className="font-mono text-lg font-semibold text-text-primary">
           Testimonials
         </h3>

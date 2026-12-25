@@ -35,7 +35,7 @@ export const Hud = () => {
     <aside
       lang="es"
       aria-label="Datos del corredor"
-      className="pointer-events-none fixed right-4 top-4 z-20 max-w-[min(92vw,36rem)] text-right font-mono text-[9px] uppercase leading-relaxed tracking-[0.1em] text-accent/80 sm:right-6 sm:top-6 sm:text-[11px] sm:tracking-[0.14em]"
+      className="pointer-events-none fixed right-4 top-12 z-20 max-w-[min(92vw,36rem)] text-right font-mono text-[9px] uppercase leading-relaxed tracking-[0.1em] text-accent/80 sm:right-6 sm:top-6 sm:text-[11px] sm:tracking-[0.14em]"
     >
       {HUD_LINES.map((line) => (
         <p key={line}>{line}</p>

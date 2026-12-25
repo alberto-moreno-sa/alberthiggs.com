@@ -25,6 +25,7 @@ import { StationAhora } from "./stations/StationAhora";
 import { StationContacto } from "./stations/StationContacto";
 import { StationProyectos } from "./stations/StationProyectos";
 import { StationTrayectoria } from "./stations/StationTrayectoria";
+import { BAND } from "./stations/panel";
 import { useScrollDrive } from "./useScrollDrive";
 
 const route = getRouteApi("/lab/ciudad");
@@ -132,12 +133,15 @@ export const CiudadHero = () => {
             </Suspense>
           </StageBoundary>
         ) : null}
-        {/* Legibility: solid on the left where the copy sits, clear on the
-            right where the city is. On phones the copy covers the whole width,
-            so it becomes a plain scrim. */}
+        {/* Legibility. From lg up: opaque over the text column — the wider
+            of 45 % and 36rem, which is the column's padding plus its max-w-xl
+            copy, or the h1 at 1024 — then fading to clear by 68 % (47rem at
+            1024), so the city stays whole on the right. Below lg the copy and
+            the city share the width: a light scrim calms the wire, and every
+            block of text brings its own band (BAND in stations/panel.ts). */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[#05070a]/60 lg:bg-[linear-gradient(90deg,#05070a_0%,#05070a_30%,rgba(5,7,10,0.72)_52%,rgba(5,7,10,0)_76%)]"
+          className="pointer-events-none absolute inset-0 bg-[#05070a]/50 lg:bg-[linear-gradient(90deg,#05070a_0,#05070a_max(45%,36rem),rgba(5,7,10,0)_max(68%,47rem))]"
         />
       </div>
 
@@ -145,7 +149,7 @@ export const CiudadHero = () => {
 
       <Link
         to="/"
-        className="fixed left-4 top-4 z-20 rounded border border-white/10 bg-black/50 px-3 py-1.5 font-mono text-xs text-white/70 backdrop-blur transition hover:text-white sm:left-6 sm:top-6"
+        className="fixed left-4 top-4 z-20 rounded border border-white/10 bg-[#05070a]/85 px-3 py-1.5 font-mono text-xs text-white/70 transition hover:text-white sm:left-6 sm:top-6"
       >
         ← back
       </Link>
@@ -155,8 +159,11 @@ export const CiudadHero = () => {
           aria-labelledby="hero-name"
           className="flex min-h-screen items-center px-6 pb-24 pt-28 sm:px-10 lg:px-16"
         >
-          <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
-            <div>
+          {/* Left-aligned, not centred: the copy then starts at the same
+              64 px as the stations and ends inside the opaque part of the
+              stage gradient. */}
+          <div className="grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+            <div className={cn(BAND, "max-lg:py-8")}>
               <span className="section-label" lang="es">
                 // la ciudad medida
               </span>
@@ -249,14 +256,21 @@ export const CiudadHero = () => {
           />
         </StationSection>
 
-        <footer className="px-6 pb-10 pt-4 font-mono text-[11px] leading-relaxed text-text-muted sm:px-10 lg:px-16">
-          Elevation data —{" "}
-          <span lang="es">
-            Fuente: INEGI, Modelos Digitales de Elevación de alta resolución
-            LiDAR 1.5 m
-          </span>
-          , sheets E14A39 B1–B4, 2020 edition. Building footprints © Overture
-          Maps Foundation / © OpenStreetMap contributors (ODbL).
+        <footer className="px-6 pb-10 pt-4 sm:px-10 lg:px-16">
+          <p
+            className={cn(
+              BAND,
+              "max-w-[40rem] font-mono text-[11px] leading-relaxed text-text-muted max-lg:py-4",
+            )}
+          >
+            Elevation data —{" "}
+            <span lang="es">
+              Fuente: INEGI, Modelos Digitales de Elevación de alta resolución
+              LiDAR 1.5 m
+            </span>
+            , sheets E14A39 B1–B4, 2020 edition. Building footprints © Overture
+            Maps Foundation / © OpenStreetMap contributors (ODbL).
+          </p>
         </footer>
       </main>
     </div>
