@@ -9,8 +9,16 @@ import { HERO_COORDS, formatCoords, heroPoint } from "./geojson";
  * no WebGL; and shown briefly before the canvas paints, where it dissolves into
  * the measured city behind it.
  */
-export const CoordinatesCard = ({ className = "" }: { className?: string }) => {
-  const point = heroPoint();
+export const CoordinatesCard = ({
+  name,
+  role,
+  className = "",
+}: {
+  name: string;
+  role: string;
+  className?: string;
+}) => {
+  const point = heroPoint({ name, role });
   const { properties: p } = point;
 
   return (

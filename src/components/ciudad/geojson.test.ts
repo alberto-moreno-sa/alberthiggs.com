@@ -22,6 +22,13 @@ describe("heroPoint", () => {
     });
   });
 
+  it("takes the name and role the loader returned", () => {
+    const { properties } = heroPoint({ name: "A. M.", role: "Engineer" });
+    expect(properties.name).toBe("A. M.");
+    expect(properties.role).toBe("Engineer");
+    expect(properties.buildings_measured).toBe(12414);
+  });
+
   it("round-trips through JSON unchanged", () => {
     const f = heroPoint();
     expect(JSON.parse(JSON.stringify(f))).toEqual(f);

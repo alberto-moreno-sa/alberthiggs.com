@@ -6,16 +6,28 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, getRouteApi } from "@tanstack/react-router";
 import { usePrefersReducedMotion } from "~/hooks/usePrefersReducedMotion";
 import { useWebGL } from "~/hooks/useWebGL";
 import { cn } from "~/lib/cn";
 import { ciudadStore, useLoadState } from "./ciudadStore";
 import { CoordinatesCard } from "./CoordinatesCard";
-import { HERO, STATIONS } from "./copy";
+import { STATIONS } from "./copy";
 import { Hud } from "./Hud";
+import {
+  currentRole,
+  heroStats,
+  orderProjects,
+  pastRoles,
+} from "./stationContent";
 import { StationSection } from "./StationSection";
+import { StationAhora } from "./stations/StationAhora";
+import { StationContacto } from "./stations/StationContacto";
+import { StationProyectos } from "./stations/StationProyectos";
+import { StationTrayectoria } from "./stations/StationTrayectoria";
 import { useScrollDrive } from "./useScrollDrive";
+
+const route = getRouteApi("/lab/ciudad");
 
 // three.js only ever reaches the browser, and only when it will be drawn.
 const CityCanvas = lazy(() => import("./CityCanvas"));
@@ -62,8 +74,19 @@ class StageBoundary extends Component<
  * The copy and the coordinates card are server-rendered; the canvas mounts on
  * the client only when motion is allowed and WebGL exists, and the card fades
  * out once the first tile has painted.
+ *
+ * Every word about Alberto comes from the route loader: the same CMS data the
+ * home renders, dealt out to the four stations by `stationContent`.
  */
 export const CiudadHero = () => {
+  const data = route.useLoaderData();
+  const { personal } = data;
+  const [firstName, ...rest] = personal.name.split(" ");
+  const lastName = rest.join(" ");
+  const stats = heroStats(personal);
+  const role = currentRole(data.experience);
+  const projects = orderProjects(data.projects);
+
   const mounted = useMounted();
   const reducedMotion = usePrefersReducedMotion();
   const webgl = useWebGL();
@@ -141,19 +164,24 @@ export const CiudadHero = () => {
                 id="hero-name"
                 className="mt-4 font-mono text-5xl font-bold leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl"
               >
-                {HERO.firstName}
+                {firstName}
                 <br />
-                <span className="text-accent">{HERO.lastName}</span>
+                <span className="text-accent">{lastName}</span>
               </h1>
               <p className="mt-6 font-mono text-sm tracking-wide text-accent/70 sm:text-base">
-                {HERO.role}
+                {personal.title}
               </p>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary md:text-xl">
-                {HERO.tagline}
+                {personal.heroTagline}
               </p>
 
-              <dl className="mt-10 grid max-w-md grid-cols-3 divide-x divide-border">
-                {HERO.stats.map((s, i) => (
+              <dl
+                className="mt-10 grid max-w-md divide-x divide-border"
+                style={{
+                  gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))`,
+                }}
+              >
+                {stats.map((s, i) => (
                   <div
                     key={s.label}
                     className={cn("pr-4 sm:pr-6", i > 0 && "pl-4 sm:pl-6")}
@@ -190,6 +218,8 @@ export const CiudadHero = () => {
 
             <div className="flex justify-center lg:justify-end">
               <CoordinatesCard
+                name={personal.name}
+                role={personal.title}
                 className={cn(
                   showCard ? "opacity-100" : "opacity-0",
                   cardHidden && "invisible",
@@ -199,13 +229,25 @@ export const CiudadHero = () => {
           </div>
         </section>
 
-        {STATIONS.map((station) => (
-          <StationSection
-            key={station.id}
-            station={station}
-            total={STATIONS.length}
+        <StationSection station={STATIONS[0]} total={STATIONS.length}>
+          <StationAhora personal={personal} role={role} />
+        </StationSection>
+        <StationSection station={STATIONS[1]} total={STATIONS.length}>
+          <StationTrayectoria
+            roles={pastRoles(data.experience)}
+            education={personal.education}
+            skills={data.skills}
           />
-        ))}
+        </StationSection>
+        <StationSection station={STATIONS[2]} total={STATIONS.length}>
+          <StationProyectos featured={projects.featured} more={projects.more} />
+        </StationSection>
+        <StationSection station={STATIONS[3]} total={STATIONS.length}>
+          <StationContacto
+            personal={personal}
+            testimonials={data.testimonials}
+          />
+        </StationSection>
 
         <footer className="px-6 pb-10 pt-4 font-mono text-[11px] leading-relaxed text-text-muted sm:px-10 lg:px-16">
           Elevation data —{" "}

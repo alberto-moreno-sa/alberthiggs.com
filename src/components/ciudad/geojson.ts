@@ -23,7 +23,10 @@ export interface HeroPoint {
 /** Paseo de la Reforma at the Ángel de la Independencia. */
 export const HERO_COORDS = { lat: 19.427, lon: -99.1676 } as const;
 
-export const heroPoint = (): HeroPoint => ({
+/** Defaults match the CMS today; the page passes what the loader returned. */
+export const heroPoint = (
+  who: Partial<Pick<HeroPointProperties, "name" | "role">> = {},
+): HeroPoint => ({
   type: "Feature",
   geometry: {
     type: "Point",
@@ -31,8 +34,8 @@ export const heroPoint = (): HeroPoint => ({
     coordinates: [HERO_COORDS.lon, HERO_COORDS.lat],
   },
   properties: {
-    name: "Alberto Moreno",
-    role: "Senior Software Engineer, Design Systems & Applied AI",
+    name: who.name ?? "Alberto Moreno",
+    role: who.role ?? "Senior Software Engineer, Design Systems & Applied AI",
     buildings_measured: 12414,
     city_size_mb: 3.9,
   },

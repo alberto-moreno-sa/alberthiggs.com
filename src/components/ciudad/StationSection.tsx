@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePrefersReducedMotion } from "~/hooks/usePrefersReducedMotion";
 import { cn } from "~/lib/cn";
 import type { Station } from "./copy";
 
 /**
- * One stop along the corridor: a viewport-tall section whose copy slides in
- * when it reaches the middle band of the screen.
+ * One stop along the corridor: a section at least a viewport tall, whose
+ * content slides in when it reaches the middle band of the screen. The panel
+ * is capped at 40rem so the city stays in view beside it on wide screens.
  *
  * Starts visible. The server has no idea where the viewport is, and a section
  * that ships hidden stays hidden for anyone without JavaScript. The observer's
@@ -15,9 +16,11 @@ import type { Station } from "./copy";
 export const StationSection = ({
   station,
   total,
+  children,
 }: {
   station: Station;
   total: number;
+  children: ReactNode;
 }) => {
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = usePrefersReducedMotion();
@@ -30,9 +33,8 @@ export const StationSection = ({
     }
     const el = ref.current;
     if (!el) return;
-    // Sections can be taller than the viewport on phones, so a ratio
-    // threshold could never fire; a shrunken root is what "in the middle
-    // of the screen" actually means.
+    // Sections run taller than the viewport, so a ratio threshold could never
+    // fire; a shrunken root is what "in the middle of the screen" means.
     const observer = new IntersectionObserver(
       ([entry]) => setActive(entry.isIntersecting),
       { threshold: 0, rootMargin: "-22% 0px -22% 0px" },
@@ -53,7 +55,7 @@ export const StationSection = ({
     >
       <div
         className={cn(
-          "w-full max-w-xl transition-all duration-700 ease-out",
+          "w-full max-w-[40rem] transition-all duration-700 ease-out",
           active ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
         )}
       >
@@ -70,18 +72,7 @@ export const StationSection = ({
         >
           {station.title}
         </h2>
-        <p className="mt-4 text-lg leading-relaxed text-text-secondary">
-          {station.body}
-        </p>
-        <div
-          aria-hidden="true"
-          className="mt-8 grid grid-cols-3 gap-3 rounded-lg border border-dashed border-accent/25 p-4 font-mono text-[10px] uppercase tracking-wider text-text-muted"
-        >
-          <div className="h-16 rounded border border-border/60" />
-          <div className="h-16 rounded border border-border/60" />
-          <div className="h-16 rounded border border-border/60" />
-          <span className="col-span-3">content block · to be designed</span>
-        </div>
+        <div className="mt-8 space-y-6">{children}</div>
       </div>
     </section>
   );
