@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as LabCiudadRouteImport } from './routes/lab/ciudad'
 import { Route as LabSurveyRouteImport } from './routes/lab/survey'
 import { Route as AssetTypeSlugRouteImport } from './routes/asset.$type.$slug'
 
@@ -30,6 +31,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LabCiudadRoute = LabCiudadRouteImport.update({
+  id: '/lab/ciudad',
+  path: '/lab/ciudad',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LabSurveyRoute = LabSurveyRouteImport.update({
   id: '/lab/survey',
   path: '/lab/survey',
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/resume': typeof ResumeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/lab/ciudad': typeof LabCiudadRoute
   '/lab/survey': typeof LabSurveyRoute
   '/asset/$type/$slug': typeof AssetTypeSlugRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/resume': typeof ResumeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/lab/ciudad': typeof LabCiudadRoute
   '/lab/survey': typeof LabSurveyRoute
   '/asset/$type/$slug': typeof AssetTypeSlugRoute
 }
@@ -60,6 +68,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/resume': typeof ResumeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/lab/ciudad': typeof LabCiudadRoute
   '/lab/survey': typeof LabSurveyRoute
   '/asset/$type/$slug': typeof AssetTypeSlugRoute
 }
@@ -69,15 +78,23 @@ export interface FileRouteTypes {
     | '/'
     | '/resume'
     | '/sitemap.xml'
+    | '/lab/ciudad'
     | '/lab/survey'
     | '/asset/$type/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/resume' | '/sitemap.xml' | '/lab/survey' | '/asset/$type/$slug'
+  to:
+    | '/'
+    | '/resume'
+    | '/sitemap.xml'
+    | '/lab/ciudad'
+    | '/lab/survey'
+    | '/asset/$type/$slug'
   id:
     | '__root__'
     | '/'
     | '/resume'
     | '/sitemap.xml'
+    | '/lab/ciudad'
     | '/lab/survey'
     | '/asset/$type/$slug'
   fileRoutesById: FileRoutesById
@@ -86,6 +103,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ResumeRoute: typeof ResumeRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  LabCiudadRoute: typeof LabCiudadRoute
   LabSurveyRoute: typeof LabSurveyRoute
   AssetTypeSlugRoute: typeof AssetTypeSlugRoute
 }
@@ -113,6 +131,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lab/ciudad': {
+      id: '/lab/ciudad'
+      path: '/lab/ciudad'
+      fullPath: '/lab/ciudad'
+      preLoaderRoute: typeof LabCiudadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lab/survey': {
       id: '/lab/survey'
       path: '/lab/survey'
@@ -134,6 +159,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ResumeRoute: ResumeRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  LabCiudadRoute: LabCiudadRoute,
   LabSurveyRoute: LabSurveyRoute,
   AssetTypeSlugRoute: AssetTypeSlugRoute,
 }
