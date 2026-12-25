@@ -1,6 +1,22 @@
 import { useEffect } from "react";
 import { ciudadStore } from "./ciudadStore";
-import { scrollProgress } from "./corridor";
+import { TACO_STATION_ID } from "./copy";
+import { HOLD_DRIFT, flightProgress, type Hold } from "./corridor";
+
+/**
+ * The taco's section is a 400vh track with a 100vh pinned viewport, so it is
+ * pinned — and the camera holds — while the section's top is above the
+ * viewport and its bottom still below it. Without JavaScript or under reduced
+ * motion the section is short and there is nothing to hold.
+ */
+const tacoHold = (viewportHeight: number): Hold | null => {
+  const el = document.getElementById(TACO_STATION_ID);
+  if (!el) return null;
+  const rect = el.getBoundingClientRect();
+  const start = rect.top + window.scrollY;
+  const end = start + rect.height - viewportHeight;
+  return end > start ? { start, end, drift: HOLD_DRIFT } : null;
+};
 
 /**
  * Publish document scroll progress to the store, at most once a frame.
@@ -15,8 +31,9 @@ export const useScrollDrive = (): void => {
     const update = () => {
       raf = 0;
       const doc = document.documentElement;
+      const vh = window.innerHeight;
       ciudadStore.setProgress(
-        scrollProgress(window.scrollY, doc.scrollHeight, window.innerHeight),
+        flightProgress(window.scrollY, doc.scrollHeight, vh, tacoHold(vh)),
       );
     };
     const schedule = () => {

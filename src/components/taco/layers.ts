@@ -1,0 +1,82 @@
+/**
+ * taco/layers.ts — The five layers of the taco and the maths that reveals them.
+ *
+ * Shared by the home's TacoBuilder and the /lab/ciudad station, so the
+ * ingredients, their copy and their thresholds live in exactly one place.
+ */
+
+export interface TacoLayer {
+  id: string;
+  name: string;
+  subtitle: string;
+  description: string;
+  /** scroll progress (0–1) at which the layer starts to appear */
+  threshold: number;
+}
+
+export const TACO_LAYERS: readonly TacoLayer[] = [
+  {
+    id: "tortilla",
+    name: "Tortilla",
+    subtitle: "La Base",
+    description:
+      "Every great taco starts with a solid foundation — just like every great product starts with clean architecture and reliable fundamentals.",
+    threshold: 0.0,
+  },
+  {
+    id: "carne",
+    name: "Carne Asada",
+    subtitle: "La Sustancia",
+    description:
+      "The core that brings everything together. Years of frontend engineering, building real products that serve millions of users.",
+    threshold: 0.2,
+  },
+  {
+    id: "cilantro",
+    name: "Cilantro y Cebolla",
+    subtitle: "El Frescor",
+    description:
+      "Fresh perspectives and attention to detail. Design systems, component libraries, and the small touches that elevate the experience.",
+    threshold: 0.4,
+  },
+  {
+    id: "salsa",
+    name: "Salsa Roja",
+    subtitle: "El Sabor",
+    description:
+      "The bold flavor — passion for performance, accessibility, and pushing the boundaries of what's possible on the web.",
+    threshold: 0.6,
+  },
+  {
+    id: "limon",
+    name: "Limón",
+    subtitle: "El Toque Final",
+    description:
+      "The finishing squeeze that ties it all together. Continuous improvement, mentoring, and the drive to make every release better than the last.",
+    threshold: 0.8,
+  },
+];
+
+/** Progress past which the taco counts as built and starts to glow. */
+export const TACO_COMPLETE_AT = 0.95;
+
+/** Each layer fades and settles over this much scroll past its threshold. */
+const REVEAL_SPAN = 0.15;
+
+/** 0 before the layer's threshold, 1 once it has fully arrived. */
+const reveal = (progress: number, threshold: number): number =>
+  progress < threshold ? 0 : Math.min(1, (progress - threshold) / REVEAL_SPAN);
+
+export const layerOpacity = (progress: number, threshold: number): number =>
+  reveal(progress, threshold);
+
+/** Pixels the layer still has to rise: 20 at first, 0 once settled. */
+export const layerTranslateY = (progress: number, threshold: number): number =>
+  20 * (1 - reveal(progress, threshold));
+
+/** Index of the last layer whose threshold the progress has reached. */
+export const activeLayerIndex = (progress: number): number =>
+  TACO_LAYERS.reduce(
+    (acc, layer, i) => (progress >= layer.threshold ? i : acc),
+    0,
+  );

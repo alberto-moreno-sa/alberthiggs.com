@@ -24,6 +24,7 @@ import { StationSection } from "./StationSection";
 import { StationAhora } from "./stations/StationAhora";
 import { StationContacto } from "./stations/StationContacto";
 import { StationProyectos } from "./stations/StationProyectos";
+import { StationTaco } from "./stations/StationTaco";
 import { StationTrayectoria } from "./stations/StationTrayectoria";
 import { BAND, CONTAINER } from "./stations/panel";
 import { useScrollDrive } from "./useScrollDrive";
@@ -78,7 +79,8 @@ class StageBoundary extends Component<
  * out once the first tile has painted.
  *
  * Every word about Alberto comes from the route loader: the same CMS data the
- * home renders, dealt out to the four stations by `stationContent`.
+ * home renders, dealt out to the stations by `stationContent`; the taco's
+ * layers come from `components/taco`, shared with the home.
  */
 export const CiudadHero = () => {
   const data = route.useLoaderData();
@@ -256,7 +258,12 @@ export const CiudadHero = () => {
         <StationSection station={STATIONS[2]} total={STATIONS.length}>
           <StationProyectos featured={projects.featured} more={projects.more} />
         </StationSection>
-        <StationSection station={STATIONS[3]} total={STATIONS.length}>
+        <StationTaco
+          station={STATIONS[3]}
+          total={STATIONS.length}
+          animate={mounted && !reducedMotion}
+        />
+        <StationSection station={STATIONS[4]} total={STATIONS.length}>
           <StationContacto
             personal={personal}
             testimonials={data.testimonials}

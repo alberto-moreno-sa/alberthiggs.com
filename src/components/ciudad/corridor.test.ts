@@ -4,6 +4,7 @@ import {
   type FlightPath,
   cameraPose,
   damp,
+  flightProgress,
   scrollProgress,
   stationAt,
   stationIndex,
@@ -31,6 +32,64 @@ describe("scrollProgress", () => {
 
   it("is zero when nothing can scroll", () => {
     expect(scrollProgress(0, 800, 1000)).toBe(0);
+  });
+});
+
+describe("flightProgress", () => {
+  // 5000 px document, 1000 px viewport: 4000 px of scroll, a 1000 px hold
+  // from 2000 to 3000 that counts for a tenth, so 3100 px "walk" the line.
+  const hold = { start: 2000, end: 3000, drift: 0.1 };
+
+  it("matches scrollProgress without a hold", () => {
+    for (const y of [0, 1234, 4000, 9000]) {
+      expect(flightProgress(y, 5000, 1000)).toBe(scrollProgress(y, 5000, 1000));
+      expect(flightProgress(y, 5000, 1000, null)).toBe(
+        scrollProgress(y, 5000, 1000),
+      );
+    }
+  });
+
+  it("still runs 0 → 1 over the whole document", () => {
+    expect(flightProgress(0, 5000, 1000, hold)).toBe(0);
+    expect(flightProgress(4000, 5000, 1000, hold)).toBe(1);
+    expect(flightProgress(9000, 5000, 1000, hold)).toBe(1);
+  });
+
+  it("creeps through the hold and is continuous at its edges", () => {
+    const before = flightProgress(2000, 5000, 1000, hold);
+    const mid = flightProgress(2500, 5000, 1000, hold);
+    const after = flightProgress(3000, 5000, 1000, hold);
+    expect(before).toBeCloseTo(2000 / 3100, 9);
+    expect(mid).toBeCloseTo(2050 / 3100, 9);
+    expect(after).toBeCloseTo(2100 / 3100, 9);
+    // A tenth of the motion for the same scroll.
+    expect(after - before).toBeCloseTo((before - 0) / 2 / 10, 9);
+    expect(flightProgress(1999, 5000, 1000, hold)).toBeLessThan(before);
+    expect(flightProgress(3001, 5000, 1000, hold)).toBeGreaterThan(after);
+  });
+
+  it("is stretched after the hold so nothing is lost", () => {
+    // 3000 → 4000 covers the remaining 1000 of the 3100 walked.
+    expect(flightProgress(3500, 5000, 1000, hold)).toBeCloseTo(2600 / 3100, 9);
+  });
+
+  it("ignores an empty or inverted hold, and clamps one past the end", () => {
+    expect(
+      flightProgress(1000, 5000, 1000, { start: 3000, end: 2000, drift: 0.1 }),
+    ).toBe(0.25);
+    expect(
+      flightProgress(1000, 5000, 1000, { start: 2000, end: 2000, drift: 0.1 }),
+    ).toBe(0.25);
+    expect(
+      flightProgress(4000, 5000, 1000, { start: 3500, end: 9000, drift: 0 }),
+    ).toBe(1);
+  });
+
+  it("freezes the camera entirely at drift 0", () => {
+    const frozen = { ...hold, drift: 0 };
+    expect(flightProgress(2000, 5000, 1000, frozen)).toBe(
+      flightProgress(3000, 5000, 1000, frozen),
+    );
   });
 });
 

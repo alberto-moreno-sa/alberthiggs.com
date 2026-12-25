@@ -19,10 +19,14 @@ export interface Station {
   title: string;
 }
 
-/** The four stops along the corridor. */
+/** The id of the taco's station: its section is also where the camera holds. */
+export const TACO_STATION_ID = "taco";
+
+/** The five stops along the corridor, in page order. */
 export const STATIONS: readonly Station[] = [
   { id: "ahora", index: "01", label: "Ahora", title: "Now" },
   { id: "trayectoria", index: "02", label: "Trayectoria", title: "Trajectory" },
   { id: "proyectos", index: "03", label: "Proyectos", title: "Projects" },
-  { id: "contacto", index: "04", label: "Contacto", title: "Get in touch" },
+  { id: TACO_STATION_ID, index: "04", label: "Taco", title: "Build Your Taco" },
+  { id: "contacto", index: "05", label: "Contacto", title: "Get in touch" },
 ];
