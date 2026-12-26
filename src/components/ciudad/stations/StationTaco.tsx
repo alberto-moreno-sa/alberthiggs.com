@@ -87,7 +87,9 @@ export const StationTaco = ({
       {/* From lg the copy takes what the bed leaves: the bed is sized by the
           viewport (42vw, capped by 72vh), justified to the end of the
           container, with a proportional gap, so the pair stays centred as a
-          whole. Below lg they stack, the bed first. */}
+          whole. Below lg they stack, the bed first, as wide as leaves room
+          for the header, the copy and the readout under it: 56 % of the
+          width at 390 × 844, where 66 % ran past the frame. */}
       <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-[clamp(32px,6vw,140px)]">
         <div>
           <StationHeader station={station} total={total} titleId={titleId} />
@@ -111,7 +113,7 @@ export const StationTaco = ({
           progress={p}
           stationIndex={station.index}
           easting={easting}
-          className="max-lg:order-first max-lg:w-[min(66vw,34vh)] max-lg:justify-self-center lg:w-[clamp(300px,min(42vw,72vh),780px)] lg:justify-self-end"
+          className="max-lg:order-first max-lg:w-[min(56vw,34vh)] max-lg:justify-self-center lg:w-[clamp(300px,min(42vw,72vh),780px)] lg:justify-self-end"
         >
           <TacoVisual
             progress={p}
@@ -135,8 +137,10 @@ export const StationTaco = ({
       {animate ? (
         <div ref={trackRef} className="relative h-[400vh]">
           {/* Below lg the frame starts under the HUD instead of centring:
-              centred, a frame taller than the screen would climb into it. */}
-          <div className="sticky top-0 flex h-screen overflow-hidden max-lg:items-start max-lg:pb-6 max-lg:pt-32 lg:items-center lg:py-16">
+              centred, a frame taller than the screen would climb into it.
+              The HUD's last line ends about 130 px down at 390 wide; 160 px
+              of padding keeps the ring at least 24 px clear of it. */}
+          <div className="sticky top-0 flex h-screen overflow-hidden max-lg:items-start max-lg:pb-6 max-lg:pt-40 lg:items-center lg:py-16">
             {content}
           </div>
         </div>

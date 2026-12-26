@@ -8,6 +8,17 @@ const BRIGHT = "#cfeff5";
 const STAGE = "#05070a";
 const TICKS = tickPath();
 
+/*
+ * The corner labels are HTML rather than SVG text so they can have a size of
+ * their own. From lg they scale with the bed — 2.25 % of its width, the 9 of
+ * 400 the drawing used — so nothing changes there. Below lg they hold at
+ * 10–12 px: a ring a third the size would have shrunk them to 6. There they
+ * also hang 8 px past the square on each side, out of the ring's way; the
+ * square itself is never seen, only the ring and the bed inside it.
+ */
+const LABELS =
+  "pointer-events-none absolute inset-y-0 -inset-x-2 font-mono text-[clamp(10px,2.8vw,12px)] uppercase leading-none tracking-[0.1em] text-accent/80 lg:inset-[1.5%] lg:text-[2.25cqw] lg:tracking-[0.133em]";
+
 /**
  * The bed and the ring station 04's taco sits in: a square, viewBox 400.
  *
@@ -40,7 +51,7 @@ export const ScanBed = ({
   const frontier = scanFrontier(progress);
 
   return (
-    <div className={cn("relative aspect-square", className)}>
+    <div className={cn("relative aspect-square @container", className)}>
       <svg
         viewBox="0 0 400 400"
         aria-hidden="true"
@@ -96,24 +107,18 @@ export const ScanBed = ({
             />
           </g>
         ) : null}
-
-        <g
-          className="font-mono uppercase"
-          fontSize="9"
-          letterSpacing="1.2"
-          fill={ACCENT}
-          opacity="0.8"
-        >
-          <text x="6" y="14">{`ESTACIÓN ${stationIndex}`}</text>
-          <text x="394" y="14" textAnchor="end">
-            Ø 140 MM
-          </text>
-          {easting ? <text x="6" y="394">{`E ${easting}`}</text> : null}
-          <text x="394" y="394" textAnchor="end">
-            {`SCAN ${Math.round(progress * 100)} %`}
-          </text>
-        </g>
       </svg>
+
+      <div aria-hidden="true" className={LABELS}>
+        <span className="absolute left-0 top-0">{`ESTACIÓN ${stationIndex}`}</span>
+        <span className="absolute right-0 top-0">Ø 140 MM</span>
+        {easting ? (
+          <span className="absolute bottom-0 left-0">{`E ${easting}`}</span>
+        ) : null}
+        <span className="absolute bottom-0 right-0">
+          {`SCAN ${Math.round(progress * 100)} %`}
+        </span>
+      </div>
 
       <div className="absolute inset-[16%]">{children}</div>
     </div>
