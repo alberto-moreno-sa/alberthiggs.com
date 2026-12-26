@@ -1,38 +1,65 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useScrollProgress } from "~/hooks/useScrollProgress";
 import { cn } from "~/lib/cn";
 import {
   IngredientText,
   type IngredientClasses,
 } from "~/components/taco/IngredientText";
-import { ProgressDots } from "~/components/taco/ProgressDots";
 import { TacoVisual } from "~/components/taco/TacoVisual";
-import { layerOpacity } from "~/components/taco/layers";
+import { DRAWING_VIEW } from "~/components/taco/layers";
+import { ciudadStore, useFlightPath, useStation } from "../ciudadStore";
 import type { Station } from "../copy";
+import { stationAt } from "../corridor";
+import { formatMetres } from "../geojson";
+import { ScanBed } from "../ScanBed";
 import { StationHeader } from "../StationHeader";
+import { focusRamp, readout, tintStyle } from "../tacoScan";
 import { revealClass, useStationReveal } from "../useStationReveal";
-import { BAND, BODY, CONTAINER, META } from "./panel";
+import { BAND, CONTAINER } from "./panel";
 
-/** The home's ingredient copy on this page's type scale. */
+/*
+ * This station's type scales with the viewport from lg, like the title in
+ * StationHeader: labels 11 → 13 px, the ingredient name 22 → 26 → 36, the
+ * body 15 → 19 at 42 characters a line.
+ */
+const LABEL =
+  "font-mono uppercase tracking-[0.14em] text-[11px] lg:text-[clamp(11px,0.65vw,14px)]";
+
 const TEXT: IngredientClasses = {
-  label: `font-mono uppercase tracking-wider text-accent/70 ${META}`,
-  name: "mt-2 font-mono text-2xl font-bold text-text-primary lg:text-3xl 2xl:text-4xl",
-  description: `mt-4 ${BODY}`,
+  label: `${LABEL} text-accent/70`,
+  name: "mt-2 font-mono text-2xl font-bold text-text-primary lg:text-[clamp(22px,1.8vw,36px)] lg:leading-tight",
+  description:
+    "mt-4 max-w-[42ch] text-base leading-relaxed text-text-secondary lg:text-[clamp(15px,0.95vw,20px)]",
+};
+
+/** The HUD's easting for the current station, formatted as it prints it. */
+const useEasting = (): string | null => {
+  const station = useStation();
+  const path = useFlightPath();
+  if (!path) return null;
+  const count = path.stations.length;
+  const [x] = stationAt(station / Math.max(1, count - 1), path.stations);
+  return formatMetres(x);
 };
 
 /**
- * Station 04: the home's taco, built layer by layer over the city.
+ * Station 04: the home's taco, scanned into place over the city.
  *
- * Live (JavaScript, motion allowed): the home's mechanics as they are — a
- * 400vh track with a pinned viewport, `useScrollProgress` turning the scroll
- * into the layers' arrival. The copy sits in the text column, on the veil; the
- * taco on the right, over the city, on a dark halo so the wireframe does not
- * run through the salsa. Meanwhile the camera all but holds (`flightProgress`
- * in corridor.ts), so the taco is the protagonist.
+ * The drawing is the home's TacoVisual as it is — same paths, same colours,
+ * same five layers. What changes is around it and how it arrives: it sits in
+ * a dark bed inside an instrument ring (ScanBed), each layer is drawn left to
+ * right under a scan line, cold and brightening as it materialises
+ * (tintStyle), the city dims while the scanner is on it (focusRamp through
+ * the store, read by CityCanvas) and a readout under the copy counts the
+ * scan. Meanwhile the camera all but holds (`flightProgress` in corridor.ts).
+ *
+ * Live (JavaScript, motion allowed): the home's mechanics — a 400vh track
+ * with a pinned viewport, `useScrollProgress` turning the scroll into the
+ * layers' arrival.
  *
  * Static (server render, no JavaScript, reduced motion): no track and no
- * pin — a section like the others, every layer drawn, every ingredient listed,
- * so the metaphor is never cut to its last line.
+ * pin — a section like the others, the bed and ring drawn, the taco complete,
+ * no scan line, no tint, no readout, every ingredient listed.
  */
 export const StationTaco = ({
   station,
@@ -46,44 +73,53 @@ export const StationTaco = ({
   const sectionRef = useRef<HTMLElement>(null);
   const active = useStationReveal(sectionRef);
   const { ref: trackRef, progress } = useScrollProgress(animate);
+  const easting = useEasting();
   const p = animate ? progress : 1;
   const titleId = `${station.id}-title`;
 
+  useEffect(() => {
+    ciudadStore.setFocus(animate ? focusRamp(progress) : 0);
+  }, [animate, progress]);
+  useEffect(() => () => ciudadStore.setFocus(0), []);
+
   const content = (
     <div className={cn(CONTAINER, revealClass(active))}>
-      <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,var(--ciudad-column))_minmax(0,1fr)] lg:gap-16">
+      {/* From lg the copy takes what the bed leaves: the bed is sized by the
+          viewport (42vw, capped by 72vh), justified to the end of the
+          container, with a proportional gap, so the pair stays centred as a
+          whole. Below lg they stack, the bed first. */}
+      <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-[clamp(32px,6vw,140px)]">
         <div>
           <StationHeader station={station} total={total} titleId={titleId} />
           <div className={cn(BAND, "mt-6 max-lg:py-5 lg:mt-8")}>
             <IngredientText progress={p} showAll={!animate} classes={TEXT} />
             {animate ? (
-              <div className="mt-6">
-                <ProgressDots progress={p} />
-              </div>
+              <p
+                aria-hidden="true"
+                className={cn(
+                  LABEL,
+                  "mt-7 text-text-muted lg:mt-[clamp(28px,3vh,48px)]",
+                )}
+              >
+                {readout(p)}
+              </p>
             ) : null}
           </div>
         </div>
 
-        <div className="flex justify-center lg:justify-end">
-          {/* The wrapper carries the width: the SVG is `w-full`, and a
-              shrink-to-fit wrapper would hand it only its 300 px default. On
-              phones the height is capped so the whole pinned frame fits. */}
-          <div className="relative w-full max-w-[280px] md:max-w-[320px] lg:max-w-[340px] xl:max-w-[400px] 2xl:max-w-[460px]">
-            {/* A halo, not a panel: the taco keeps floating over the city,
-                but the 1 px edges behind it fade out before they reach it.
-                It arrives with the tortilla, so there is no dark hole while
-                the taco has not started. */}
-            <div
-              aria-hidden="true"
-              className="absolute -inset-[24%] rounded-full bg-[radial-gradient(closest-side,#05070a_40%,rgba(5,7,10,0.85)_65%,rgba(5,7,10,0)_100%)]"
-              style={{ opacity: layerOpacity(p, 0) }}
-            />
-            <TacoVisual
-              progress={p}
-              className="relative max-h-[28vh] lg:max-h-none lg:max-w-none"
-            />
-          </div>
-        </div>
+        <ScanBed
+          progress={p}
+          stationIndex={station.index}
+          easting={easting}
+          className="max-lg:order-first max-lg:w-[min(66vw,34vh)] max-lg:justify-self-center lg:w-[clamp(300px,min(42vw,72vh),780px)] lg:justify-self-end"
+        >
+          <TacoVisual
+            progress={p}
+            viewBox={DRAWING_VIEW}
+            layerStyle={tintStyle}
+            className="h-full w-full max-w-none md:max-w-none"
+          />
+        </ScanBed>
       </div>
     </div>
   );

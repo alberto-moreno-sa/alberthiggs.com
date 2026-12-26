@@ -45,6 +45,8 @@ const listeners = new Set<Listener>();
 
 let progress = 0;
 let station = 0;
+/** 0–1: how far station 04 has the scanner on the taco (see tacoScan.ts). */
+let focus = 0;
 let path: FlightPath | null = null;
 let load: LoadState = INITIAL_LOAD;
 
@@ -70,6 +72,14 @@ export const ciudadStore = {
       emit();
     }
   },
+  getFocus: () => focus,
+  /**
+   * Written by station 04 on every frame of its track and read by the canvas
+   * inside its own loop, like progress; nothing in React subscribes to it.
+   */
+  setFocus(next: number) {
+    focus = next;
+  },
   getStation: () => station,
   getPath: () => path,
   setPath(next: FlightPath) {
@@ -93,6 +103,7 @@ export const ciudadStore = {
   resetAll() {
     progress = 0;
     station = 0;
+    focus = 0;
     path = null;
     load = INITIAL_LOAD;
     emit();

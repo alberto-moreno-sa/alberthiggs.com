@@ -1,25 +1,31 @@
 import { cn } from "~/lib/cn";
-import { TACO_COMPLETE_AT, layerOpacity, layerTranslateY } from "./layers";
-
-const layerStyle = (progress: number, threshold: number) => ({
-  opacity: layerOpacity(progress, threshold),
-  transform: `translateY(${layerTranslateY(progress, threshold)}px)`,
-});
+import {
+  FULL_VIEW,
+  TACO_COMPLETE_AT,
+  fadeRise,
+  type LayerStyle,
+} from "./layers";
 
 /**
  * The taco, drawn layer by layer as `progress` runs 0→1. Decorative: the
  * ingredient copy beside it carries the meaning. Pass `className` to size it
- * for the page it sits in; the default is the home's.
+ * for the page it sits in; the default is the home's. `viewBox` crops the
+ * canvas and `layerStyle` replaces the reveal; both default to the home's, so
+ * the paths and colours are the same everywhere the taco appears.
  */
 export const TacoVisual = ({
   progress,
   className,
+  viewBox = FULL_VIEW,
+  layerStyle = fadeRise,
 }: {
   progress: number;
   className?: string;
+  viewBox?: string;
+  layerStyle?: LayerStyle;
 }) => (
   <svg
-    viewBox="0 0 300 360"
+    viewBox={viewBox}
     className={cn(
       "w-full max-w-[280px] md:max-w-[320px]",
       progress >= TACO_COMPLETE_AT && "taco-complete",

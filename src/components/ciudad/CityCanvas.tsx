@@ -30,6 +30,7 @@ import {
 import { fetchTile, type ParsedTile } from "~/components/city/tileLoader";
 import { MAX_BUILDING_HEIGHT } from "~/components/city/palette";
 import { ciudadStore } from "./ciudadStore";
+import { cityDim } from "./tacoScan";
 import {
   cameraPose,
   damp,
@@ -388,6 +389,7 @@ export default function CityCanvas() {
     // ── Loop ──────────────────────────────────────────────────────────────
     let raf = 0;
     let last = performance.now();
+    let appliedDim = 1;
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
       const dt = Math.min(0.1, (now - last) / 1000);
@@ -414,13 +416,21 @@ export default function CityCanvas() {
         marker.position.set(sx - state.origin[0], sy - state.origin[1], 0);
       }
 
+      // Station 04 dims the wire while the taco is in focus. A new dim
+      // restyles every tile; otherwise only the ones still fading in.
+      const dim = cityDim(ciudadStore.getFocus());
+      const redim = dim !== appliedDim;
+      appliedDim = dim;
       for (const n of state.nodes) {
-        if (!n.fading) continue;
-        const t = Math.min(1, (now - n.born) / FADE_MS);
-        const k = easeOutCubic(t);
-        n.materials[0].opacity = EDGE_OPACITY * k;
-        n.materials[1].opacity = GROUND_OPACITY * k;
-        if (t >= 1) n.fading = false;
+        if (!n.fading && !redim) continue;
+        let k = 1;
+        if (n.fading) {
+          const t = Math.min(1, (now - n.born) / FADE_MS);
+          k = easeOutCubic(t);
+          if (t >= 1) n.fading = false;
+        }
+        n.materials[0].opacity = EDGE_OPACITY * k * dim;
+        n.materials[1].opacity = GROUND_OPACITY * k * dim;
         dirty = true;
       }
 

@@ -4,6 +4,7 @@
  * Shared by the home's TacoBuilder and the /lab/ciudad station, so the
  * ingredients, their copy and their thresholds live in exactly one place.
  */
+import type { CSSProperties } from "react";
 
 export interface TacoLayer {
   id: string;
@@ -73,6 +74,20 @@ export const layerOpacity = (progress: number, threshold: number): number =>
 /** Pixels the layer still has to rise: 20 at first, 0 once settled. */
 export const layerTranslateY = (progress: number, threshold: number): number =>
   20 * (1 - reveal(progress, threshold));
+
+/** Inline style of one layer's group for a progress and its threshold. */
+export type LayerStyle = (progress: number, threshold: number) => CSSProperties;
+
+/** The home's reveal: each layer fades in as it rises its last 20 px. */
+export const fadeRise: LayerStyle = (progress, threshold) => ({
+  opacity: layerOpacity(progress, threshold),
+  transform: `translateY(${layerTranslateY(progress, threshold)}px)`,
+});
+
+/** The canvas TacoVisual was drawn on. */
+export const FULL_VIEW = "0 0 300 360";
+/** Just the drawing, shell to lime, for a frame that centres on the taco. */
+export const DRAWING_VIEW = "15 125 270 220";
 
 /** Index of the last layer whose threshold the progress has reached. */
 export const activeLayerIndex = (progress: number): number =>
