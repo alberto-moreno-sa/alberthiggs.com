@@ -1,8 +1,8 @@
 # El visor de la ciudad como paquete propio — diseño
 
 Fecha: 2026-12-26 · Rama de la web: `claude/agitated-chebyshev-55357f` (sobre
-`claude/distracted-bose-d2a98a`, 15faf9a) · Estado: **borrador, pendiente de
-tres decisiones de Alberto** (marcadas con ⏳).
+`claude/distracted-bose-d2a98a`, 15faf9a) · Estado: **aprobado por Alberto el 2026-12-26**
+(las tres decisiones de abajo, tal como se propusieron).
 
 ## Intención
 
@@ -54,7 +54,7 @@ cambia: mismas páginas, mismo look, misma carga inicial.
 
 ## Decisiones
 
-### ⏳ 1. Repo nuevo
+### 1. Repo nuevo (aprobado)
 
 Propuesta: `ciudad-viewer`, en
 `/Users/alberthiggs/Documents/Develoment/projects/personal/ciudad-viewer`,
@@ -64,7 +64,7 @@ chat. Nota: el `gh` de esta máquina está autenticado con otra cuenta
 (`alberto2-moreno_loreal`), así que crear el repo desde aquí exigiría
 cambiar de cuenta.
 
-### ⏳ 2. Nombre del paquete y canal
+### 2. Nombre del paquete y canal (aprobado)
 
 Propuesta: `@alberthiggs/ciudad-viewer`, consumido por **etiqueta git**
 (`"@alberthiggs/ciudad-viewer": "github:alberto-moreno-sa/ciudad-viewer#v0.1.0"`).
@@ -77,7 +77,7 @@ workflow y en cada clon, incluso siendo público.
 Mientras se verifica, la web lo consume por `file:../ciudad-viewer`; la
 versión se fija en `package.json` solo cuando Alberto apruebe la etiqueta.
 
-### ⏳ 3. Dónde se sirven los datos (5.3 MB: 77 tiles, `index.json`,
+### 3. Dónde se sirven los datos (aprobado: A) (5.3 MB: 77 tiles, `index.json`,
 
 `roads.bin`, 5 WebP)
 
