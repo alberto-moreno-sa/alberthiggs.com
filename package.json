@@ -17,7 +17,7 @@
     "prebuild": "node scripts/sync-city-data.mjs"
   },
   "dependencies": {
-    "@alberthiggs/ciudad-viewer": "github:alberto-moreno-sa/ciudad-viewer#v0.2.0",
+    "@alberthiggs/ciudad-viewer": "github:alberto-moreno-sa/cdmx-lidar#v0.3.0",
     "@react-three/drei": "^10.7.8",
     "@react-three/fiber": "^9.7.0",
     "@tanstack/react-router": "^1.170.23",
