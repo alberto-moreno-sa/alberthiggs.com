@@ -1,42 +1,13 @@
-import type { Experience, PersonalInfo } from "~/lib/contentful";
-import { BODY, HEADING, PANEL } from "./panel";
+import type { Experience } from "~/lib/contentful";
+import { BODY, PANEL } from "./panel";
 import { RoleCard } from "./RoleCard";
 
-/** Station 01: the current role in full, then the About copy. */
-export const StationAhora = ({
-  personal,
-  role,
-}: {
-  personal: PersonalInfo;
-  role?: Experience;
-}) => (
-  <>
-    {role ? <RoleCard experience={role} /> : null}
-
+/** Station 02: the current role in full; the About copy is station 01's. */
+export const StationAhora = ({ role }: { role?: Experience }) =>
+  role ? (
+    <RoleCard experience={role} />
+  ) : (
     <div className={PANEL}>
-      <h3 className={HEADING}>About Me</h3>
-      <div className="mt-4 space-y-4">
-        {personal.bio.map((paragraph) => (
-          <p key={paragraph} className={BODY}>
-            {paragraph}
-          </p>
-        ))}
-      </div>
-      {personal.highlights.length > 0 ? (
-        <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {personal.highlights.map((item) => (
-            <li key={item} className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-              />
-              <span className="text-sm text-text-secondary lg:text-base">
-                {item}
-              </span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      <p className={BODY}>Between roles — see Trajectory for the record.</p>
     </div>
-  </>
-);
+  );

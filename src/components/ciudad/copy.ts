@@ -25,18 +25,24 @@ export interface Station {
 export const TACO_STATION_ID = "taco";
 
 /**
- * The five stops along the corridor, in page order: what I do now, how I
- * build (the taco), where I have been, what I have made — with the city
- * itself in a frame, as the first project's live proof — and how to reach
- * me. Someone who only reads the first two screens leaves with the present
- * and the way of working; the record and the demo come after.
+ * The seven stops along the corridor, in the home's order: who I am, what I
+ * do now, where I have been, what I have made — with the city itself in a
+ * frame, as the first project's live proof — how I build (the taco), who
+ * vouches, and how to reach me.
  */
 export const STATIONS: readonly Station[] = [
-  { id: "ahora", index: "01", label: "Ahora", title: "Now" },
-  { id: TACO_STATION_ID, index: "02", label: "Taco", title: "Build Your Taco" },
+  { id: "sobre-mi", index: "01", label: "Sobre mí", title: "About Me" },
+  { id: "ahora", index: "02", label: "Ahora", title: "Now" },
   { id: "trayectoria", index: "03", label: "Trayectoria", title: "Trajectory" },
   { id: "proyectos", index: "04", label: "Proyectos", title: "Projects" },
-  { id: "contacto", index: "05", label: "Contacto", title: "Get in touch" },
+  { id: TACO_STATION_ID, index: "05", label: "Taco", title: "Build Your Taco" },
+  {
+    id: "testimonios",
+    index: "06",
+    label: "Testimonios",
+    title: "Testimonials",
+  },
+  { id: "contacto", index: "07", label: "Contacto", title: "Get in touch" },
 ];
 
 /**

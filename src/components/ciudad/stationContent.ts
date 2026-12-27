@@ -1,5 +1,5 @@
 /**
- * ciudad/stationContent.ts — How the site's data is dealt out to the four
+ * ciudad/stationContent.ts — How the site's data is dealt out to the
  * stations.
  *
  * Pure selectors over `SiteData`, so what each station shows is decided in

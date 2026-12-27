@@ -32,7 +32,9 @@ import { StationSection } from "./StationSection";
 import { StationAhora } from "./stations/StationAhora";
 import { StationContacto } from "./stations/StationContacto";
 import { StationProyectos } from "./stations/StationProyectos";
+import { StationSobreMi } from "./stations/StationSobreMi";
 import { StationTaco } from "./stations/StationTaco";
+import { StationTestimonios } from "./stations/StationTestimonios";
 import { StationTrayectoria } from "./stations/StationTrayectoria";
 import { BAND, CONTAINER } from "./stations/panel";
 
@@ -272,13 +274,11 @@ export const CiudadHero = () => {
         </section>
 
         <StationSection station={STATIONS[0]} total={STATIONS.length}>
-          <StationAhora personal={personal} role={role} />
+          <StationSobreMi personal={personal} />
         </StationSection>
-        <StationTaco
-          station={STATIONS[1]}
-          total={STATIONS.length}
-          animate={mounted && !reducedMotion}
-        />
+        <StationSection station={STATIONS[1]} total={STATIONS.length}>
+          <StationAhora role={role} />
+        </StationSection>
         <StationSection station={STATIONS[2]} total={STATIONS.length}>
           <StationTrayectoria
             roles={pastRoles(data.experience)}
@@ -293,11 +293,16 @@ export const CiudadHero = () => {
           featured={projects.featured}
           more={projects.more}
         />
-        <StationSection station={STATIONS[4]} total={STATIONS.length}>
-          <StationContacto
-            personal={personal}
-            testimonials={data.testimonials}
-          />
+        <StationTaco
+          station={STATIONS[4]}
+          total={STATIONS.length}
+          animate={mounted && !reducedMotion}
+        />
+        <StationSection station={STATIONS[5]} total={STATIONS.length}>
+          <StationTestimonios testimonials={data.testimonials} />
+        </StationSection>
+        <StationSection station={STATIONS[6]} total={STATIONS.length}>
+          <StationContacto personal={personal} />
         </StationSection>
 
         <footer className="pb-10 pt-4">

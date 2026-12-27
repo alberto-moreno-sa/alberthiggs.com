@@ -2,7 +2,7 @@ import type { Experience, SkillCategory } from "~/lib/contentful";
 import { HEADING, ITEM, META, PANEL, SUBHEAD } from "./panel";
 import { RoleCard } from "./RoleCard";
 
-/** Station 02: every earlier role, then education, then the skill map. */
+/** Station 03: every earlier role, then education, then the skill map. */
 export const StationTrayectoria = ({
   roles,
   education,

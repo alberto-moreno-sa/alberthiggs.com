@@ -9,11 +9,15 @@ describe("STATIONS", () => {
     expect(new Set(STATIONS.map((s) => s.id)).size).toBe(STATIONS.length);
   });
 
-  it("puts the taco right after the present and the projects before the contact", () => {
-    const ids = STATIONS.map((s) => s.id);
-    expect(ids[0]).toBe("ahora");
-    expect(ids[1]).toBe(TACO_STATION_ID);
-    expect(ids.indexOf("proyectos")).toBe(ids.length - 2);
-    expect(ids[ids.length - 1]).toBe("contacto");
+  it("follows the home: who, now, record, work, taco, who vouches, contact", () => {
+    expect(STATIONS.map((s) => s.id)).toEqual([
+      "sobre-mi",
+      "ahora",
+      "trayectoria",
+      "proyectos",
+      TACO_STATION_ID,
+      "testimonios",
+      "contacto",
+    ]);
   });
 });

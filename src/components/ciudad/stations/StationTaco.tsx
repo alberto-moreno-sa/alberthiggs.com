@@ -47,8 +47,8 @@ const useEasting = (): string | null => {
 };
 
 /**
- * Station 02: the home's taco, scanned into place over the city, right
- * after "Ahora": how the work gets built, before the record of where.
+ * Station 05: the home's taco, scanned into place over the city, after the
+ * projects and before who vouches, as on the home: how the work gets built.
  *
  * The drawing is the home's TacoVisual as it is — same paths, same colours,
  * same five layers. What changes is around it and how it arrives: it sits in
@@ -59,7 +59,7 @@ const useEasting = (): string | null => {
  * scan. Meanwhile the camera all but holds (`flightProgress` in corridor.ts).
  *
  * Live (JavaScript, motion allowed): the home's mechanics — a 250vh track
- * (the home's runs 400; here the taco is one stop of five, and a screen and
+ * (the home's runs 400; here the taco is one stop of seven, and a screen and
  * a half of scroll is enough to see the five layers land) with a pinned
  * viewport, `useScrollProgress` turning the scroll into the
  * layers' arrival.
