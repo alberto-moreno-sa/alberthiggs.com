@@ -79,8 +79,8 @@ export const tintStyle = (
 
 /** Share of the track over which the focus ramps in, and out again. */
 export const FOCUS_RAMP = 0.1;
-/** How much of the city's line opacity the taco takes at full focus. */
-export const CITY_DIM = 0.62;
+/** The dim itself lives with the canvas that applies it; re-exported for the station and its tests. */
+export { CITY_DIM, cityDim } from "@alberthiggs/ciudad-viewer";
 
 const smoothstep = (v: number): number => {
   const t = clamp01(v);
@@ -93,9 +93,6 @@ const smoothstep = (v: number): number => {
  */
 export const focusRamp = (progress: number): number =>
   smoothstep(Math.min(progress / FOCUS_RAMP, (1 - progress) / FOCUS_RAMP));
-
-/** Factor CityCanvas applies to EDGE_OPACITY and GROUND_OPACITY. */
-export const cityDim = (focus: number): number => 1 - CITY_DIM * clamp01(focus);
 
 // ── Ring ────────────────────────────────────────────────────────────────────
 

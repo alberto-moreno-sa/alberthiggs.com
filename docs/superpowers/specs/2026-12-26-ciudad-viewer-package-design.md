@@ -122,9 +122,10 @@ Visor completo y cargador de `src/components/city/` (1,674 líneas):
 También: `src/hooks/useWebGL.ts` (solo lo usa el hero y describe lo que el
 visor necesita), `cityDim` de `tacoScan.ts` (el canvas lo aplica cada
 frame; `tacoScan.ts` lo importará del paquete), `public/data/city/`,
-`scripts/bake-roads.py` (escribe en `data/city/roads.bin`), y las
-dependencias `three`, `@types/three`, `@react-three/fiber`,
-`@react-three/drei`.
+`scripts/bake-roads.py` (escribe en `data/city/roads.bin`) y la dependencia
+`@types/three`. `three`, `@react-three/fiber` y `@react-three/drei` se quedan:
+son peers del paquete y la web, que consume `./survey`, debe aportarlos
+(sin ellos Vite sustituye los peers opcionales por un stub y el build falla).
 
 ## Qué se queda en la web
 
@@ -199,7 +200,8 @@ Inventariados en la rama; son estos y no más:
 
 ## Cambios en la web
 
-- `package.json`: quita `three`, `@types/three`, `@react-three/*`; añade
+- `package.json`: quita `@types/three` (los peers `three` y `@react-three/*`
+  se quedan); añade
   `@alberthiggs/ciudad-viewer` (`file:` primero, etiqueta después) y los
   scripts `predev`/`prebuild` → `sync-city-data`.
 - `CiudadHero.tsx`, `CoordinatesCard.tsx`, `stations/ReformaFrame.tsx`,

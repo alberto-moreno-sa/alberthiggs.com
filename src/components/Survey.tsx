@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { SectionHeader } from "~/components/ui/SectionHeader";
 
-const CityViewer = lazy(() => import("~/components/city/CityViewer"));
+const CityViewer = lazy(() => import("@alberthiggs/ciudad-viewer/survey"));
 
 const STATS = [
   { value: "12,414", label: "buildings" },

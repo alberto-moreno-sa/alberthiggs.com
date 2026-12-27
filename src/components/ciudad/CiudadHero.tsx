@@ -7,14 +7,21 @@ import {
   type ReactNode,
 } from "react";
 import { Link, getRouteApi } from "@tanstack/react-router";
+import {
+  Hud,
+  LandmarkLabels,
+  StaticCity,
+  VEIL_ID,
+  VEIL_SOLID_ID,
+  ciudadStore,
+  useLoadState,
+  useScrollDrive,
+  useWebGL,
+} from "@alberthiggs/ciudad-viewer";
 import { usePrefersReducedMotion } from "~/hooks/usePrefersReducedMotion";
-import { useWebGL } from "~/hooks/useWebGL";
 import { cn } from "~/lib/cn";
-import { ciudadStore, useLoadState } from "./ciudadStore";
 import { CoordinatesCard } from "./CoordinatesCard";
-import { STATIONS } from "./copy";
-import { Hud } from "./Hud";
-import { StaticCity } from "./StaticCity";
+import { HUD_LINES, STATIONS, TACO_STATION_ID } from "./copy";
 import {
   currentRole,
   heroStats,
@@ -25,17 +32,14 @@ import { StationSection } from "./StationSection";
 import { StationAhora } from "./stations/StationAhora";
 import { StationContacto } from "./stations/StationContacto";
 import { StationProyectos } from "./stations/StationProyectos";
-import { LandmarkLabels } from "./LandmarkLabels";
 import { StationTaco } from "./stations/StationTaco";
 import { StationTrayectoria } from "./stations/StationTrayectoria";
 import { BAND, CONTAINER } from "./stations/panel";
-import { useScrollDrive } from "./useScrollDrive";
-import { VEIL_ID, VEIL_SOLID_ID } from "./useVeilHole";
 
 const route = getRouteApi("/lab/ciudad");
 
 // three.js only ever reaches the browser, and only when it will be drawn.
-const CityCanvas = lazy(() => import("./CityCanvas"));
+const CityCanvas = lazy(() => import("@alberthiggs/ciudad-viewer/canvas"));
 
 const useMounted = (): boolean => {
   const [mounted, setMounted] = useState(false);
@@ -102,7 +106,7 @@ export const CiudadHero = () => {
   const reducedMotion = usePrefersReducedMotion();
   const webgl = useWebGL();
   const load = useLoadState();
-  useScrollDrive();
+  useScrollDrive({ holdId: TACO_STATION_ID });
 
   const live = mounted && !reducedMotion && webgl === true && !load.lost;
   // The probe's verdict is in once `webgl` is not null; until then the card
@@ -171,7 +175,7 @@ export const CiudadHero = () => {
         <LandmarkLabels />
       </div>
 
-      <Hud still={still} />
+      <Hud lines={HUD_LINES} still={still} />
 
       <Link
         to="/"

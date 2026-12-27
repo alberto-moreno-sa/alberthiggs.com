@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
-const CityViewer = lazy(() => import("~/components/city/CityViewer"));
+const CityViewer = lazy(() => import("@alberthiggs/ciudad-viewer/survey"));
 
 export const Route = createFileRoute("/lab/survey")({
   head: () => ({

@@ -4,21 +4,21 @@ Personal portfolio site, built with [TanStack Start](https://tanstack.com/start)
 
 ## Tech Stack
 
-| Category  | Technology                                                                  |
-| --------- | --------------------------------------------------------------------------- |
-| Framework | [TanStack Start](https://tanstack.com/start) + [Vite](https://vite.dev/) v8 |
-| Language  | [TypeScript](https://www.typescriptlang.org/) 5                             |
-| Styling   | [Tailwind CSS](https://tailwindcss.com/) v4 (CSS-first `@theme`)            |
-| 3D        | [three.js](https://threejs.org/) + @react-three/fiber, drei                 |
-| CMS       | [Contentful](https://www.contentful.com/) (GraphQL Content API)             |
-| Hosting   | [Cloudflare Workers](https://workers.cloudflare.com/) (static assets + SSR) |
-| Analytics | Google Analytics 4                                                          |
-| Runtime   | Node.js >= 22 (wrangler 4 requires it)                                      |
+| Category  | Technology                                                                                                      |
+| --------- | --------------------------------------------------------------------------------------------------------------- |
+| Framework | [TanStack Start](https://tanstack.com/start) + [Vite](https://vite.dev/) v8                                     |
+| Language  | [TypeScript](https://www.typescriptlang.org/) 5                                                                 |
+| Styling   | [Tailwind CSS](https://tailwindcss.com/) v4 (CSS-first `@theme`)                                                |
+| 3D        | [@alberthiggs/ciudad-viewer](https://github.com/alberto-moreno-sa/ciudad-viewer) — three.js, @react-three/fiber |
+| CMS       | [Contentful](https://www.contentful.com/) (GraphQL Content API)                                                 |
+| Hosting   | [Cloudflare Workers](https://workers.cloudflare.com/) (static assets + SSR)                                     |
+| Analytics | Google Analytics 4                                                                                              |
+| Runtime   | Node.js >= 22 (wrangler 4 requires it)                                                                          |
 
 ## Features
 
 - **Headless CMS** — bio, experience, projects, skills and testimonials live in Contentful, fetched in a single GraphQL query and validated at the boundary, so a malformed section degrades on its own instead of taking down the page
-- **Reforma in 3D** — 12,414 buildings extruded to heights measured from INEGI LiDAR, streamed as ~50 KB tiles through a memory-bounded LRU cache; loaded lazily behind a click so it costs nothing for visitors who scroll past
+- **Reforma in 3D** — 12,414 buildings extruded to heights measured from INEGI LiDAR, streamed as ~50 KB tiles through a memory-bounded LRU cache; loaded lazily behind a click so it costs nothing for visitors who scroll past. The viewer, its wireframe engine and the LiDAR tiles live in [@alberthiggs/ciudad-viewer](https://github.com/alberto-moreno-sa/ciudad-viewer) and come in as a package
 - **Edge-cached SSR** — the rendered document is served from Cloudflare's edge with `stale-while-revalidate`, so repeat visits do not re-invoke the Worker
 - **Image proxy** — Contentful assets are served same-origin through `/asset/*`, resized and converted to WebP, which keeps the CMS domain out of the CSP entirely
 - **Scroll-driven animations** — IntersectionObserver reveals with staggered delays
@@ -41,17 +41,7 @@ src/
 │   └── sitemap[.]xml.ts     # Server route
 ├── components/
 │   ├── ui/                  # Shared primitives — SectionHeader, Card, Pill, icons
-│   ├── city/                # The Reforma 3D viewer (self-contained)
-│   │   ├── CityViewer.tsx   # Scene, camera, hover picking, playback
-│   │   ├── TileCache.ts     # Memory-bounded LRU over streamed tiles
-│   │   ├── tileLoader.ts    # Binary tile fetch + decode
-│   │   ├── geometry.ts      # Terrain and building geometry
-│   │   ├── cityStore.ts     # useSyncExternalStore viewer state
-│   │   ├── Timeline.tsx     # Station scrubber
-│   │   ├── BuildingTooltip.tsx
-│   │   ├── CacheStatus.tsx
-│   │   ├── useFlightControls.ts
-│   │   └── palette.ts
+│   ├── ciudad/              # /lab/ciudad — the page around the city viewer (stations, taco scan, CMS data)
 │   ├── About.tsx            # Bio, highlights, education
 │   ├── Contact.tsx          # Email, phone and social links
 │   ├── Experience.tsx       # Work timeline with expandable cards
@@ -84,7 +74,9 @@ src/
 └── styles.css               # @theme tokens, base styles, keyframes
 public/
 ├── _headers                 # Cache-Control for static assets and city tiles
-└── data/city/               # Pre-built city tiles and index
+└── data/city/               # City tiles, roads and stills — synced from @alberthiggs/ciudad-viewer (git-ignored)
+scripts/
+└── sync-city-data.mjs       # Copies the package's data into public/data/city before dev and build
 ```
 
 ## Getting Started
@@ -117,6 +109,8 @@ npm run dev
 ```
 
 The site will be available at `http://localhost:5173`.
+
+`npm run dev` and `npm run build` first copy the city tiles out of the installed `@alberthiggs/ciudad-viewer` into `public/data/city` (git-ignored), so `/data/city/*` is served as before without the data living in this repository.
 
 ### Running in Docker
 

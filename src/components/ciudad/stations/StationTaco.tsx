@@ -7,10 +7,14 @@ import {
 } from "~/components/taco/IngredientText";
 import { TacoVisual } from "~/components/taco/TacoVisual";
 import { DRAWING_VIEW } from "~/components/taco/layers";
-import { ciudadStore, useFlightPath, useStation } from "../ciudadStore";
+import {
+  ciudadStore,
+  formatMetres,
+  stationAt,
+  useFlightPath,
+  useStation,
+} from "@alberthiggs/ciudad-viewer";
 import type { Station } from "../copy";
-import { stationAt } from "../corridor";
-import { formatMetres } from "../geojson";
 import { ScanBed } from "../ScanBed";
 import { StationHeader } from "../StationHeader";
 import { focusRamp, readout, tintStyle } from "../tacoScan";

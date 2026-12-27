@@ -1,5 +1,9 @@
+import {
+  HERO_COORDS,
+  formatCoords,
+  heroPoint,
+} from "@alberthiggs/ciudad-viewer";
 import { cn } from "~/lib/cn";
-import { HERO_COORDS, formatCoords, heroPoint } from "./geojson";
 
 /**
  * The static stand-in for the city: the hero as a GeoJSON point.

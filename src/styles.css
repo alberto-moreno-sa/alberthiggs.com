@@ -5,6 +5,10 @@
    that happens to be a valid class name ("block", "fixed", "grid", ...). */
 @source not "../.claude";
 
+/* The city viewer's HUD, labels and still picture carry Tailwind classes of
+   their own; the package ships compiled, so point Tailwind at its output. */
+@source "../node_modules/@alberthiggs/ciudad-viewer/dist";
+
 /* ── Self-hosted fonts ── */
 @font-face {
   font-family: "Inter";

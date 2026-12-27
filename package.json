@@ -12,11 +12,14 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "cf-typegen": "wrangler types"
+    "cf-typegen": "wrangler types",
+    "predev": "node scripts/sync-city-data.mjs",
+    "prebuild": "node scripts/sync-city-data.mjs"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.8",
-    "@react-three/fiber": "^9.7.0",
+    "@alberthiggs/ciudad-viewer": "file:../../../../ciudad-viewer/alberthiggs-ciudad-viewer-0.1.0.tgz",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "@tanstack/react-router": "^1.170.23",
     "@tanstack/react-start": "^1.168.40",
     "clsx": "^2.1.1",
@@ -33,7 +36,6 @@
     "@types/node": "^26.2.0",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
-    "@types/three": "^0.185.4",
     "@vitejs/plugin-react": "^6.0.5",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.8",

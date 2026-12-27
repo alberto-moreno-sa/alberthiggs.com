@@ -5,22 +5,21 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
-import { cn } from "~/lib/cn";
 import {
+  INITIAL_VIEWER,
   ciudadStore,
+  clamp01,
+  clampZoom,
+  nearestStation,
+  playheadLabel,
+  stationIndex,
   useFlightPath,
   useLandmarks,
   useViewer,
-} from "../ciudadStore";
-import { stationIndex } from "../corridor";
-import { nearestStation, yawToward } from "../landmarks";
-import {
-  INITIAL_VIEWER,
-  clamp01,
-  clampZoom,
-  playheadLabel,
+  yawToward,
   zoomLabel,
-} from "../viewer";
+} from "@alberthiggs/ciudad-viewer";
+import { cn } from "~/lib/cn";
 
 const BUTTON =
   "flex h-11 w-11 shrink-0 items-center justify-center rounded border border-white/15 bg-[#05070a]/80 font-mono text-sm text-text-primary transition hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent";
