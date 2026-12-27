@@ -45,7 +45,7 @@ const markZoom = (): number => {
 };
 
 /**
- * Station 04's instruments, under the frame: play, the scrubber over the
+ * The viewer frame's instruments, under it: play, the scrubber over the
  * flight stations, the zoom. Everything writes to the store; the canvas reads
  * it in its own loop and the frame's labels follow.
  *

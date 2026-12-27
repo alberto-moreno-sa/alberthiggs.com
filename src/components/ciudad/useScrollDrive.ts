@@ -4,7 +4,7 @@ import { TACO_STATION_ID } from "./copy";
 import { HOLD_DRIFT, flightProgress, type Hold } from "./corridor";
 
 /**
- * The taco's section is a 400vh track with a 100vh pinned viewport, so it is
+ * The taco's section is a 250vh track with a 100vh pinned viewport, so it is
  * pinned — and the camera holds — while the section's top is above the
  * viewport and its bottom still below it. Without JavaScript or under reduced
  * motion the section is short and there is nothing to hold.

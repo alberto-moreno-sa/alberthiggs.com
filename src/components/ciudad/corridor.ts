@@ -56,7 +56,7 @@ export const scrollProgress = (
 
 /**
  * A stretch of scrollY where the flight nearly stands still: the taco's
- * pinned 300vh, where the taco is the protagonist and the city only drifts.
+ * pinned 150vh, where the taco is the protagonist and the city only drifts.
  */
 export interface Hold {
   /** scrollY where the stretch begins */

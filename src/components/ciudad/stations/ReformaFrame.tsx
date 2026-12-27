@@ -11,11 +11,9 @@ import {
 import { REFORMA, type Station } from "../copy";
 import { stationAt } from "../corridor";
 import { formatMetres } from "../geojson";
-import { StationHeader } from "../StationHeader";
-import { revealClass, useStationReveal } from "../useStationReveal";
 import { useVeilHole } from "../useVeilHole";
 import { ORBIT, clampPitch, pinchZoom, zoomLabel } from "../viewer";
-import { BAND, BODY, CONTAINER, META } from "./panel";
+import { META } from "./panel";
 import { ReformaControls } from "./ReformaControls";
 
 /** Stations in index.json; shown before the client has fetched it. */
@@ -41,7 +39,8 @@ const useMounted = (): boolean => {
 };
 
 /**
- * Station 04: the city itself, in a frame.
+ * The city itself, in a frame: the live proof under the flyover project's
+ * card in station 04 (StationProyectos).
  *
  * The home's "Reforma in 3D" section, rebuilt for this page. Nothing new is
  * drawn: the frame is a window in the stage veil (useVeilHole) through which
@@ -51,29 +50,25 @@ const useMounted = (): boolean => {
  * the fifty stations (ReformaControls; the maths in viewer.ts, read by
  * CityCanvas). Until they touch it the scroll keeps flying, as everywhere
  * else, so entering the frame is not a cut; leaving it gives the camera back.
+ * It carries no prose of its own: the card above tells the story, the
+ * figures and the link to the full viewer sit under the frame.
  *
- * Static (server render, no WebGL, reduced motion): the header, the copy, the
- * figures and the link to the full viewer around an outlined frame; no
- * controls, nothing to hold.
+ * Static (server render, no WebGL, reduced motion): the figures and the link
+ * around an outlined frame; no controls, nothing to hold.
  */
-export const StationReforma = ({
+export const ReformaFrame = ({
   station,
-  total,
   live,
 }: {
   station: Station;
-  total: number;
   live: boolean;
 }) => {
-  const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
-  const active = useStationReveal(sectionRef);
   const mounted = useMounted();
   const path = useFlightPath();
   const load = useLoadState();
   const viewer = useViewer();
   const current = useStation();
-  const titleId = `${station.id}-title`;
   const count = path?.stations.length ?? DEFAULT_STATION_COUNT;
   const coords = path
     ? stationAt(current / Math.max(1, count - 1), path.stations)
@@ -188,25 +183,8 @@ export const StationReforma = ({
         : null;
 
   return (
-    <section
-      ref={sectionRef}
-      id={station.id}
-      aria-labelledby={titleId}
-      data-active={active}
-      className="relative py-24"
-    >
-      <div className={cn(CONTAINER, revealClass(active))}>
-        <StationHeader station={station} total={total} titleId={titleId} />
-        <p
-          className={cn(
-            BAND,
-            BODY,
-            "mt-6 max-w-(--ciudad-column) max-lg:py-4 lg:mt-8",
-          )}
-        >
-          {REFORMA.intro}
-        </p>
-
+    <div role="group" aria-label="Live viewer of the corridor">
+      <div>
         {/* The frame spans the container. Its height follows its width
             (cqw), portrait on phones and 16:9 from lg, and is capped by the
             viewport so half of it can always be on screen. */}
@@ -309,6 +287,6 @@ export const StationReforma = ({
           </Link>
         </div>
       </div>
-    </section>
+    </div>
   );
 };

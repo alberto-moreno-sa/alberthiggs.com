@@ -3,8 +3,9 @@
  *
  * Everything about Alberto comes from the CMS through the route loader (see
  * siteData.ts); only the instrument readout and the station labels live here,
- * in Spanish, as the concept was written. Station 04 also carries the home's
- * "Reforma in 3D" copy and figures, word for word, so the two never drift.
+ * in Spanish, as the concept was written. The viewer frame in Proyectos
+ * carries the home's "Reforma in 3D" figures, word for word, so the two
+ * never drift; its story is the project card's own, from the CMS.
  */
 
 export const HUD_LINES = [
@@ -23,28 +24,27 @@ export interface Station {
 /** The id of the taco's station: its section is also where the camera holds. */
 export const TACO_STATION_ID = "taco";
 
-/** The id of the viewer's station: its frame opens the veil over the city. */
-export const REFORMA_STATION_ID = "reforma";
-
-/** The six stops along the corridor, in page order. */
+/**
+ * The five stops along the corridor, in page order: what I do now, how I
+ * build (the taco), where I have been, what I have made — with the city
+ * itself in a frame, as the first project's live proof — and how to reach
+ * me. Someone who only reads the first two screens leaves with the present
+ * and the way of working; the record and the demo come after.
+ */
 export const STATIONS: readonly Station[] = [
   { id: "ahora", index: "01", label: "Ahora", title: "Now" },
-  { id: "trayectoria", index: "02", label: "Trayectoria", title: "Trajectory" },
-  { id: "proyectos", index: "03", label: "Proyectos", title: "Projects" },
-  {
-    id: REFORMA_STATION_ID,
-    index: "04",
-    label: "Reforma",
-    title: "Reforma in 3D",
-  },
-  { id: TACO_STATION_ID, index: "05", label: "Taco", title: "Build Your Taco" },
-  { id: "contacto", index: "06", label: "Contacto", title: "Get in touch" },
+  { id: TACO_STATION_ID, index: "02", label: "Taco", title: "Build Your Taco" },
+  { id: "trayectoria", index: "03", label: "Trayectoria", title: "Trajectory" },
+  { id: "proyectos", index: "04", label: "Proyectos", title: "Projects" },
+  { id: "contacto", index: "05", label: "Contacto", title: "Get in touch" },
 ];
 
-/** Station 04: the home's section (components/Survey.tsx), as it reads there. */
+/**
+ * The viewer frame in station 04: the home's figures (components/Survey.tsx),
+ * as they read there. The home's intro is not repeated: the project card
+ * above the frame tells that story from the CMS.
+ */
 export const REFORMA = {
-  intro:
-    "Building footprints are widely available; their heights are not — only 7% of the buildings along Reforma carry one. So I measured them: every footprint is rasterised against INEGI's 1.5 m LiDAR surface and terrain models, giving a height for 99.5% of them. The towers come out within a few metres of their published figures. The viewer streams the city as 50 KB tiles through a memory-bounded LRU cache while the timeline flies the corridor.",
   stats: [
     { value: "12,414", label: "buildings" },
     { value: "99.5%", label: "heights measured" },

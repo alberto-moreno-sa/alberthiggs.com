@@ -27,7 +27,7 @@ export const pastRoles = (experience: readonly Experience[]): Experience[] => {
 };
 
 /**
- * Projects for station 03: the flyover project, then the other featured ones
+ * Projects for station 04: the flyover project, then the other featured ones
  * in CMS order, then the rest. Returns new arrays; the input is untouched.
  */
 export const orderProjects = (

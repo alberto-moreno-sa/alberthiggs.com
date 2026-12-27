@@ -25,7 +25,6 @@ import { StationSection } from "./StationSection";
 import { StationAhora } from "./stations/StationAhora";
 import { StationContacto } from "./stations/StationContacto";
 import { StationProyectos } from "./stations/StationProyectos";
-import { StationReforma } from "./stations/StationReforma";
 import { LandmarkLabels } from "./LandmarkLabels";
 import { StationTaco } from "./stations/StationTaco";
 import { StationTrayectoria } from "./stations/StationTrayectoria";
@@ -86,8 +85,9 @@ class StageBoundary extends Component<
  *
  * Every word about Alberto comes from the route loader: the same CMS data the
  * home renders, dealt out to the stations by `stationContent`; the taco's
- * layers come from `components/taco`, shared with the home. Station 04 is
- * the city itself: its frame opens the veil (VEIL_ID) and takes the camera.
+ * layers come from `components/taco`, shared with the home. Station 04,
+ * Proyectos, holds the city itself in a frame that opens the veil (VEIL_ID)
+ * and takes the camera.
  */
 export const CiudadHero = () => {
   const data = route.useLoaderData();
@@ -162,7 +162,7 @@ export const CiudadHero = () => {
           aria-hidden="true"
           className="ciudad-veil pointer-events-none absolute inset-0"
         />
-        {/* Station 04 fades this in around its frame (useVeilHole). */}
+        {/* The viewer frame in Proyectos fades this in around itself (useVeilHole). */}
         <div
           id={VEIL_SOLID_ID}
           aria-hidden="true"
@@ -270,27 +270,26 @@ export const CiudadHero = () => {
         <StationSection station={STATIONS[0]} total={STATIONS.length}>
           <StationAhora personal={personal} role={role} />
         </StationSection>
-        <StationSection station={STATIONS[1]} total={STATIONS.length}>
+        <StationTaco
+          station={STATIONS[1]}
+          total={STATIONS.length}
+          animate={mounted && !reducedMotion}
+        />
+        <StationSection station={STATIONS[2]} total={STATIONS.length}>
           <StationTrayectoria
             roles={pastRoles(data.experience)}
             education={personal.education}
             skills={data.skills}
           />
         </StationSection>
-        <StationSection station={STATIONS[2]} total={STATIONS.length}>
-          <StationProyectos featured={projects.featured} more={projects.more} />
-        </StationSection>
-        <StationReforma
+        <StationProyectos
           station={STATIONS[3]}
           total={STATIONS.length}
           live={live}
+          featured={projects.featured}
+          more={projects.more}
         />
-        <StationTaco
-          station={STATIONS[4]}
-          total={STATIONS.length}
-          animate={mounted && !reducedMotion}
-        />
-        <StationSection station={STATIONS[5]} total={STATIONS.length}>
+        <StationSection station={STATIONS[4]} total={STATIONS.length}>
           <StationContacto
             personal={personal}
             testimonials={data.testimonials}

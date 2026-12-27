@@ -1,5 +1,5 @@
 /**
- * ciudad/tacoScan.ts — The maths of station 04's scan.
+ * ciudad/tacoScan.ts — The maths of station 02's scan.
  *
  * The drawing is the home's TacoVisual, untouched; what this page adds is the
  * way it is revealed (left to right, cold, under a scan line), the ring it

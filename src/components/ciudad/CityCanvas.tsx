@@ -880,7 +880,7 @@ export default function CityCanvas() {
         dirty = true;
       }
 
-      // Station 05 dims the wire while the taco is in focus. A new dim
+      // Station 02 dims the wire while the taco is in focus. A new dim
       // restyles every tile; otherwise only the ones still fading in.
       const dim = cityDim(ciudadStore.getFocus());
       const redim = dim !== appliedDim;
