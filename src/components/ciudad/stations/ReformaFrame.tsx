@@ -1,10 +1,19 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent,
+} from "react";
 import { Link } from "@tanstack/react-router";
+import { cn } from "~/lib/cn";
 import {
   ORBIT,
   ciudadStore,
   clampPitch,
   formatMetres,
+  keyNudge,
+  nudge,
   pinchZoom,
   stationAt,
   useFlightPath,
@@ -14,7 +23,6 @@ import {
   useViewer,
   zoomLabel,
 } from "@alberthiggs/ciudad-viewer";
-import { cn } from "~/lib/cn";
 import { REFORMA, type Station } from "../copy";
 import { META } from "./panel";
 import { ReformaControls } from "./ReformaControls";
@@ -49,10 +57,13 @@ const useMounted = (): boolean => {
  * drawn: the frame is a window in the stage veil (useVeilHole) through which
  * the same wire the whole page flies over is seen whole, centred and
  * undimmed, and while the frame is on screen the visitor has the camera —
- * drag to orbit, pinch or the buttons to zoom, the scrubber or play to walk
- * the fifty stations (ReformaControls; the maths in viewer.ts, read by
- * CityCanvas). Until they touch it the scroll keeps flying, as everywhere
- * else, so entering the frame is not a cut; leaving it gives the camera back.
+ * drag to orbit, pinch or the buttons to zoom, the arrow keys on the frame
+ * or the movement keys under it to turn, tilt and step along the line, the
+ * scrubber or play to walk the fifty stations (ReformaControls; the maths
+ * in viewer.ts, read by CityCanvas). The whole flight runs down the avenue
+ * (avenue.ts), so the frame opens over it wherever the scroll is, and until
+ * they touch it the scroll keeps flying: entering the frame is not a cut,
+ * and leaving it gives the camera back.
  * It carries no prose of its own: the card above tells the story, the
  * figures and the link to the full viewer sit under the frame.
  *
@@ -118,6 +129,15 @@ export const ReformaFrame = ({
   const pinchDistance = (): number => {
     const [a, b] = [...pointers.current.values()];
     return Math.hypot(a.x - b.x, a.y - b.y);
+  };
+
+  // The arrow keys move the camera while the frame has focus; the page's
+  // own keys pass through untouched.
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const what = keyNudge(e.key, e.shiftKey);
+    if (!what) return;
+    e.preventDefault();
+    ciudadStore.setViewer(nudge(ciudadStore.getViewer(), what, count));
   };
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
@@ -203,8 +223,16 @@ export const ReformaFrame = ({
         <div className={cn("@container", full ? grow : "mt-8 lg:mt-10")}>
           <div
             ref={frameRef}
+            role={live ? "application" : undefined}
+            aria-label={
+              live
+                ? "Camera. Arrow keys turn and step along the line, Shift with up and down tilts, plus and minus zoom."
+                : undefined
+            }
+            tabIndex={live ? 0 : undefined}
+            onKeyDown={live ? onKeyDown : undefined}
             className={cn(
-              "relative w-full border border-accent/40",
+              "relative w-full border border-accent/40 focus-visible:outline-2 focus-visible:outline-accent",
               full
                 ? "min-h-0 flex-1"
                 : "h-[min(125cqw,62vh)] sm:h-[min(70cqw,70vh)] lg:h-[min(56.25cqw,78vh)]",
@@ -260,7 +288,7 @@ export const ReformaFrame = ({
                   Arrastra para girar
                   <span className="max-sm:hidden">
                     {" "}
-                    · pellizca para acercar
+                    · flechas para moverte · pellizca para acercar
                   </span>
                 </>
               ) : (

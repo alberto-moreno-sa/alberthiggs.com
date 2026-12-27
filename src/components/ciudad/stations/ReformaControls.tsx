@@ -5,12 +5,15 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
+import { cn } from "~/lib/cn";
 import {
   INITIAL_VIEWER,
+  type Nudge,
+  alongPath,
   ciudadStore,
   clamp01,
-  clampZoom,
   nearestStation,
+  nudge,
   playheadLabel,
   stationIndex,
   useFlightPath,
@@ -19,7 +22,6 @@ import {
   yawToward,
   zoomLabel,
 } from "@alberthiggs/ciudad-viewer";
-import { cn } from "~/lib/cn";
 
 const BUTTON =
   "flex h-11 w-11 shrink-0 items-center justify-center rounded border border-white/15 bg-[#05070a]/80 font-mono text-sm text-text-primary transition hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent";
@@ -27,10 +29,10 @@ const BUTTON =
 const LABEL =
   "font-mono text-[11px] uppercase tracking-[0.14em] lg:text-[clamp(11px,0.65vw,14px)]";
 
-/** Stations back from a tower that its mark flies to: ~350 m, the camera's look-ahead. */
+/** Stations back from a tower that its mark flies to: ~150 m, so it rises between the camera and its look-ahead point. */
 const LOOK_BACK = 4;
 /** Marks closer than this share one, as a fraction of the line. */
-const MARK_GAP = 0.06;
+const MARK_GAP = 0.12;
 /** A mark flies out to here: a 240 m tower a kilometre off fits the frame, roof and label; the visitor can come closer. */
 const MARK_ZOOM = 1;
 /** …and a little farther when the frame is taller than wide, as on a phone, where it sees less of the sky. */
@@ -43,10 +45,22 @@ const markZoom = (): number => {
   return portrait ? MARK_ZOOM_PORTRAIT : MARK_ZOOM;
 };
 
+/** The movement keys, as buttons: a station back or on, a turn, a tilt. */
+const MOVES: ReadonlyArray<{ what: Nudge; glyph: string; label: string }> = [
+  { what: "back", glyph: "◁", label: "A station back" },
+  { what: "forward", glyph: "▷", label: "A station on" },
+  { what: "left", glyph: "↶", label: "Turn left" },
+  { what: "right", glyph: "↷", label: "Turn right" },
+  { what: "up", glyph: "△", label: "Tilt up" },
+  { what: "down", glyph: "▽", label: "Tilt down" },
+];
+
 /**
  * The viewer frame's instruments, under it: play, the scrubber over the
- * flight stations, the zoom. Everything writes to the store; the canvas reads
- * it in its own loop and the frame's labels follow.
+ * flight stations, the movement keys (a station at a time, turn, tilt: the
+ * same nudges the arrow keys on the frame make), the zoom. Everything
+ * writes to the store; the canvas reads it in its own loop and the frame's
+ * labels follow.
  *
  * The scrubber is a div, not an <input type=range>, so the ticks can show
  * where the fifty stations are; it still answers the keyboard as a slider
@@ -87,18 +101,17 @@ export const ReformaControls = ({ count }: { count: number }) => {
     ciudadStore.setViewer({ playing: !viewer.playing, t, touched: true });
   };
 
-  const zoomBy = (factor: number) =>
-    ciudadStore.setViewer({
-      zoom: clampZoom(viewer.zoom * factor),
-      touched: true,
-    });
+  const move = (what: Nudge) =>
+    ciudadStore.setViewer(nudge(ciudadStore.getViewer(), what, count));
 
+  // Back to the opening view: over the avenue, looking up it (avenue.ts).
+  // Back to the flight: the scroll's own pose, which drives the playhead
+  // again until the visitor takes it.
   const reset = () =>
     ciudadStore.setViewer({
-      yaw: INITIAL_VIEWER.yaw,
-      pitch: INITIAL_VIEWER.pitch,
-      zoom: INITIAL_VIEWER.zoom,
-      touched: true,
+      ...INITIAL_VIEWER,
+      active: true,
+      t: ciudadStore.getProgress(),
     });
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
@@ -146,10 +159,14 @@ export const ReformaControls = ({ count }: { count: number }) => {
   // The towers found in the tiles, each over the station a few back from
   // it, so a press flies to where it rises ahead rather than to its foot.
   // Towers that would print on top of each other (the Torre Mayor group
-  // stands within 150 m) share one mark, led by the best-known of them.
+  // stands within 220 m of the line, Diana and Libertad 80 m apart) share
+  // one mark, led by the tallest of them.
+  // The monuments get no mark: the page opens on the Ángel. Nor does a tower
+  // behind the first station (Punta Reforma), which the flight never passes.
   const marks = useMemo(() => {
     if (!path) return [];
     const stops = landmarks
+      .filter((l) => l.kind !== "monument" && alongPath([l.x, l.y], path) >= 0)
       .map((l) => ({
         ...l,
         t:
@@ -268,10 +285,28 @@ export const ReformaControls = ({ count }: { count: number }) => {
           />
         </div>
       </div>
+      <div
+        role="group"
+        aria-label="Move the camera"
+        className="flex items-center gap-2 max-lg:order-1 max-lg:basis-full"
+      >
+        {MOVES.map((m, i) => (
+          <button
+            key={m.what}
+            type="button"
+            onClick={() => move(m.what)}
+            aria-label={m.label}
+            title={m.label}
+            className={cn(BUTTON, i % 2 === 0 && i > 0 && "ml-2")}
+          >
+            {m.glyph}
+          </button>
+        ))}
+      </div>
       <div className="flex items-center gap-2">
         <button
           type="button"
-          onClick={() => zoomBy(1 / 1.25)}
+          onClick={() => move("out")}
           aria-label="Zoom out"
           className={BUTTON}
         >
@@ -285,7 +320,7 @@ export const ReformaControls = ({ count }: { count: number }) => {
         </span>
         <button
           type="button"
-          onClick={() => zoomBy(1.25)}
+          onClick={() => move("in")}
           aria-label="Zoom in"
           className={BUTTON}
         >
@@ -294,7 +329,7 @@ export const ReformaControls = ({ count }: { count: number }) => {
         <button
           type="button"
           onClick={reset}
-          aria-label="Reset the view"
+          aria-label="Back to the flight"
           className={BUTTON}
         >
           ⟲

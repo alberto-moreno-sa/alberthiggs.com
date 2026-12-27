@@ -9,7 +9,13 @@
  */
 import { Component, Suspense, lazy, type ReactNode } from "react";
 import { cn } from "~/lib/cn";
-import { LandmarkLabels, StaticCity, VEIL_ID, VEIL_SOLID_ID, ciudadStore } from "@alberthiggs/ciudad-viewer";
+import {
+  LandmarkLabels,
+  StaticCity,
+  VEIL_ID,
+  VEIL_SOLID_ID,
+  ciudadStore,
+} from "@alberthiggs/ciudad-viewer";
 
 // three.js only ever reaches the browser, and only when it will be drawn.
 const CityCanvas = lazy(() => import("@alberthiggs/ciudad-viewer/canvas"));

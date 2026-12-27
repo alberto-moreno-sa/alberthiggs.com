@@ -2,7 +2,12 @@ import { useEffect, useState } from "react";
 import { Link, getRouteApi } from "@tanstack/react-router";
 import { usePrefersReducedMotion } from "~/hooks/usePrefersReducedMotion";
 import { cn } from "~/lib/cn";
-import { Hud, ciudadStore, useLoadState, useScrollDrive } from "@alberthiggs/ciudad-viewer";
+import {
+  Hud,
+  ciudadStore,
+  useLoadState,
+  useScrollDrive,
+} from "@alberthiggs/ciudad-viewer";
 import { CoordinatesCard } from "./CoordinatesCard";
 import { HUD_LINES, STATIONS, TACO_STATION_ID } from "./copy";
 import { Stage } from "./Stage";

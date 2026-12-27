@@ -55,7 +55,7 @@ export const REFORMA = {
     { value: "12,414", label: "buildings" },
     { value: "99.5%", label: "heights measured" },
     { value: "3.9 MB", label: "whole city" },
-    { value: "4.4 km", label: "flight line" },
+    { value: "1.8 km", label: "flight line" },
   ],
   fullViewer: "Open full screen →",
 } as const;
