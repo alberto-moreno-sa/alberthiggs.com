@@ -58,13 +58,19 @@ const useMounted = (): boolean => {
  *
  * Static (server render, no WebGL, reduced motion): the figures and the link
  * around an outlined frame; no controls, nothing to hold.
+ *
+ * With `full` (CiudadVisor, /lab/visor) the frame grows to fill its flex
+ * parent instead of following its width, and the figures and the link to
+ * the full viewer are left out: the page is the full viewer.
  */
 export const ReformaFrame = ({
   station,
   live,
+  full = false,
 }: {
   station: Station;
   live: boolean;
+  full?: boolean;
 }) => {
   const frameRef = useRef<HTMLDivElement>(null);
   const mounted = useMounted();
@@ -185,16 +191,24 @@ export const ReformaFrame = ({
         ? "Streaming the city…"
         : null;
 
+  const grow = full ? "flex min-h-0 flex-1 flex-col" : undefined;
+
   return (
-    <div role="group" aria-label="Live viewer of the corridor">
-      <div>
+    <div role="group" aria-label="Live viewer of the corridor" className={grow}>
+      <div className={grow}>
         {/* The frame spans the container. Its height follows its width
             (cqw), portrait on phones and 16:9 from lg, and is capped by the
-            viewport so half of it can always be on screen. */}
-        <div className="mt-8 @container lg:mt-10">
+            viewport so half of it can always be on screen; full screen it
+            takes whatever height the page gives it. */}
+        <div className={cn("@container", full ? grow : "mt-8 lg:mt-10")}>
           <div
             ref={frameRef}
-            className="relative h-[min(125cqw,62vh)] w-full border border-accent/40 sm:h-[min(70cqw,70vh)] lg:h-[min(56.25cqw,78vh)]"
+            className={cn(
+              "relative w-full border border-accent/40",
+              full
+                ? "min-h-0 flex-1"
+                : "h-[min(125cqw,62vh)] sm:h-[min(70cqw,70vh)] lg:h-[min(56.25cqw,78vh)]",
+            )}
           >
             {live ? (
               <div
@@ -226,7 +240,7 @@ export const ReformaFrame = ({
               lang="es"
               className={cn(CORNER, "left-3 top-3")}
             >
-              Estación {station.index} · Visor
+              {full ? "Visor · Reforma" : `Estación ${station.index} · Visor`}
             </span>
             <span
               aria-hidden="true"
@@ -269,26 +283,28 @@ export const ReformaFrame = ({
 
         {live ? <ReformaControls count={count} /> : null}
 
-        <div className="mt-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-t border-white/10 pt-5">
-          <dl className="flex flex-wrap gap-x-8 gap-y-3">
-            {REFORMA.stats.map((s) => (
-              <div key={s.label}>
-                <dt className={cn("font-mono text-text-muted", META)}>
-                  {s.label}
-                </dt>
-                <dd className="font-mono text-base text-text-primary lg:text-lg 2xl:text-xl">
-                  {s.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <Link
-            to="/lab/survey"
-            className="font-mono text-sm text-accent transition hover:text-accent-dim 2xl:text-base"
-          >
-            {REFORMA.fullViewer}
-          </Link>
-        </div>
+        {full ? null : (
+          <div className="mt-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-t border-white/10 pt-5">
+            <dl className="flex flex-wrap gap-x-8 gap-y-3">
+              {REFORMA.stats.map((s) => (
+                <div key={s.label}>
+                  <dt className={cn("font-mono text-text-muted", META)}>
+                    {s.label}
+                  </dt>
+                  <dd className="font-mono text-base text-text-primary lg:text-lg 2xl:text-xl">
+                    {s.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <Link
+              to="/lab/visor"
+              className="font-mono text-sm text-accent transition hover:text-accent-dim 2xl:text-base"
+            >
+              {REFORMA.fullViewer}
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -1,27 +1,12 @@
-import {
-  Component,
-  Suspense,
-  lazy,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { useEffect, useState } from "react";
 import { Link, getRouteApi } from "@tanstack/react-router";
-import {
-  Hud,
-  LandmarkLabels,
-  StaticCity,
-  VEIL_ID,
-  VEIL_SOLID_ID,
-  ciudadStore,
-  useLoadState,
-  useScrollDrive,
-  useWebGL,
-} from "@alberthiggs/ciudad-viewer";
 import { usePrefersReducedMotion } from "~/hooks/usePrefersReducedMotion";
 import { cn } from "~/lib/cn";
+import { Hud, ciudadStore, useLoadState, useScrollDrive } from "@alberthiggs/ciudad-viewer";
 import { CoordinatesCard } from "./CoordinatesCard";
 import { HUD_LINES, STATIONS, TACO_STATION_ID } from "./copy";
+import { Stage } from "./Stage";
+import { useStageMode } from "./useStageMode";
 import {
   currentRole,
   heroStats,
@@ -40,54 +25,18 @@ import { BAND, CONTAINER } from "./stations/panel";
 
 const route = getRouteApi("/lab/ciudad");
 
-// three.js only ever reaches the browser, and only when it will be drawn.
-const CityCanvas = lazy(() => import("@alberthiggs/ciudad-viewer/canvas"));
-
-const useMounted = (): boolean => {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  return mounted;
-};
-
-/**
- * Keeps a broken stage from taking the page with it.
- *
- * Suspense does not catch errors. Without this, a canvas chunk that 404s after
- * a deploy, or a renderer that throws on a GPU the probe misjudged, would
- * unwind to the root errorComponent and replace the server-rendered copy with
- * a 500 screen. Here it logs, marks the stage as lost, and the card stays.
- */
-class StageBoundary extends Component<
-  { children: ReactNode },
-  { failed: boolean }
-> {
-  state = { failed: false };
-
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-
-  componentDidCatch(error: unknown) {
-    console.error("[ciudad] stage failed, staying on the card:", error);
-    ciudadStore.setLoad({ lost: true });
-  }
-
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
-
 /**
  * "La ciudad medida" — the hero prototype.
  *
- * Layered: a fixed stage behind everything (the canvas, or nothing), a fixed
- * legibility veil over the text column, the HUD, then the scrolling copy on
- * top, centred in a 100rem container (CONTAINER in stations/panel.ts).
- * The copy and the coordinates card are server-rendered; the canvas mounts on
- * the client only when motion is allowed and WebGL exists, and the card fades
- * out once the first tile has painted. Where the canvas cannot mount, or the
- * stage is lost, a still of the same view takes its place (StaticCity) and
- * the card goes with it: the picture is the background then.
+ * Layered: a fixed stage behind everything (Stage: the canvas, a still, or
+ * nothing, with the legibility veil and the landmark labels), the HUD, then
+ * the scrolling copy on top, centred in a 100rem container (CONTAINER in
+ * stations/panel.ts). The copy and the coordinates card are server-rendered;
+ * the canvas mounts on the client only when motion is allowed and WebGL
+ * exists (useStageMode), and the card fades out once the first tile has
+ * painted. Where the canvas cannot mount, or the stage is lost, a still of
+ * the same view takes its place and the card goes with it: the picture is
+ * the background then.
  *
  * Every word about Alberto comes from the route loader: the same CMS data the
  * home renders, dealt out to the stations by `stationContent`; the taco's
@@ -104,16 +53,11 @@ export const CiudadHero = () => {
   const role = currentRole(data.experience);
   const projects = orderProjects(data.projects);
 
-  const mounted = useMounted();
+  const { mounted, live, still } = useStageMode();
   const reducedMotion = usePrefersReducedMotion();
-  const webgl = useWebGL();
   const load = useLoadState();
   useScrollDrive({ holdId: TACO_STATION_ID });
 
-  const live = mounted && !reducedMotion && webgl === true && !load.lost;
-  // The probe's verdict is in once `webgl` is not null; until then the card
-  // stays, as on the server.
-  const still = mounted && webgl !== null && !live;
   const showCard = live ? !load.ready : !still;
 
   // Once faded, the card goes `visibility: hidden` rather than unmounting: it
@@ -135,47 +79,7 @@ export const CiudadHero = () => {
 
   return (
     <div className="ciudad relative min-h-screen bg-[#05070a] text-text-primary">
-      {/* Stage */}
-      <div
-        className={cn("fixed inset-0 z-0", !live && "dot-grid")}
-        role={live || still ? "img" : undefined}
-        aria-label={
-          live
-            ? "Wireframe flyover of the Paseo de la Reforma corridor in Mexico City: 12,414 buildings drawn at heights measured from public LiDAR. Decorative; the page text carries the content."
-            : still
-              ? "Still picture of the wireframe city of the Paseo de la Reforma corridor; the live flyover needs WebGL 2 and motion. Decorative; the page text carries the content."
-              : undefined
-        }
-      >
-        {live ? (
-          <StageBoundary>
-            <Suspense fallback={null}>
-              <CityCanvas />
-            </Suspense>
-          </StageBoundary>
-        ) : still ? (
-          <StaticCity />
-        ) : null}
-        {/* Legibility. From lg up: opaque from the left edge to where the
-            text column ends — container margin, gutter and column, all read
-            from the same CSS variables the layout uses — then fading to clear
-            over 10rem, so the city stays whole beyond the text at any width.
-            Below lg the copy and the city share the width: a light scrim calms
-            the wire, and every block of text brings its own band (BAND in
-            stations/panel.ts). The gradient lives in styles.css. */}
-        <div
-          id={VEIL_ID}
-          aria-hidden="true"
-          className="ciudad-veil pointer-events-none absolute inset-0"
-        />
-        {/* The viewer frame in Proyectos fades this in around itself (useVeilHole). */}
-        <div
-          id={VEIL_SOLID_ID}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[#05070a] opacity-0"
-        />
-        <LandmarkLabels />
-      </div>
+      <Stage live={live} still={still} />
 
       <Hud lines={HUD_LINES} still={still} />
 
@@ -251,7 +155,7 @@ export const CiudadHero = () => {
                     </span>
                   </a>
                   <Link
-                    to="/lab/survey"
+                    to="/lab/visor"
                     className="whitespace-nowrap rounded-lg border border-border px-8 py-3.5 text-center font-mono text-sm text-text-secondary transition-all duration-300 hover:border-accent hover:text-accent 2xl:text-base"
                   >
                     Open the full viewer →
