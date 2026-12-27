@@ -14,6 +14,7 @@ import { ciudadStore, useLoadState } from "./ciudadStore";
 import { CoordinatesCard } from "./CoordinatesCard";
 import { STATIONS } from "./copy";
 import { Hud } from "./Hud";
+import { StaticCity } from "./StaticCity";
 import {
   currentRole,
   heroStats,
@@ -24,10 +25,13 @@ import { StationSection } from "./StationSection";
 import { StationAhora } from "./stations/StationAhora";
 import { StationContacto } from "./stations/StationContacto";
 import { StationProyectos } from "./stations/StationProyectos";
+import { StationReforma } from "./stations/StationReforma";
+import { LandmarkLabels } from "./LandmarkLabels";
 import { StationTaco } from "./stations/StationTaco";
 import { StationTrayectoria } from "./stations/StationTrayectoria";
 import { BAND, CONTAINER } from "./stations/panel";
 import { useScrollDrive } from "./useScrollDrive";
+import { VEIL_ID, VEIL_SOLID_ID } from "./useVeilHole";
 
 const route = getRouteApi("/lab/ciudad");
 
@@ -76,11 +80,14 @@ class StageBoundary extends Component<
  * top, centred in a 100rem container (CONTAINER in stations/panel.ts).
  * The copy and the coordinates card are server-rendered; the canvas mounts on
  * the client only when motion is allowed and WebGL exists, and the card fades
- * out once the first tile has painted.
+ * out once the first tile has painted. Where the canvas cannot mount, or the
+ * stage is lost, a still of the same view takes its place (StaticCity) and
+ * the card goes with it: the picture is the background then.
  *
  * Every word about Alberto comes from the route loader: the same CMS data the
  * home renders, dealt out to the stations by `stationContent`; the taco's
- * layers come from `components/taco`, shared with the home.
+ * layers come from `components/taco`, shared with the home. Station 04 is
+ * the city itself: its frame opens the veil (VEIL_ID) and takes the camera.
  */
 export const CiudadHero = () => {
   const data = route.useLoaderData();
@@ -98,7 +105,10 @@ export const CiudadHero = () => {
   useScrollDrive();
 
   const live = mounted && !reducedMotion && webgl === true && !load.lost;
-  const showCard = !live || !load.ready;
+  // The probe's verdict is in once `webgl` is not null; until then the card
+  // stays, as on the server.
+  const still = mounted && webgl !== null && !live;
+  const showCard = live ? !load.ready : !still;
 
   // Once faded, the card goes `visibility: hidden` rather than unmounting: it
   // leaves the accessibility tree either way, but keeps its box, so the copy
@@ -122,11 +132,13 @@ export const CiudadHero = () => {
       {/* Stage */}
       <div
         className={cn("fixed inset-0 z-0", !live && "dot-grid")}
-        role={live ? "img" : undefined}
+        role={live || still ? "img" : undefined}
         aria-label={
           live
             ? "Wireframe flyover of the Paseo de la Reforma corridor in Mexico City: 12,414 buildings drawn at heights measured from public LiDAR. Decorative; the page text carries the content."
-            : undefined
+            : still
+              ? "Still picture of the wireframe city of the Paseo de la Reforma corridor; the live flyover needs WebGL 2 and motion. Decorative; the page text carries the content."
+              : undefined
         }
       >
         {live ? (
@@ -135,6 +147,8 @@ export const CiudadHero = () => {
               <CityCanvas />
             </Suspense>
           </StageBoundary>
+        ) : still ? (
+          <StaticCity />
         ) : null}
         {/* Legibility. From lg up: opaque from the left edge to where the
             text column ends — container margin, gutter and column, all read
@@ -144,12 +158,20 @@ export const CiudadHero = () => {
             the wire, and every block of text brings its own band (BAND in
             stations/panel.ts). The gradient lives in styles.css. */}
         <div
+          id={VEIL_ID}
           aria-hidden="true"
           className="ciudad-veil pointer-events-none absolute inset-0"
         />
+        {/* Station 04 fades this in around its frame (useVeilHole). */}
+        <div
+          id={VEIL_SOLID_ID}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[#05070a] opacity-0"
+        />
+        <LandmarkLabels />
       </div>
 
-      <Hud />
+      <Hud still={still} />
 
       <Link
         to="/"
@@ -258,12 +280,17 @@ export const CiudadHero = () => {
         <StationSection station={STATIONS[2]} total={STATIONS.length}>
           <StationProyectos featured={projects.featured} more={projects.more} />
         </StationSection>
-        <StationTaco
+        <StationReforma
           station={STATIONS[3]}
+          total={STATIONS.length}
+          live={live}
+        />
+        <StationTaco
+          station={STATIONS[4]}
           total={STATIONS.length}
           animate={mounted && !reducedMotion}
         />
-        <StationSection station={STATIONS[4]} total={STATIONS.length}>
+        <StationSection station={STATIONS[5]} total={STATIONS.length}>
           <StationContacto
             personal={personal}
             testimonials={data.testimonials}

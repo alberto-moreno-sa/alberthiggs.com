@@ -1,5 +1,10 @@
 import { HUD_LINES } from "./copy";
-import { useFlightPath, useLoadState, useStation } from "./ciudadStore";
+import {
+  useFlightPath,
+  useLoadState,
+  useStation,
+  useTraffic,
+} from "./ciudadStore";
 import { stationAt } from "./corridor";
 import { formatMetres } from "./geojson";
 
@@ -9,23 +14,30 @@ const DEFAULT_STATION_COUNT = 50;
 /**
  * Instrument readout in the top-right corner.
  *
- * The three fixed lines are the facts and render on the server. The two live
- * lines below them — active station with its projected coordinates, and tiles
- * streamed so far — update from the store and are hidden from assistive tech,
- * where a counter ticking over on every scroll would only be noise.
+ * The three fixed lines are the facts and render on the server. The live
+ * lines below them — active station with its projected coordinates, tiles
+ * streamed so far, and the traffic on the streets with its source — update
+ * from the store and are hidden from assistive tech, where a counter ticking
+ * over on every scroll would only be noise. With `still` (StaticCity on the
+ * stage) the stream line says so instead of counting tiles. The traffic is simulated over
+ * OpenStreetMap's streets and the line says so; the city is measured, the
+ * flow is not.
  */
-export const Hud = () => {
+const figure = (n: number): string => n.toLocaleString("en-US");
+export const Hud = ({ still = false }: { still?: boolean }) => {
   const station = useStation();
   const path = useFlightPath();
   const load = useLoadState();
+  const traffic = useTraffic();
 
   const count = path?.stations.length ?? DEFAULT_STATION_COUNT;
   const coords = path
     ? stationAt(station / Math.max(1, count - 1), path.stations)
     : null;
 
-  const streamLine =
-    load.source === "sample"
+  const streamLine = still
+    ? "VISTA FIJA · CAPTURA DEL VISOR EN VIVO"
+    : load.source === "sample"
       ? "MUESTRA DETERMINISTA · 300 HUELLAS"
       : load.source === "lidar"
         ? `TILES ${String(load.tiles).padStart(2, "0")} / ${load.total} · ${(load.bytes / 1e6).toFixed(1)} MB`
@@ -49,6 +61,17 @@ export const Hud = () => {
       <p aria-hidden="true" className="text-text-muted">
         {streamLine}
       </p>
+      {traffic ? (
+        <>
+          <p aria-hidden="true" className="text-text-muted max-sm:hidden">
+            FLUJO SIMULADO · {figure(traffic.vehicles)} VEHÍCULOS ·{" "}
+            {figure(traffic.people)} PEATONES
+          </p>
+          <p aria-hidden="true" className="text-text-muted">
+            {Math.round(traffic.km)} KM DE VÍAS © OPENSTREETMAP
+          </p>
+        </>
+      ) : null}
     </aside>
   );
 };
