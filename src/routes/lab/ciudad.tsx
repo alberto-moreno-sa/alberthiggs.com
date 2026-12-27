@@ -8,7 +8,7 @@ import { getCiudadData } from "~/components/ciudad/siteData";
  * A lab route: it does not touch the home page and asks crawlers to leave it
  * alone. The loader serves the same CMS content as the home (with a static
  * snapshot when the Worker has no credentials); the city itself streams from
- * the LiDAR tiles already served for /lab/survey.
+ * the LiDAR tiles under /data/city, synced from the viewer package.
  */
 export const Route = createFileRoute("/lab/ciudad")({
   loader: () => getCiudadData(),

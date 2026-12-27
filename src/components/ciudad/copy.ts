@@ -3,9 +3,10 @@
  *
  * Everything about Alberto comes from the CMS through the route loader (see
  * siteData.ts); only the instrument readout and the station labels live here,
- * in Spanish, as the concept was written. The viewer frame in Proyectos
- * carries the home's "Reforma in 3D" figures, word for word, so the two
- * never drift; its story is the project card's own, from the CMS.
+ * in Spanish, as the concept was written. The viewer frame in Proyectos and
+ * the home's Reforma section (components/Reforma.tsx) read the same figures
+ * (REFORMA), so the two never drift; the frame's story is the project card's
+ * own, from the CMS.
  */
 
 export const HUD_LINES = [
@@ -46,9 +47,9 @@ export const STATIONS: readonly Station[] = [
 ];
 
 /**
- * The viewer frame in station 04: the home's figures (components/Survey.tsx),
- * as they read there. The home's intro is not repeated: the project card
- * above the frame tells that story from the CMS.
+ * The figures under the viewer frame, in station 04 and in the home's Reforma
+ * section (components/Reforma.tsx). The home's intro is not repeated on the
+ * page: the project card above the frame tells that story from the CMS.
  */
 export const REFORMA = {
   stats: [

@@ -203,9 +203,9 @@ export const SITE_SNAPSHOT: SiteData = {
       shortDescription:
         "Recovers measured heights for 12,414 Mexico City buildings by cross-referencing public LiDAR with open footprints, then streams the city in 3.9 MB.",
       longDescription:
-        "Building footprints are easy to come by; their heights are not — along Paseo de la Reforma only 7% carry one. This measures them instead: each footprint is rasterised against INEGI's public 1.5 m LiDAR surface and terrain models, taking the 85th percentile of the roof minus the median ground underneath, which recovers a height for 99.5% of them. The towers land within a few metres of their published figures. A companion WebGL viewer streams the result as 50 KB tiles through a memory-bounded LRU cache.",
+        "Building footprints are easy to come by; their heights are not — along Paseo de la Reforma only 7% carry one. This measures them instead: each footprint is rasterised against INEGI's public 1.5 m LiDAR surface and terrain models, taking the 85th percentile of the roof minus the median ground underneath, which recovers a height for 99.5% of them. The towers land within a few metres of their published figures. A companion WebGL viewer draws the result as a wireframe city, streamed as 50 KB tiles and flown down the avenue.",
       githubUrl: "https://github.com/alberto-moreno-sa/cdmx-lidar",
-      liveUrl: "https://alberthiggs.com/lab/survey",
+      liveUrl: "https://alberthiggs.com/lab/visor",
       technologies: [
         "Python",
         "NumPy",

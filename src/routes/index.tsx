@@ -13,7 +13,7 @@ import Contact from "~/components/Contact";
 import Testimonials from "~/components/Testimonials";
 import Footer from "~/components/Footer";
 import TacoBuilder from "~/components/TacoBuilder";
-import Survey from "~/components/Survey";
+import Reforma from "~/components/Reforma";
 
 const getSiteData = createServerFn().handler(async () => {
   const client = new ContentfulClient(
@@ -49,7 +49,7 @@ function Index() {
           githubUrl={data.personal.githubUrl}
         />
         <Skills skillCategories={data.skills} />
-        <Survey />
+        <Reforma />
         <TacoBuilder />
         <Testimonials testimonials={data.testimonials} />
         <Contact personalInfo={data.personal} />

@@ -4,6 +4,7 @@ import {
   useState,
   type KeyboardEvent,
   type PointerEvent,
+  type ReactNode,
 } from "react";
 import { Link } from "@tanstack/react-router";
 import { cn } from "~/lib/cn";
@@ -43,6 +44,18 @@ const CORNER =
 /** Viewfinder brackets at the frame's corners. */
 const BRACKET = "pointer-events-none absolute h-4 w-4 border-accent/90";
 
+/** The frame's own words, in its corners: Spanish on the page, English on the home. */
+export interface FrameLabels {
+  lang: "es" | "en";
+  /** top left */
+  title: string;
+  /** bottom left while live, and the part of it only wide screens show */
+  help: string;
+  helpMore: string;
+  /** bottom left while not live */
+  still: string;
+}
+
 const useMounted = (): boolean => {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -53,7 +66,7 @@ const useMounted = (): boolean => {
  * The city itself, in a frame: the live proof under the flyover project's
  * card in station 04 (StationProyectos).
  *
- * The home's "Reforma in 3D" section, rebuilt for this page. Nothing new is
+ * What the home's Reforma section shows, on this page. Nothing new is
  * drawn: the frame is a window in the stage veil (useVeilHole) through which
  * the same wire the whole page flies over is seen whole, centred and
  * undimmed, and while the frame is on screen the visitor has the camera —
@@ -73,16 +86,33 @@ const useMounted = (): boolean => {
  * With `full` (CiudadVisor, /lab/visor) the frame grows to fill its flex
  * parent instead of following its width, and the figures and the link to
  * the full viewer are left out: the page is the full viewer.
+ *
+ * With `stage` (the home's Reforma section, components/Reforma.tsx) the
+ * canvas and its labels are drawn inside the frame rather than on a stage
+ * behind the page: there is no veil to open, and the canvas picks in the
+ * frame's own pixels. `labels` puts the corner words in the host's language.
  */
 export const ReformaFrame = ({
   station,
   live,
   full = false,
+  stage,
+  labels,
 }: {
   station: Station;
   live: boolean;
   full?: boolean;
+  /** Embedded: what to draw inside the frame (the canvas and its labels, or a still). */
+  stage?: ReactNode;
+  labels?: FrameLabels;
 }) => {
+  const words: FrameLabels = labels ?? {
+    lang: "es",
+    title: full ? "Visor · Reforma" : `Estación ${station.index} · Visor`,
+    help: "Arrastra para girar",
+    helpMore: " · flechas para moverte · pellizca para acercar",
+    still: "Visor estático",
+  };
   const frameRef = useRef<HTMLDivElement>(null);
   const mounted = useMounted();
   const path = useFlightPath();
@@ -94,7 +124,8 @@ export const ReformaFrame = ({
     ? stationAt(current / Math.max(1, count - 1), path.stations)
     : null;
 
-  useVeilHole(frameRef, live);
+  // Embedded, the stage is inside the frame: nothing to cut a hole in.
+  useVeilHole(frameRef, live && !stage);
 
   // The frame takes the camera once half of it is on screen and gives it back
   // when it leaves — or when the page does.
@@ -156,11 +187,23 @@ export const ReformaFrame = ({
     if (!prev) {
       // A free cursor: tell the canvas where, so it can name the building.
       if (e.pointerType === "mouse") {
+        // The canvas picks in its own pixels: the viewport's on the page,
+        // the frame's when the stage is drawn inside it.
+        const box = stage
+          ? e.currentTarget.getBoundingClientRect()
+          : {
+              left: 0,
+              top: 0,
+              width: window.innerWidth,
+              height: window.innerHeight,
+            };
+        const x = e.clientX - box.left;
+        const y = e.clientY - box.top;
         ciudadStore.setPointer({
-          x: e.clientX,
-          y: e.clientY,
-          nx: (e.clientX / window.innerWidth) * 2 - 1,
-          ny: -(e.clientY / window.innerHeight) * 2 + 1,
+          x,
+          y,
+          nx: (x / box.width) * 2 - 1,
+          ny: -(y / box.height) * 2 + 1,
         });
       }
       return;
@@ -203,10 +246,13 @@ export const ReformaFrame = ({
     }
   };
 
+  // Embedded, what shows while the viewer is not live is the host's business.
   const note = !mounted
     ? null
     : !live
-      ? "Live viewer off — it needs WebGL and motion"
+      ? stage
+        ? null
+        : "Live viewer off — it needs WebGL and motion"
       : !load.ready
         ? "Streaming the city…"
         : null;
@@ -238,6 +284,10 @@ export const ReformaFrame = ({
                 : "h-[min(125cqw,62vh)] sm:h-[min(70cqw,70vh)] lg:h-[min(56.25cqw,78vh)]",
             )}
           >
+            {stage ? (
+              <div className="absolute inset-0 overflow-hidden">{stage}</div>
+            ) : null}
+
             {live ? (
               <div
                 aria-hidden="true"
@@ -265,10 +315,10 @@ export const ReformaFrame = ({
 
             <span
               aria-hidden="true"
-              lang="es"
+              lang={words.lang}
               className={cn(CORNER, "left-3 top-3")}
             >
-              {full ? "Visor · Reforma" : `Estación ${station.index} · Visor`}
+              {words.title}
             </span>
             <span
               aria-hidden="true"
@@ -280,19 +330,16 @@ export const ReformaFrame = ({
             </span>
             <span
               aria-hidden="true"
-              lang="es"
+              lang={words.lang}
               className={cn(CORNER, "bottom-3 left-3")}
             >
               {live ? (
                 <>
-                  Arrastra para girar
-                  <span className="max-sm:hidden">
-                    {" "}
-                    · flechas para moverte · pellizca para acercar
-                  </span>
+                  {words.help}
+                  <span className="max-sm:hidden">{words.helpMore}</span>
                 </>
               ) : (
-                "Visor estático"
+                words.still
               )}
             </span>
             <span aria-hidden="true" className={cn(CORNER, "bottom-3 right-3")}>

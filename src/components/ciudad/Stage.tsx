@@ -7,46 +7,18 @@
  * the legibility veil the viewer frame opens (useVeilHole), the solid veil
  * around that frame, and the landmark labels the canvas places.
  */
-import { Component, Suspense, lazy, type ReactNode } from "react";
+import { Suspense, lazy } from "react";
 import { cn } from "~/lib/cn";
+import { StageBoundary } from "./StageBoundary";
 import {
   LandmarkLabels,
   StaticCity,
   VEIL_ID,
   VEIL_SOLID_ID,
-  ciudadStore,
 } from "@alberthiggs/ciudad-viewer";
 
 // three.js only ever reaches the browser, and only when it will be drawn.
 const CityCanvas = lazy(() => import("@alberthiggs/ciudad-viewer/canvas"));
-
-/**
- * Keeps a broken stage from taking the page with it.
- *
- * Suspense does not catch errors. Without this, a canvas chunk that 404s after
- * a deploy, or a renderer that throws on a GPU the probe misjudged, would
- * unwind to the root errorComponent and replace the server-rendered copy with
- * a 500 screen. Here it logs, marks the stage as lost, and the card stays.
- */
-class StageBoundary extends Component<
-  { children: ReactNode },
-  { failed: boolean }
-> {
-  state = { failed: false };
-
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-
-  componentDidCatch(error: unknown) {
-    console.error("[ciudad] stage failed, staying on the card:", error);
-    ciudadStore.setLoad({ lost: true });
-  }
-
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
 
 export const Stage = ({ live, still }: { live: boolean; still: boolean }) => (
   <div

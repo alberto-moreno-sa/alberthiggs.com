@@ -4,21 +4,21 @@ Personal portfolio site, built with [TanStack Start](https://tanstack.com/start)
 
 ## Tech Stack
 
-| Category  | Technology                                                                                                      |
-| --------- | --------------------------------------------------------------------------------------------------------------- |
-| Framework | [TanStack Start](https://tanstack.com/start) + [Vite](https://vite.dev/) v8                                     |
-| Language  | [TypeScript](https://www.typescriptlang.org/) 5                                                                 |
-| Styling   | [Tailwind CSS](https://tailwindcss.com/) v4 (CSS-first `@theme`)                                                |
-| 3D        | [@alberthiggs/ciudad-viewer](https://github.com/alberto-moreno-sa/ciudad-viewer) — three.js, @react-three/fiber |
-| CMS       | [Contentful](https://www.contentful.com/) (GraphQL Content API)                                                 |
-| Hosting   | [Cloudflare Workers](https://workers.cloudflare.com/) (static assets + SSR)                                     |
-| Analytics | Google Analytics 4                                                                                              |
-| Runtime   | Node.js >= 22 (wrangler 4 requires it)                                                                          |
+| Category  | Technology                                                                               |
+| --------- | ---------------------------------------------------------------------------------------- |
+| Framework | [TanStack Start](https://tanstack.com/start) + [Vite](https://vite.dev/) v8              |
+| Language  | [TypeScript](https://www.typescriptlang.org/) 5                                          |
+| Styling   | [Tailwind CSS](https://tailwindcss.com/) v4 (CSS-first `@theme`)                         |
+| 3D        | [@alberthiggs/ciudad-viewer](https://github.com/alberto-moreno-sa/cdmx-lidar) — three.js |
+| CMS       | [Contentful](https://www.contentful.com/) (GraphQL Content API)                          |
+| Hosting   | [Cloudflare Workers](https://workers.cloudflare.com/) (static assets + SSR)              |
+| Analytics | Google Analytics 4                                                                       |
+| Runtime   | Node.js >= 22 (wrangler 4 requires it)                                                   |
 
 ## Features
 
 - **Headless CMS** — bio, experience, projects, skills and testimonials live in Contentful, fetched in a single GraphQL query and validated at the boundary, so a malformed section degrades on its own instead of taking down the page
-- **Reforma in 3D** — 12,414 buildings extruded to heights measured from INEGI LiDAR, streamed as ~50 KB tiles through a memory-bounded LRU cache; loaded lazily behind a click so it costs nothing for visitors who scroll past. The viewer, its wireframe engine and the LiDAR tiles live in [@alberthiggs/ciudad-viewer](https://github.com/alberto-moreno-sa/ciudad-viewer) and come in as a package
+- **Reforma in wireframe** — 12,414 buildings drawn as wire at heights measured from INEGI LiDAR, streamed as ~50 KB tiles and flown down the avenue with simulated traffic; on the home it loads behind a click so it costs nothing for visitors who scroll past, and `/lab/visor` is the same viewer full screen. The engine, the React bindings and the LiDAR tiles live in [@alberthiggs/ciudad-viewer](https://github.com/alberto-moreno-sa/cdmx-lidar), next to the pipeline that measured the heights, and come in as a package
 - **Edge-cached SSR** — the rendered document is served from Cloudflare's edge with `stale-while-revalidate`, so repeat visits do not re-invoke the Worker
 - **Image proxy** — Contentful assets are served same-origin through `/asset/*`, resized and converted to WebP, which keeps the CMS domain out of the CSP entirely
 - **Scroll-driven animations** — IntersectionObserver reveals with staggered delays
@@ -35,7 +35,9 @@ src/
 ├── routes/                  # File-based routing (TanStack Router)
 │   ├── __root.tsx           # Document shell, head, skip link, error pages
 │   ├── index.tsx            # Home — loader + section layout
-│   ├── lab/survey.tsx       # Full-screen 3D viewer
+│   ├── lab/ciudad.tsx       # /lab/ciudad — the city page (hero prototype)
+│   ├── lab/visor.tsx        # /lab/visor — the wireframe viewer full screen
+│   ├── lab/survey.tsx       # Redirects the old viewer's URL to /lab/visor
 │   ├── asset.$type.$slug.ts # Server route: same-origin Contentful image proxy
 │   ├── resume.ts            # Server route: same-origin résumé proxy
 │   └── sitemap[.]xml.ts     # Server route
@@ -51,7 +53,7 @@ src/
 │   ├── Navbar.tsx           # Sticky nav with scroll tracking
 │   ├── Projects.tsx         # Featured & filtered project sliders
 │   ├── Skills.tsx           # Skill categories grid
-│   ├── Survey.tsx           # Reforma section — gates the 3D viewer
+│   ├── Reforma.tsx          # Reforma section — the wireframe city in a frame, live behind a click
 │   ├── TacoBuilder.tsx      # Scroll-driven taco assembly
 │   └── Testimonials.tsx
 ├── hooks/
