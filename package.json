@@ -17,7 +17,7 @@
     "prebuild": "node scripts/sync-city-data.mjs"
   },
   "dependencies": {
-    "@alberthiggs/ciudad-viewer": "file:../../../../ciudad-viewer/alberthiggs-ciudad-viewer-0.1.0.tgz",
+    "@alberthiggs/ciudad-viewer": "git+file:///Users/alberthiggs/Documents/Develoment/projects/personal/ciudad-viewer#v0.1.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@tanstack/react-router": "^1.170.23",
