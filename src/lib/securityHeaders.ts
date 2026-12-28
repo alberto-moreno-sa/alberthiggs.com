@@ -6,11 +6,12 @@
  * setResponseHeader — same headers, same per-request nonce, different seam.
  */
 export const securityHeaders = (nonce: string): Record<string, string> => ({
-  // Content only changes when Contentful is edited, so let the edge answer
-  // repeat visits instead of re-running the Worker for a fetch and a full SSR
-  // pass. stale-while-revalidate means a CMS edit never makes a visitor wait.
-  "Cache-Control":
-    "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+  // The browser must ask every time. Each build names its assets by content
+  // hash, so a document from before a deploy points at files that no longer
+  // exist; a stale copy, served while revalidating, is a page without its
+  // stylesheet. Repeat visits are cheap anyway: server.ts keeps the rendered
+  // HTML at the edge, under a key that changes with every build.
+  "Cache-Control": "public, max-age=0, must-revalidate",
 
   // Prevent clickjacking
   "X-Frame-Options": "DENY",

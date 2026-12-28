@@ -23,8 +23,22 @@ import { securityHeaders } from "~/lib/securityHeaders";
  */
 const handler = createStartHandler(defaultStreamHandler);
 
-/** Matches the document's `s-maxage` in securityHeaders.ts. */
+/**
+ * How long a rendered document stays at the edge. The browser never keeps
+ * one (securityHeaders.ts); this is the only cache the HTML has.
+ */
 const HTML_TTL_SECONDS = 3600;
+
+/**
+ * A hashed asset that is not there belongs to another build: the browser got
+ * its document from an older deploy, or the newer one. The 404 must not
+ * outlive the moment — a cached one would keep answering for a file that
+ * exists on the next request — and the app's HTML 404 page is the wrong body
+ * for a stylesheet or script URL anyway.
+ */
+const isMissingAsset = (request: Request, response: Response): boolean =>
+  response.status === 404 &&
+  new URL(request.url).pathname.startsWith("/assets/");
 
 /**
  * Give every response its own nonce, even one replayed from cache.
@@ -88,6 +102,17 @@ export default {
           c: ExecutionContext,
         ) => Promise<Response>
       )(request, env, ctx));
+
+    if (isMissingAsset(request, response)) {
+      return new Response("Not found", {
+        status: 404,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
+    }
 
     const headers = new Headers(response.headers);
     for (const [name, value] of Object.entries(securityHeaders(nonce))) {
