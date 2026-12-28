@@ -2,6 +2,7 @@ import {
   createStartHandler,
   defaultStreamHandler,
 } from "@tanstack/react-start/server";
+import { CITY_PRELOAD_ATTR, cityPreloadTag } from "~/lib/cityPreload";
 import { securityHeaders } from "~/lib/securityHeaders";
 
 /**
@@ -49,15 +50,33 @@ const isMissingAsset = (request: Request, response: Response): boolean =>
  * the body and rewrites every `nonce` attribute to the value this request will
  * advertise in its own CSP header, so the two always agree and no two visitors
  * share a nonce.
+ *
+ * The same pass writes the city's preload script (lib/cityPreload.ts) into
+ * the pages that ask for it on `<html>`, right after `<meta charset>`: ahead
+ * of the stylesheet, which an inline script would otherwise wait for, and
+ * under this request's nonce. Inserted markup is not rewritten, so the
+ * `[nonce]` handler below never sees it.
  */
-const withNonce = (response: Response, nonce: string): Response =>
-  new HTMLRewriter()
+const withNonce = (response: Response, nonce: string): Response => {
+  let drawsCity = false;
+  return new HTMLRewriter()
+    .on(`html[${CITY_PRELOAD_ATTR}]`, {
+      element() {
+        drawsCity = true;
+      },
+    })
+    .on("meta[charset]", {
+      element(element) {
+        if (drawsCity) element.after(cityPreloadTag(nonce), { html: true });
+      },
+    })
     .on("[nonce]", {
       element(element) {
         element.setAttribute("nonce", nonce);
       },
     })
     .transform(response);
+};
 
 /**
  * Cloudflare's shared edge cache — the same one the CDN uses, and the one the

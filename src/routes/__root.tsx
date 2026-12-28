@@ -4,10 +4,12 @@ import {
   Outlet,
   Scripts,
   createRootRoute,
+  useMatches,
 } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { env } from "cloudflare:workers";
 import { GoogleAnalytics } from "~/components/GoogleAnalytics";
+import { CITY_PRELOAD_ATTR } from "~/lib/cityPreload";
 import { rootLinks, rootMeta } from "~/lib/seo";
 import appCss from "~/styles.css?url";
 
@@ -43,9 +45,16 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   const { gaTrackingId } = Route.useLoaderData();
+  // A page that draws the city says so on <html>, and the Worker sends the
+  // city's index and streets out with its HTML (lib/cityPreload.ts).
+  const drawsCity = useMatches().some((m) => m.staticData.cityPreload);
 
   return (
-    <html lang="en" className="dark">
+    <html
+      lang="en"
+      className="dark"
+      {...(drawsCity ? { [CITY_PRELOAD_ATTR]: "" } : {})}
+    >
       <head>
         <HeadContent />
       </head>

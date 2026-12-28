@@ -1,15 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CiudadVisor } from "~/components/ciudad/CiudadVisor";
-import { cityPreloadLinks } from "~/lib/cityPreload";
 
 /**
  * /visor — the city's live viewer on its own, full screen: where "Open the
  * full viewer" on the home and "Open full screen" under station 04's frame
- * lead (see CiudadVisor).
+ * lead (see CiudadVisor). The city's index and streets go out with the
+ * HTML (CityPreload, via the shell).
  */
 export const Route = createFileRoute("/visor")({
+  staticData: { cityPreload: true },
   head: () => ({
-    links: cityPreloadLinks,
     meta: [
       { title: "City viewer — Alberto Moreno" },
       {
