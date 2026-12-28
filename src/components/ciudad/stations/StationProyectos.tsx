@@ -1,22 +1,7 @@
-import { useRef } from "react";
 import type { ResolvedProject } from "~/lib/contentful";
-import { cn } from "~/lib/cn";
 import { Pill } from "~/components/ui/Pill";
 import { ExternalLinkIcon, GitHubIcon } from "~/components/ui/icons";
-import type { Station } from "../copy";
-import { StationHeader } from "../StationHeader";
-import { revealClass, useStationReveal } from "../useStationReveal";
-import {
-  CHIP,
-  CONTAINER,
-  EXTERNAL,
-  HEADING,
-  ITEM,
-  META,
-  PANEL,
-  SUBHEAD,
-} from "./panel";
-import { ReformaFrame } from "./ReformaFrame";
+import { CHIP, EXTERNAL, HEADING, ITEM, META, PANEL, SUBHEAD } from "./panel";
 
 const Links = ({ project: p }: { project: ResolvedProject }) => (
   <div className="flex shrink-0 items-center gap-3">
@@ -98,9 +83,6 @@ const FeaturedCard = ({
   </article>
 );
 
-/** The column the cards sit in, as StationSection lays it out. */
-const COLUMN = "max-w-(--ciudad-column) space-y-6";
-
 /** "More Projects": the rest, one line each. */
 const MoreProjects = ({ more }: { more: ResolvedProject[] }) => (
   <div className={PANEL}>
@@ -133,59 +115,21 @@ const MoreProjects = ({ more }: { more: ResolvedProject[] }) => (
 );
 
 /**
- * Station 04: the projects, with the city itself as the first one's demo.
- *
- * The flyover project's card comes first, in the column; under it, spanning
- * the container, the frame (ReformaFrame) through which the same wire the
- * page flies over is seen whole and handled: the live proof next to the
- * project it belongs to, its story told once, by the card. The other featured
- * projects and the rest follow, back in the column.
+ * Station 04: the featured projects, each on its card with the flyover one
+ * first, and the rest in one panel. The city itself, to be handled, is the
+ * next station (StationVisor).
  */
 export const StationProyectos = ({
-  station,
-  total,
-  live,
   featured,
   more,
 }: {
-  station: Station;
-  total: number;
-  live: boolean;
   featured: ResolvedProject[];
   more: ResolvedProject[];
-}) => {
-  const ref = useRef<HTMLElement>(null);
-  const active = useStationReveal(ref);
-  const titleId = `${station.id}-title`;
-  const [flyover, ...others] = featured;
-
-  return (
-    <section
-      ref={ref}
-      id={station.id}
-      aria-labelledby={titleId}
-      data-active={active}
-      className="relative py-24"
-    >
-      <div className={cn(CONTAINER, revealClass(active))}>
-        <StationHeader station={station} total={total} titleId={titleId} />
-        {flyover ? (
-          <div className={cn("mt-4 lg:mt-8", COLUMN)}>
-            <FeaturedCard project={flyover} flyover />
-          </div>
-        ) : null}
-
-        <ReformaFrame station={station} live={live} />
-
-        {others.length > 0 || more.length > 0 ? (
-          <div className={cn("mt-12", COLUMN)}>
-            {others.map((p) => (
-              <FeaturedCard key={p.slug} project={p} flyover={false} />
-            ))}
-            {more.length > 0 ? <MoreProjects more={more} /> : null}
-          </div>
-        ) : null}
-      </div>
-    </section>
-  );
-};
+}) => (
+  <>
+    {featured.map((p, i) => (
+      <FeaturedCard key={p.slug} project={p} flyover={i === 0} />
+    ))}
+    {more.length > 0 ? <MoreProjects more={more} /> : null}
+  </>
+);

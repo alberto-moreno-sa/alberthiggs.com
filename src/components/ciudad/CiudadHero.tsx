@@ -26,6 +26,7 @@ import { StationSobreMi } from "./stations/StationSobreMi";
 import { StationTaco } from "./stations/StationTaco";
 import { StationTestimonios } from "./stations/StationTestimonios";
 import { StationTrayectoria } from "./stations/StationTrayectoria";
+import { StationVisor } from "./stations/StationVisor";
 import { BAND, CONTAINER } from "./stations/panel";
 
 const route = getRouteApi("/");
@@ -45,8 +46,8 @@ const route = getRouteApi("/");
  *
  * Every word about Alberto comes from the route loader (the CMS, or the
  * snapshot), dealt out to the stations by `stationContent`; the taco's layers
- * come from `components/taco`. Station 04, Proyectos, holds the city itself
- * in a frame that opens the veil (VEIL_ID) and takes the camera.
+ * come from `components/taco`. Station 05, Visor, holds the city itself in a
+ * frame that opens the veil (VEIL_ID) and takes the camera.
  */
 export const CiudadHero = () => {
   const data = route.useLoaderData();
@@ -61,6 +62,8 @@ export const CiudadHero = () => {
   const reducedMotion = usePrefersReducedMotion();
   const load = useLoadState();
   useScrollDrive({ holdId: TACO_STATION_ID });
+
+  const [hudCovered, setHudCovered] = useState(false);
 
   const showCard = live ? !load.ready : !still;
 
@@ -86,11 +89,16 @@ export const CiudadHero = () => {
       <Stage live={live} still={still} />
 
       {/* Below lg the copy and the city share the width, so the readout
-          stays with the hero instead of floating over the stations' text. */}
+          stays with the hero instead of floating over the stations' text.
+          From lg up it stays put, and gives way to the one station that is
+          as wide as the page. */}
       <Hud
         lines={HUD_LINES}
         still={still}
-        className="max-lg:absolute legacy-hidden"
+        className={cn(
+          "max-lg:absolute legacy-hidden transition-opacity duration-300",
+          hudCovered && "lg:opacity-0",
+        )}
       />
 
       <main id="main-content" className="relative z-10">
@@ -190,22 +198,24 @@ export const CiudadHero = () => {
             skills={data.skills}
           />
         </StationSection>
-        <StationProyectos
-          station={STATIONS[3]}
+        <StationSection station={STATIONS[3]} total={STATIONS.length}>
+          <StationProyectos featured={projects.featured} more={projects.more} />
+        </StationSection>
+        <StationVisor
+          station={STATIONS[4]}
           total={STATIONS.length}
           live={live}
-          featured={projects.featured}
-          more={projects.more}
+          onUnderHud={setHudCovered}
         />
         <StationTaco
-          station={STATIONS[4]}
+          station={STATIONS[5]}
           total={STATIONS.length}
           animate={mounted && !reducedMotion}
         />
-        <StationSection station={STATIONS[5]} total={STATIONS.length}>
+        <StationSection station={STATIONS[6]} total={STATIONS.length}>
           <StationTestimonios testimonials={data.testimonials} />
         </StationSection>
-        <StationSection station={STATIONS[6]} total={STATIONS.length}>
+        <StationSection station={STATIONS[7]} total={STATIONS.length}>
           <StationContacto personal={personal} />
         </StationSection>
 

@@ -67,7 +67,13 @@ const MOVES: ReadonlyArray<{ what: Nudge; glyph: string; label: string }> = [
  * and Space or Enter on it plays. Nothing here listens at window level, so
  * the page's own keys keep working below the frame.
  */
-export const ReformaControls = ({ count }: { count: number }) => {
+export const ReformaControls = ({
+  count,
+  opensAt,
+}: {
+  count: number;
+  opensAt?: number;
+}) => {
   const viewer = useViewer();
   const path = useFlightPath();
   const landmarks = useLandmarks();
@@ -104,14 +110,15 @@ export const ReformaControls = ({ count }: { count: number }) => {
   const move = (what: Nudge) =>
     ciudadStore.setViewer(nudge(ciudadStore.getViewer(), what, count));
 
-  // Back to the opening view: over the avenue, looking up it (avenue.ts).
-  // Back to the flight: the scroll's own pose, which drives the playhead
-  // again until the visitor takes it.
+  // Back to the opening view: where the frame opens, or else the flight — the
+  // scroll's own pose, which drives the playhead again until the visitor
+  // takes it.
   const reset = () =>
     ciudadStore.setViewer({
       ...INITIAL_VIEWER,
       active: true,
-      t: ciudadStore.getProgress(),
+      t: opensAt ?? ciudadStore.getProgress(),
+      touched: opensAt !== undefined,
     });
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
@@ -329,7 +336,7 @@ export const ReformaControls = ({ count }: { count: number }) => {
         <button
           type="button"
           onClick={reset}
-          aria-label="Back to the flight"
+          aria-label="Back to the opening view"
           className={BUTTON}
         >
           ⟲

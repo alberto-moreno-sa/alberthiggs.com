@@ -53,7 +53,7 @@ export const Stage = ({ live, still }: { live: boolean; still: boolean }) => (
       aria-hidden="true"
       className="ciudad-veil pointer-events-none absolute inset-0"
     />
-    {/* The viewer frame in Proyectos fades this in around itself (useVeilHole). */}
+    {/* The viewer frame in station 05 fades this in around itself (useVeilHole). */}
     <div
       id={VEIL_SOLID_ID}
       aria-hidden="true"

@@ -20,7 +20,7 @@ const LABELS =
   "pointer-events-none absolute inset-y-0 -inset-x-2 font-mono text-[clamp(10px,2.8vw,12px)] uppercase leading-none tracking-[0.1em] text-accent/80 lg:inset-[1.5%] lg:text-[2.25cqw] lg:tracking-[0.133em]";
 
 /**
- * The bed and the ring station 05's taco sits in: a square, viewBox 400.
+ * The bed and the ring station 06's taco sits in: a square, viewBox 400.
  *
  * The bed is a radial of the stage colour, near-opaque at the centre and
  * gone at the rim, so the city's wire stays out of the drawing without a

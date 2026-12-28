@@ -3,8 +3,7 @@
  *
  * Everything about Alberto comes from the CMS through the route loader (see
  * siteData.ts); only the instrument readout and the station labels live here.
- * The viewer frame in Projects reads its figures from REFORMA; its story is
- * the project card's own, from the CMS.
+ * The viewer's station reads its description and figures from REFORMA.
  */
 
 export const HUD_LINES = [
@@ -23,32 +22,39 @@ export interface Station {
 /** The id of the taco's station: its section is also where the camera holds. */
 export const TACO_STATION_ID = "taco";
 
+/** The id of the viewer's station: /visor leads back to it. */
+export const VIEWER_STATION_ID = "visor";
+
 /**
- * The seven stops along the corridor, in order: who I am, what I
- * do now, where I have been, what I have made — with the city itself in a
- * frame, as the first project's live proof — how I build (the taco), who
- * vouches, and how to reach me.
+ * The eight stops along the corridor, in order: who I am, what I
+ * do now, where I have been, what I have made, the city itself in a frame,
+ * how I build (the taco), who vouches, and how to reach me.
  */
 export const STATIONS: readonly Station[] = [
   { id: "sobre-mi", index: "01", label: "About", title: "About Me" },
   { id: "ahora", index: "02", label: "Now", title: "Now" },
   { id: "trayectoria", index: "03", label: "Trajectory", title: "Trajectory" },
   { id: "proyectos", index: "04", label: "Projects", title: "Projects" },
-  { id: TACO_STATION_ID, index: "05", label: "Taco", title: "Build Your Taco" },
+  {
+    id: VIEWER_STATION_ID,
+    index: "05",
+    label: "Viewer",
+    title: "Explore the City",
+  },
+  { id: TACO_STATION_ID, index: "06", label: "Taco", title: "Build Your Taco" },
   {
     id: "testimonios",
-    index: "06",
+    index: "07",
     label: "Testimonials",
     title: "Testimonials",
   },
-  { id: "contacto", index: "07", label: "Contact", title: "Get in touch" },
+  { id: "contacto", index: "08", label: "Contact", title: "Get in touch" },
 ];
 
-/**
- * The figures under the viewer frame in station 04. No intro goes with them:
- * the project card above the frame tells that story from the CMS.
- */
+/** What the viewer's station says over the frame, and the figures under it. */
 export const REFORMA = {
+  description:
+    "The city behind this page, up close. The buildings along Paseo de la Reforma, in Mexico City, stand at the heights public LiDAR measured; the streets come from OpenStreetMap and the traffic is simulated.",
   stats: [
     { value: "12,414", label: "buildings" },
     { value: "99.5%", label: "heights measured" },
