@@ -1,6 +1,6 @@
 # alberthiggs.com
 
-Personal portfolio site, built with [TanStack Start](https://tanstack.com/start) and [Tailwind CSS](https://tailwindcss.com/), rendered on [Cloudflare Workers](https://workers.cloudflare.com/) and driven by content from [Contentful](https://www.contentful.com/). The page is a flight over Paseo de la Reforma, drawn in wireframe from public LiDAR data, with the portfolio laid out as seven stations along the avenue.
+Personal portfolio site, built with [TanStack Start](https://tanstack.com/start) and [Tailwind CSS](https://tailwindcss.com/), rendered on [Cloudflare Workers](https://workers.cloudflare.com/) and driven by content from [Contentful](https://www.contentful.com/). The page is a flight over Paseo de la Reforma, drawn in wireframe from public LiDAR data, with the portfolio laid out as eight stations along the avenue.
 
 ![The home: the city in wireframe behind the hero](docs/home.png)
 
@@ -19,7 +19,7 @@ Personal portfolio site, built with [TanStack Start](https://tanstack.com/start)
 
 ## Features
 
-- **The city** — the page is a flight over Paseo de la Reforma: 12,414 buildings drawn as wire at heights measured from INEGI LiDAR, streamed as ~50 KB tiles behind the copy and flown down the avenue by scroll, with simulated traffic and the landmarks labelled. Station 04 puts the city in a frame to orbit, zoom and walk the flight line, and `/visor` is that frame full screen. Where WebGL or motion is unavailable a still of the same view stands in, server-rendered. The engine, the React bindings and the tiles live in [@alberthiggs/ciudad-viewer](https://github.com/alberto-moreno-sa/cdmx-lidar), next to the pipeline that measured the heights, and come in as a package
+- **The city** — the page is a flight over Paseo de la Reforma: 12,414 buildings drawn as wire at heights measured from INEGI LiDAR, streamed as ~50 KB tiles behind the copy and flown down the avenue by scroll, with simulated traffic and the landmarks labelled. Station 05 puts the city in a frame to orbit, zoom and walk the flight line, and `/visor` is that frame full screen. Where WebGL or motion is unavailable a still of the same view stands in, server-rendered. The engine, the React bindings and the tiles live in [@alberthiggs/ciudad-viewer](https://github.com/alberto-moreno-sa/cdmx-lidar), next to the pipeline that measured the heights, and come in as a package
 - **Headless CMS** — bio, experience, projects, skills and testimonials live in Contentful, fetched in a single GraphQL query and validated at the boundary, so a malformed section degrades on its own instead of taking down the page; a static snapshot stands in when the Worker has no credentials or the CMS is down
 - **Seven stations** — who I am, now, the record, the projects, the taco, who vouches and how to reach me, laid out along the avenue; each reveals as it scrolls into view and the HUD reads the camera's position as it passes
 - **Taco scan** — the taco assembled layer by layer by scroll, scanned into place over the city

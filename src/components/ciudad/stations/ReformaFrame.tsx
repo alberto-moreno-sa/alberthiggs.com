@@ -5,7 +5,6 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
-import { Link } from "@tanstack/react-router";
 import { cn } from "~/lib/cn";
 import {
   ORBIT,
@@ -50,10 +49,7 @@ const useMounted = (): boolean => {
 };
 
 /**
- * The city itself, in a frame: the live proof under the flyover project's
- * card in station 04 (StationProyectos).
- *
- * The city in a frame, inside station 04. Nothing new is
+ * The city itself, in a frame, for station 05 (StationVisor). Nothing new is
  * drawn: the frame is a window in the stage veil (useVeilHole) through which
  * the same wire the whole page flies over is seen whole, centred and
  * undimmed, and while the frame is on screen the visitor has the camera —
@@ -62,26 +58,28 @@ const useMounted = (): boolean => {
  * scrubber or play to walk the fifty stations (ReformaControls; the maths
  * in viewer.ts, read by CityCanvas). The whole flight runs down the avenue
  * (avenue.ts), so the frame opens over it wherever the scroll is, and until
- * they touch it the scroll keeps flying: entering the frame is not a cut,
- * and leaving it gives the camera back.
- * It carries no prose of its own: the card above tells the story, the
- * figures and the link to the full viewer sit under the frame.
+ * they touch it the scroll keeps flying. With `opensAt` (0–1 along the line)
+ * the camera glides there instead and waits. Leaving the frame gives the
+ * camera back to the scroll.
+ * It carries no prose of its own, only the figures under it: the station says
+ * what it is and leads to the full viewer.
  *
- * Static (server render, no WebGL, reduced motion): the figures and the link
- * around an outlined frame; no controls, nothing to hold.
+ * Static (server render, no WebGL, reduced motion): the figures under an
+ * outlined frame; no controls, nothing to hold.
  *
  * With `full` (CiudadVisor, /visor) the frame grows to fill its flex
- * parent instead of following its width, and the figures and the link to
- * the full viewer are left out: the page is the full viewer.
+ * parent instead of following its width, and the figures are left out.
  */
 export const ReformaFrame = ({
   station,
   live,
   full = false,
+  opensAt,
 }: {
   station: Station;
   live: boolean;
   full?: boolean;
+  opensAt?: number;
 }) => {
   const frameRef = useRef<HTMLDivElement>(null);
   const mounted = useMounted();
@@ -105,7 +103,10 @@ export const ReformaFrame = ({
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.intersectionRatio >= ACTIVE_RATIO) {
-          if (!ciudadStore.getViewer().active) ciudadStore.activateViewer();
+          if (ciudadStore.getViewer().active) return;
+          ciudadStore.activateViewer();
+          if (opensAt !== undefined)
+            ciudadStore.setViewer({ t: opensAt, touched: true });
         } else {
           ciudadStore.deactivateViewer();
         }
@@ -117,7 +118,7 @@ export const ReformaFrame = ({
       observer.disconnect();
       ciudadStore.deactivateViewer();
     };
-  }, [live]);
+  }, [live, opensAt]);
 
   // ── Orbit by hand ─────────────────────────────────────────────────────
   // One pointer turns the camera; two pinch the zoom. The layer lets vertical
@@ -305,29 +306,21 @@ export const ReformaFrame = ({
           </div>
         </div>
 
-        {live ? <ReformaControls count={count} /> : null}
+        {live ? <ReformaControls count={count} opensAt={opensAt} /> : null}
 
         {full ? null : (
-          <div className="mt-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-t border-white/10 pt-5">
-            <dl className="flex flex-wrap gap-x-8 gap-y-3">
-              {REFORMA.stats.map((s) => (
-                <div key={s.label}>
-                  <dt className={cn("font-mono text-text-muted", META)}>
-                    {s.label}
-                  </dt>
-                  <dd className="font-mono text-base text-text-primary lg:text-lg 2xl:text-xl">
-                    {s.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <Link
-              to="/visor"
-              className="font-mono text-sm text-accent transition hover:text-accent-dim 2xl:text-base"
-            >
-              {REFORMA.fullViewer}
-            </Link>
-          </div>
+          <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/10 pt-5">
+            {REFORMA.stats.map((s) => (
+              <div key={s.label}>
+                <dt className={cn("font-mono text-text-muted", META)}>
+                  {s.label}
+                </dt>
+                <dd className="font-mono text-base text-text-primary lg:text-lg 2xl:text-xl">
+                  {s.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         )}
       </div>
     </div>
