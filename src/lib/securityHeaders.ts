@@ -51,8 +51,13 @@ export const securityHeaders = (nonce: string): Record<string, string> => ({
     // Contentful is never contacted from the browser: images and the resume are
     // proxied same-origin through /asset/* and /resume, and the GraphQL call
     // happens in the Worker, outside the browser's CSP entirely.
-    "img-src 'self' data:",
-    "connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com",
+    //
+    // GA4 answers from a regional host (region1.google-analytics.com in
+    // Europe) and gtag loads a pixel from googletagmanager.com, so the
+    // wildcards Google documents for its CSP guide; with only www., real
+    // phones abroad logged both as blocked (BrowserStack, 2026-12-28).
+    "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com",
+    "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
 
     "frame-ancestors 'none'",
     "base-uri 'self'",

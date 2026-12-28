@@ -18,6 +18,23 @@ describe("securityHeaders", () => {
     );
   });
 
+  it("lets Google Analytics report from any region", () => {
+    // GA4 answers from a regional host — region1.google-analytics.com in
+    // Europe — and gtag loads a pixel from googletagmanager.com. Seen blocked
+    // by the CSP on real devices abroad (BrowserStack, 2026-12-28).
+    const csp = headers["Content-Security-Policy"];
+    const directive = (name: string) =>
+      csp.split("; ").find((d) => d.startsWith(`${name} `)) ?? "";
+    expect(directive("connect-src")).toContain(
+      "https://*.google-analytics.com",
+    );
+    expect(directive("connect-src")).toContain(
+      "https://*.analytics.google.com",
+    );
+    expect(directive("img-src")).toContain("https://*.google-analytics.com");
+    expect(directive("img-src")).toContain("https://*.googletagmanager.com");
+  });
+
   it("keeps the page out of frames and off plain HTTP", () => {
     expect(headers["X-Frame-Options"]).toBe("DENY");
     expect(headers["Content-Security-Policy"]).toContain(
