@@ -3,6 +3,7 @@ import {
   defaultStreamHandler,
 } from "@tanstack/react-start/server";
 import { CITY_PRELOAD_ATTR, cityPreloadTag } from "~/lib/cityPreload";
+import { legacyGateTag } from "~/lib/legacyGate";
 import { securityHeaders } from "~/lib/securityHeaders";
 
 /**
@@ -51,10 +52,11 @@ const isMissingAsset = (request: Request, response: Response): boolean =>
  * advertise in its own CSP header, so the two always agree and no two visitors
  * share a nonce.
  *
- * The same pass writes the city's preload script (lib/cityPreload.ts) into
- * the pages that ask for it on `<html>`, right after `<meta charset>`: ahead
- * of the stylesheet, which an inline script would otherwise wait for, and
- * under this request's nonce. Inserted markup is not rewritten, so the
+ * The same pass writes two inline scripts right after `<meta charset>`,
+ * ahead of the stylesheet (which an inline script would otherwise wait for)
+ * and under this request's nonce: the browser gate (lib/legacyGate.ts) into
+ * every document, and the city's preload (lib/cityPreload.ts) into the pages
+ * that ask for it on `<html>`. Inserted markup is not rewritten, so the
  * `[nonce]` handler below never sees it.
  */
 const withNonce = (response: Response, nonce: string): Response => {
@@ -67,7 +69,10 @@ const withNonce = (response: Response, nonce: string): Response => {
     })
     .on("meta[charset]", {
       element(element) {
-        if (drawsCity) element.after(cityPreloadTag(nonce), { html: true });
+        element.after(
+          legacyGateTag(nonce) + (drawsCity ? cityPreloadTag(nonce) : ""),
+          { html: true },
+        );
       },
     })
     .on("[nonce]", {

@@ -214,7 +214,11 @@ export const ReformaFrame = ({
   const grow = full ? "flex min-h-0 flex-1 flex-col" : undefined;
 
   return (
-    <div role="group" aria-label="Live viewer of the corridor" className={grow}>
+    <div
+      role="group"
+      aria-label="Live viewer of the corridor"
+      className={cn("legacy-hidden", grow)}
+    >
       <div className={grow}>
         {/* The frame spans the container. Its height follows its width
             (cqw), portrait on phones and 16:9 from lg, and is capped by the

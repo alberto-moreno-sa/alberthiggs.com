@@ -1,4 +1,5 @@
 import { cityPreloadScript } from "@alberthiggs/ciudad-viewer";
+import { LEGACY_FLAG } from "./legacyGate";
 
 /**
  * The city's index and its streets go out with the HTML.
@@ -32,9 +33,14 @@ import { cityPreloadScript } from "@alberthiggs/ciudad-viewer";
  */
 export const CITY_PRELOAD_ATTR = "data-city-preload";
 
-/** The tag the Worker writes after `<meta charset>`; `nonce` is the request's own, as in its CSP header. */
+/**
+ * The tag the Worker writes after `<meta charset>`, behind the gate
+ * (legacyGate.ts) that it writes just before: a browser the gate marked will
+ * never draw the city, so it should not download 180 KB of it. `nonce` is
+ * the request's own, as in its CSP header.
+ */
 export const cityPreloadTag = (nonce: string): string =>
-  `<script nonce="${nonce}">${cityPreloadScript()}</script>`;
+  `<script nonce="${nonce}">if(!window.${LEGACY_FLAG}){${cityPreloadScript()}}</script>`;
 
 declare module "@tanstack/react-router" {
   interface StaticDataRouteOption {

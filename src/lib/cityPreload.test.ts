@@ -17,6 +17,29 @@ describe("cityPreloadTag", () => {
   });
 });
 
+describe("cityPreloadTag behind the gate", () => {
+  it("fetches nothing in a browser the gate marked: it will never draw the city", () => {
+    const body = cityPreloadTag("n0nce").replace(
+      /^<script[^>]*>|<\/script>$/g,
+      "",
+    );
+    const fetched: string[] = [];
+    const run = (legacy: boolean) =>
+      new Function("window", "fetch", "globalThis", body)(
+        legacy ? { __legacyBrowser: true } : {},
+        (u: string) => {
+          fetched.push(u);
+          return Promise.resolve();
+        },
+        {},
+      );
+    run(true);
+    expect(fetched).toEqual([]);
+    run(false);
+    expect(fetched).toHaveLength(2);
+  });
+});
+
 describe("CITY_PRELOAD_ATTR", () => {
   it("is a data attribute, so the shell can set it on <html> without a type exception", () => {
     expect(CITY_PRELOAD_ATTR).toMatch(/^data-[a-z-]+$/);

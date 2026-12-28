@@ -119,7 +119,7 @@ export const StationTaco = ({
           progress={p}
           stationIndex={station.index}
           easting={easting}
-          className="max-lg:order-first max-lg:w-[min(56vw,34vh)] max-lg:justify-self-center lg:w-[clamp(300px,min(42vw,72vh),780px)] lg:justify-self-end"
+          className="legacy-hidden max-lg:order-first max-lg:w-[min(56vw,34vh)] max-lg:justify-self-center lg:w-[clamp(300px,min(42vw,72vh),780px)] lg:justify-self-end"
         >
           <TacoVisual
             progress={p}

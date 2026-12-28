@@ -22,7 +22,7 @@ const CityCanvas = lazy(() => import("@alberthiggs/ciudad-viewer/canvas"));
 
 export const Stage = ({ live, still }: { live: boolean; still: boolean }) => (
   <div
-    className={cn("fixed inset-0 z-0", !live && "dot-grid")}
+    className={cn("fixed inset-0 z-0 legacy-hidden", !live && "dot-grid")}
     role={live || still ? "img" : undefined}
     aria-label={
       live

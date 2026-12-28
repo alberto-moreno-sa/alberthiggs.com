@@ -64,6 +64,13 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
+        {/* Hidden unless the gate (lib/legacyGate.ts) marked the browser as
+            below the floor: then the page is the server's HTML, unhydrated,
+            as a plain column (the html.legacy rules in styles.css). */}
+        <p className="legacy-notice" role="status">
+          This page is built for current browsers and you are seeing a
+          simplified version. Update your browser to see it in full.
+        </p>
         {children}
         <GoogleAnalytics gaTrackingId={gaTrackingId} />
         <Scripts />

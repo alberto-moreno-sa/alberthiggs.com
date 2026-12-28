@@ -99,6 +99,119 @@ body {
   left: 0;
 }
 
+/* ── Below the floor ──
+   lib/legacyGate.ts marks `html.legacy` before anything is painted in a
+   browser the stylesheet was not built for (no cascade layers, @property,
+   color-mix() or media-query ranges: Chrome < 111, Safari < 16.4, Firefox
+   < 128), and the client never hydrates there. Everything Tailwind emits
+   sits in @layer, which such a browser may drop entirely, so these rules
+   are deliberately outside any layer — which is also what lets them win
+   over any utility that does apply — and name every value, since the
+   theme's custom properties live in a layer too. The result is the server's
+   HTML as one column of text on dark: no stage, no HUD, no viewer frame,
+   with the notice from __root.tsx on top. */
+.legacy-notice {
+  display: none;
+}
+html.legacy .legacy-notice {
+  display: block;
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid #333333;
+  background: #161616;
+  color: #e5e5e5;
+  font:
+    14px/1.5 "JetBrains Mono",
+    ui-monospace,
+    monospace;
+}
+html.legacy .legacy-hidden {
+  display: none !important;
+}
+html.legacy,
+html.legacy body {
+  background: #0a0a0a;
+  color: #e5e5e5;
+}
+html.legacy body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.5;
+}
+html.legacy .ciudad {
+  height: auto;
+  overflow: visible;
+}
+html.legacy .fixed,
+html.legacy .sticky {
+  position: static;
+}
+html.legacy .min-h-screen {
+  min-height: 0;
+}
+html.legacy main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+html.legacy main section {
+  display: block;
+  padding: 2.5rem 0;
+}
+html.legacy main section + section {
+  border-top: 1px solid #222222;
+}
+/* The two layouts that put something beside the copy from lg up (the hero's
+   card, the taco's bed) go back under it; the stats grid keeps its row. */
+html.legacy main [class*="lg:grid-cols"] {
+  display: block;
+}
+/* The viewer page's title is for screen readers only while the viewer
+   itself is on screen; without it, it is the page. */
+html.legacy .sr-only {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+}
+html.legacy h1,
+html.legacy h2,
+html.legacy h3,
+html.legacy .section-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+html.legacy h1 {
+  margin: 0 0 1rem;
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+html.legacy h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+html.legacy p {
+  margin: 0 0 1em;
+}
+html.legacy a {
+  color: #66d9ed;
+}
+html.legacy img {
+  max-width: 100%;
+  height: auto;
+}
+html.legacy svg {
+  width: 1em;
+  height: 1em;
+}
+html.legacy .skip-link {
+  background: #66d9ed;
+  color: #0a0a0a;
+}
+
 /* ── Scrollbar ── */
 ::-webkit-scrollbar {
   width: 6px;
