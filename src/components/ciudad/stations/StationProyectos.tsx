@@ -55,11 +55,9 @@ const FeaturedCard = ({
     <div className="flex items-start justify-between gap-4">
       <div className="flex flex-wrap items-center gap-2">
         {flyover ? (
-          <span lang="es">
-            <Pill tone="accent-strong" className={CHIP}>
-              La ciudad de arriba
-            </Pill>
-          </span>
+          <Pill tone="accent-strong" className={CHIP}>
+            The city above
+          </Pill>
         ) : null}
         {p.featured ? (
           <Pill tone="accent-strong" className={CHIP}>

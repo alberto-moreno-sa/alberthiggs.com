@@ -19,7 +19,7 @@ export const TACO_LAYERS: readonly TacoLayer[] = [
   {
     id: "tortilla",
     name: "Tortilla",
-    subtitle: "La Base",
+    subtitle: "The Base",
     description:
       "Every great taco starts with a solid foundation — just like every great product starts with clean architecture and reliable fundamentals.",
     threshold: 0.0,
@@ -27,15 +27,15 @@ export const TACO_LAYERS: readonly TacoLayer[] = [
   {
     id: "carne",
     name: "Carne Asada",
-    subtitle: "La Sustancia",
+    subtitle: "The Substance",
     description:
       "The core that brings everything together. Years of frontend engineering, building real products that serve millions of users.",
     threshold: 0.2,
   },
   {
     id: "cilantro",
-    name: "Cilantro y Cebolla",
-    subtitle: "El Frescor",
+    name: "Cilantro & Onion",
+    subtitle: "The Freshness",
     description:
       "Fresh perspectives and attention to detail. Design systems, component libraries, and the small touches that elevate the experience.",
     threshold: 0.4,
@@ -43,15 +43,15 @@ export const TACO_LAYERS: readonly TacoLayer[] = [
   {
     id: "salsa",
     name: "Salsa Roja",
-    subtitle: "El Sabor",
+    subtitle: "The Flavor",
     description:
       "The bold flavor — passion for performance, accessibility, and pushing the boundaries of what's possible on the web.",
     threshold: 0.6,
   },
   {
     id: "limon",
-    name: "Limón",
-    subtitle: "El Toque Final",
+    name: "Lime",
+    subtitle: "The Finishing Touch",
     description:
       "The finishing squeeze that ties it all together. Continuous improvement, mentoring, and the drive to make every release better than the last.",
     threshold: 0.8,

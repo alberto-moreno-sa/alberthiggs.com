@@ -101,9 +101,7 @@ export const CiudadHero = () => {
               <div
                 className={cn(BAND, "max-lg:py-8 lg:max-w-(--ciudad-column)")}
               >
-                <span className="section-label" lang="es">
-                  // la ciudad medida
-                </span>
+                <span className="section-label">// the measured city</span>
                 <h1
                   id="hero-name"
                   className="mt-4 font-mono text-5xl font-bold leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl 2xl:text-9xl"
@@ -143,10 +141,9 @@ export const CiudadHero = () => {
                 <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
                   <a
                     href="#ahora"
-                    lang="es"
                     className="group whitespace-nowrap rounded-lg border border-accent px-8 py-3.5 text-center font-mono text-sm text-accent transition-all duration-300 hover:bg-accent hover:text-bg 2xl:text-base"
                   >
-                    Recorrer la ciudad
+                    Walk the city
                     <span className="ml-2 inline-block transition-transform duration-300 group-hover:translate-y-1">
                       ↓
                     </span>
@@ -214,14 +211,10 @@ export const CiudadHero = () => {
                 "font-mono text-[11px] leading-relaxed text-text-muted max-lg:py-4 lg:max-w-(--ciudad-column) 2xl:text-xs",
               )}
             >
-              Elevation data —{" "}
-              <span lang="es">
-                Fuente: INEGI, Modelos Digitales de Elevación de alta resolución
-                LiDAR 1.5 m
-              </span>
-              , sheets E14A39 B1–B4, 2020 edition. Building footprints ©
-              Overture Maps Foundation / © OpenStreetMap contributors (ODbL).
-              Streets © OpenStreetMap contributors (ODbL).
+              Elevation data — INEGI, high-resolution LiDAR digital elevation
+              models, 1.5 m, sheets E14A39 B1–B4, 2020 edition. Building
+              footprints © Overture Maps Foundation / © OpenStreetMap
+              contributors (ODbL). Streets © OpenStreetMap contributors (ODbL).
             </p>
           </div>
         </footer>

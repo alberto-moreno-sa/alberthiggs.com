@@ -11,7 +11,7 @@ export const Route = createFileRoute("/visor")({
   head: () => ({
     links: cityPreloadLinks,
     meta: [
-      { title: "Visor de la ciudad — Alberto Moreno" },
+      { title: "City viewer — Alberto Moreno" },
       {
         name: "description",
         content:

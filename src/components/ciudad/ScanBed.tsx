@@ -110,7 +110,7 @@ export const ScanBed = ({
       </svg>
 
       <div aria-hidden="true" className={LABELS}>
-        <span className="absolute left-0 top-0">{`ESTACIÓN ${stationIndex}`}</span>
+        <span className="absolute left-0 top-0">{`STATION ${stationIndex}`}</span>
         <span className="absolute right-0 top-0">Ø 140 MM</span>
         {easting ? (
           <span className="absolute bottom-0 left-0">{`E ${easting}`}</span>
