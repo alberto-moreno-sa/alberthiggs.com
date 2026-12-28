@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CiudadHero } from "~/components/ciudad/CiudadHero";
 import { getCiudadData } from "~/components/ciudad/siteData";
+import { cityPreloadLinks } from "~/lib/cityPreload";
 
 /**
  * / — "La ciudad medida": the site is the city.
@@ -11,6 +12,7 @@ import { getCiudadData } from "~/components/ciudad/siteData";
  * description and Open Graph tags come from the root route (lib/seo.ts).
  */
 export const Route = createFileRoute("/")({
+  head: () => ({ links: cityPreloadLinks }),
   loader: () => getCiudadData(),
   component: CiudadHero,
 });
