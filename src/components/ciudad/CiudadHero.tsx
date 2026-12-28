@@ -87,7 +87,11 @@ export const CiudadHero = () => {
 
       {/* Below lg the copy and the city share the width, so the readout
           stays with the hero instead of floating over the stations' text. */}
-      <Hud lines={HUD_LINES} still={still} className="max-lg:absolute" />
+      <Hud
+        lines={HUD_LINES}
+        still={still}
+        className="max-lg:absolute legacy-hidden"
+      />
 
       <main id="main-content" className="relative z-10">
         <section

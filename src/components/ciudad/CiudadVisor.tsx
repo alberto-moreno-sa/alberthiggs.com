@@ -30,7 +30,7 @@ export const CiudadVisor = () => {
   return (
     <div className="ciudad relative h-dvh overflow-hidden bg-[#05070a] text-text-primary">
       <Stage live={live} still={still} />
-      <Hud lines={HUD_LINES} still={still} />
+      <Hud lines={HUD_LINES} still={still} className="legacy-hidden" />
 
       <Link
         to="/"
