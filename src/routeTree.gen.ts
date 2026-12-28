@@ -12,9 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as LabCiudadRouteImport } from './routes/lab/ciudad'
+import { Route as VisorRouteImport } from './routes/visor'
 import { Route as LabSurveyRouteImport } from './routes/lab/survey'
-import { Route as LabVisorRouteImport } from './routes/lab/visor'
 import { Route as AssetTypeSlugRouteImport } from './routes/asset.$type.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -32,19 +31,14 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LabCiudadRoute = LabCiudadRouteImport.update({
-  id: '/lab/ciudad',
-  path: '/lab/ciudad',
+const VisorRoute = VisorRouteImport.update({
+  id: '/visor',
+  path: '/visor',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LabSurveyRoute = LabSurveyRouteImport.update({
   id: '/lab/survey',
   path: '/lab/survey',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LabVisorRoute = LabVisorRouteImport.update({
-  id: '/lab/visor',
-  path: '/lab/visor',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AssetTypeSlugRoute = AssetTypeSlugRouteImport.update({
@@ -57,18 +51,16 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/resume': typeof ResumeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/lab/ciudad': typeof LabCiudadRoute
+  '/visor': typeof VisorRoute
   '/lab/survey': typeof LabSurveyRoute
-  '/lab/visor': typeof LabVisorRoute
   '/asset/$type/$slug': typeof AssetTypeSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/resume': typeof ResumeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/lab/ciudad': typeof LabCiudadRoute
+  '/visor': typeof VisorRoute
   '/lab/survey': typeof LabSurveyRoute
-  '/lab/visor': typeof LabVisorRoute
   '/asset/$type/$slug': typeof AssetTypeSlugRoute
 }
 export interface FileRoutesById {
@@ -76,9 +68,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/resume': typeof ResumeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/lab/ciudad': typeof LabCiudadRoute
+  '/visor': typeof VisorRoute
   '/lab/survey': typeof LabSurveyRoute
-  '/lab/visor': typeof LabVisorRoute
   '/asset/$type/$slug': typeof AssetTypeSlugRoute
 }
 export interface FileRouteTypes {
@@ -87,27 +78,24 @@ export interface FileRouteTypes {
     | '/'
     | '/resume'
     | '/sitemap.xml'
-    | '/lab/ciudad'
+    | '/visor'
     | '/lab/survey'
-    | '/lab/visor'
     | '/asset/$type/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/resume'
     | '/sitemap.xml'
-    | '/lab/ciudad'
+    | '/visor'
     | '/lab/survey'
-    | '/lab/visor'
     | '/asset/$type/$slug'
   id:
     | '__root__'
     | '/'
     | '/resume'
     | '/sitemap.xml'
-    | '/lab/ciudad'
+    | '/visor'
     | '/lab/survey'
-    | '/lab/visor'
     | '/asset/$type/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -115,9 +103,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ResumeRoute: typeof ResumeRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  LabCiudadRoute: typeof LabCiudadRoute
+  VisorRoute: typeof VisorRoute
   LabSurveyRoute: typeof LabSurveyRoute
-  LabVisorRoute: typeof LabVisorRoute
   AssetTypeSlugRoute: typeof AssetTypeSlugRoute
 }
 
@@ -144,11 +131,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lab/ciudad': {
-      id: '/lab/ciudad'
-      path: '/lab/ciudad'
-      fullPath: '/lab/ciudad'
-      preLoaderRoute: typeof LabCiudadRouteImport
+    '/visor': {
+      id: '/visor'
+      path: '/visor'
+      fullPath: '/visor'
+      preLoaderRoute: typeof VisorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lab/survey': {
@@ -156,13 +143,6 @@ declare module '@tanstack/react-router' {
       path: '/lab/survey'
       fullPath: '/lab/survey'
       preLoaderRoute: typeof LabSurveyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lab/visor': {
-      id: '/lab/visor'
-      path: '/lab/visor'
-      fullPath: '/lab/visor'
-      preLoaderRoute: typeof LabVisorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/asset/$type/$slug': {
@@ -179,9 +159,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ResumeRoute: ResumeRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  LabCiudadRoute: LabCiudadRoute,
+  VisorRoute: VisorRoute,
   LabSurveyRoute: LabSurveyRoute,
-  LabVisorRoute: LabVisorRoute,
   AssetTypeSlugRoute: AssetTypeSlugRoute,
 }
 export const routeTree = rootRouteImport

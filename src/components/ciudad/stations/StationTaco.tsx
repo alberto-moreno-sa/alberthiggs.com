@@ -47,22 +47,21 @@ const useEasting = (): string | null => {
 };
 
 /**
- * Station 05: the home's taco, scanned into place over the city, after the
- * projects and before who vouches, as on the home: how the work gets built.
+ * Station 05: the taco, scanned into place over the city, after the projects
+ * and before who vouches: how the work gets built.
  *
- * The drawing is the home's TacoVisual as it is — same paths, same colours,
- * same five layers. What changes is around it and how it arrives: it sits in
+ * The drawing is TacoVisual as it is — same paths, same colours, same five
+ * layers. What the station adds is around it and how it arrives: it sits in
  * a dark bed inside an instrument ring (ScanBed), each layer is drawn left to
  * right under a scan line, cold and brightening as it materialises
  * (tintStyle), the city dims while the scanner is on it (focusRamp through
  * the store, read by CityCanvas) and a readout under the copy counts the
  * scan. Meanwhile the camera all but holds (`flightProgress` in corridor.ts).
  *
- * Live (JavaScript, motion allowed): the home's mechanics — a 250vh track
- * (the home's runs 400; here the taco is one stop of seven, and a screen and
- * a half of scroll is enough to see the five layers land) with a pinned
- * viewport, `useScrollProgress` turning the scroll into the
- * layers' arrival.
+ * Live (JavaScript, motion allowed): a 250vh track (the taco is one stop of
+ * seven, and a screen and a half of scroll is enough to see the five layers
+ * land) with a pinned viewport, `useScrollProgress` turning the scroll into
+ * the layers' arrival.
  *
  * Static (server render, no JavaScript, reduced motion): no track and no
  * pin — a section like the others, the bed and ring drawn, the taco complete,

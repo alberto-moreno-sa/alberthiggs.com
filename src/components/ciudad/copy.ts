@@ -1,12 +1,10 @@
 /**
- * ciudad/copy.ts — The prototype's own strings.
+ * ciudad/copy.ts — The page's own strings.
  *
  * Everything about Alberto comes from the CMS through the route loader (see
  * siteData.ts); only the instrument readout and the station labels live here,
- * in Spanish, as the concept was written. The viewer frame in Proyectos and
- * the home's Reforma section (components/Reforma.tsx) read the same figures
- * (REFORMA), so the two never drift; the frame's story is the project card's
- * own, from the CMS.
+ * in Spanish, as the concept was written. The viewer frame in Proyectos reads
+ * its figures from REFORMA; its story is the project card's own, from the CMS.
  */
 
 export const HUD_LINES = [
@@ -26,7 +24,7 @@ export interface Station {
 export const TACO_STATION_ID = "taco";
 
 /**
- * The seven stops along the corridor, in the home's order: who I am, what I
+ * The seven stops along the corridor, in order: who I am, what I
  * do now, where I have been, what I have made — with the city itself in a
  * frame, as the first project's live proof — how I build (the taco), who
  * vouches, and how to reach me.
@@ -47,9 +45,8 @@ export const STATIONS: readonly Station[] = [
 ];
 
 /**
- * The figures under the viewer frame, in station 04 and in the home's Reforma
- * section (components/Reforma.tsx). The home's intro is not repeated on the
- * page: the project card above the frame tells that story from the CMS.
+ * The figures under the viewer frame in station 04. No intro goes with them:
+ * the project card above the frame tells that story from the CMS.
  */
 export const REFORMA = {
   stats: [

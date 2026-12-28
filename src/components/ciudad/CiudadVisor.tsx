@@ -12,9 +12,9 @@ import { ReformaFrame } from "./stations/ReformaFrame";
 const STATION = STATIONS.find((s) => s.id === "proyectos") ?? STATIONS[0];
 
 /**
- * /lab/visor — the viewer frame on its own, as big as the screen.
+ * /visor — the viewer frame on its own, as big as the screen.
  *
- * The same stage, HUD and frame as /lab/ciudad's station 04 (ReformaFrame
+ * The same stage, HUD and frame as the home's station 04 (ReformaFrame
  * with `full`), and nothing to scroll: the frame fills what the HUD leaves
  * above it and the controls under it, takes the camera as soon as it mounts
  * and opens on the avenue (avenue.ts). "← back" returns to the station it
@@ -33,7 +33,7 @@ export const CiudadVisor = () => {
       <Hud lines={HUD_LINES} still={still} />
 
       <Link
-        to="/lab/ciudad"
+        to="/"
         hash="proyectos"
         className="fixed left-4 top-4 z-20 rounded border border-white/10 bg-[#05070a]/85 px-3 py-1.5 font-mono text-xs text-white/70 transition hover:text-white sm:left-6 sm:top-6"
       >

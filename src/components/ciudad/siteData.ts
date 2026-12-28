@@ -1,10 +1,9 @@
 /**
- * ciudad/siteData.ts — The route's data: live CMS when possible, snapshot
+ * ciudad/siteData.ts — The home's data: live CMS when possible, snapshot
  * otherwise.
  *
- * Same client and same query as the home page, so the stations show exactly
- * what the home shows and nothing is authored twice. The snapshot is the
- * fallback for a Worker without Contentful credentials (a fresh worktree
+ * One client and one query for the whole page. The snapshot is the fallback
+ * for a Worker without Contentful credentials (a fresh worktree
  * without .dev.vars) or a CMS outage; the warning names which one happened.
  */
 import { createServerFn } from "@tanstack/react-start";

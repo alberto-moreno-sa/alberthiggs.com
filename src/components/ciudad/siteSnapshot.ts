@@ -2,11 +2,11 @@
  * ciudad/siteSnapshot.ts — The site's content, frozen.
  *
  * A copy of what Contentful returned on 2026-12-25, in the exact shape the
- * home page's loader produces (`SiteData`, after the data boundary in
- * lib/contentful.ts). The /lab/ciudad loader serves live CMS data whenever the
+ * loader produces (`SiteData`, after the data boundary in
+ * lib/contentful.ts). The home's loader serves live CMS data whenever the
  * Worker has credentials and falls back to this when it does not — a fresh
- * worktree without .dev.vars, a Contentful outage — so the prototype never
- * renders empty stations. Image fields are left out on purpose: the prototype
+ * worktree without .dev.vars, a Contentful outage — so the page never
+ * renders empty stations. Image fields are left out on purpose: the page
  * draws no CMS images.
  *
  * Regenerate rather than edit: it is content, not code.
@@ -205,7 +205,7 @@ export const SITE_SNAPSHOT: SiteData = {
       longDescription:
         "Building footprints are easy to come by; their heights are not — along Paseo de la Reforma only 7% carry one. This measures them instead: each footprint is rasterised against INEGI's public 1.5 m LiDAR surface and terrain models, taking the 85th percentile of the roof minus the median ground underneath, which recovers a height for 99.5% of them. The towers land within a few metres of their published figures. A companion WebGL viewer draws the result as a wireframe city, streamed as 50 KB tiles and flown down the avenue.",
       githubUrl: "https://github.com/alberto-moreno-sa/cdmx-lidar",
-      liveUrl: "https://alberthiggs.com/lab/visor",
+      liveUrl: "https://alberthiggs.com/visor",
       technologies: [
         "Python",
         "NumPy",

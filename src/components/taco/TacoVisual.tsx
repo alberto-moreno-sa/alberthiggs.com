@@ -9,8 +9,8 @@ import {
 /**
  * The taco, drawn layer by layer as `progress` runs 0→1. Decorative: the
  * ingredient copy beside it carries the meaning. Pass `className` to size it
- * for the page it sits in; the default is the home's. `viewBox` crops the
- * canvas and `layerStyle` replaces the reveal; both default to the home's, so
+ * for the page it sits in; the default is the plain one. `viewBox` crops the
+ * canvas and `layerStyle` replaces the reveal; both default to the plain ones, so
  * the paths and colours are the same everywhere the taco appears.
  */
 export const TacoVisual = ({

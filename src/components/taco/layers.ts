@@ -1,8 +1,8 @@
 /**
  * taco/layers.ts — The five layers of the taco and the maths that reveals them.
  *
- * Shared by the home's TacoBuilder and the /lab/ciudad station, so the
- * ingredients, their copy and their thresholds live in exactly one place.
+ * The taco station (ciudad/stations/StationTaco) and its scan read these, so
+ * the ingredients, their copy and their thresholds live in exactly one place.
  */
 import type { CSSProperties } from "react";
 
@@ -78,7 +78,7 @@ export const layerTranslateY = (progress: number, threshold: number): number =>
 /** Inline style of one layer's group for a progress and its threshold. */
 export type LayerStyle = (progress: number, threshold: number) => CSSProperties;
 
-/** The home's reveal: each layer fades in as it rises its last 20 px. */
+/** The plain reveal: each layer fades in as it rises its last 20 px. */
 export const fadeRise: LayerStyle = (progress, threshold) => ({
   opacity: layerOpacity(progress, threshold),
   transform: `translateY(${layerTranslateY(progress, threshold)}px)`,

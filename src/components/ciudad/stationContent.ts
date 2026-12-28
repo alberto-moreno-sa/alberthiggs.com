@@ -44,7 +44,7 @@ export const orderProjects = (
 };
 
 /**
- * Hero stats as the home renders them: entries missing a value or label are
+ * Hero stats: entries missing a value or label are
  * dropped and the row is capped at four, past which the columns get too
  * narrow to read on a phone.
  */

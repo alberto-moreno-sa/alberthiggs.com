@@ -9,7 +9,7 @@ describe("STATIONS", () => {
     expect(new Set(STATIONS.map((s) => s.id)).size).toBe(STATIONS.length);
   });
 
-  it("follows the home: who, now, record, work, taco, who vouches, contact", () => {
+  it("runs who, now, record, work, taco, who vouches, contact", () => {
     expect(STATIONS.map((s) => s.id)).toEqual([
       "sobre-mi",
       "ahora",

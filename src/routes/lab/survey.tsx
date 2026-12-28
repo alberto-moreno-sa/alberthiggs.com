@@ -7,6 +7,6 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
  */
 export const Route = createFileRoute("/lab/survey")({
   beforeLoad: () => {
-    throw redirect({ to: "/lab/visor", statusCode: 301 });
+    throw redirect({ to: "/visor", statusCode: 301 });
   },
 });

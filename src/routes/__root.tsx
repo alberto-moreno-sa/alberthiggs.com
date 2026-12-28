@@ -50,8 +50,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body className="bg-bg text-text-primary antialiased">
-        {/* WCAG 2.4.1 — without this, reaching the content by keyboard means
-            tabbing past 8 nav links and the menu button on every page. */}
+        {/* WCAG 2.4.1 — lets keyboard users jump past the fixed chrome (the
+            HUD, the viewer links) straight to the content. */}
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

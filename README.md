@@ -1,6 +1,8 @@
 # alberthiggs.com
 
-Personal portfolio site, built with [TanStack Start](https://tanstack.com/start) and [Tailwind CSS](https://tailwindcss.com/), rendered on [Cloudflare Workers](https://workers.cloudflare.com/) and driven by content from [Contentful](https://www.contentful.com/). Alongside the usual portfolio sections it hosts a WebGL flyover of Paseo de la Reforma built from public LiDAR data.
+Personal portfolio site, built with [TanStack Start](https://tanstack.com/start) and [Tailwind CSS](https://tailwindcss.com/), rendered on [Cloudflare Workers](https://workers.cloudflare.com/) and driven by content from [Contentful](https://www.contentful.com/). The page is a flight over Paseo de la Reforma, drawn in wireframe from public LiDAR data, with the portfolio laid out as seven stations along the avenue.
+
+![The home: the city in wireframe behind the hero](docs/home.png)
 
 ## Tech Stack
 
@@ -17,16 +19,14 @@ Personal portfolio site, built with [TanStack Start](https://tanstack.com/start)
 
 ## Features
 
-- **Headless CMS** — bio, experience, projects, skills and testimonials live in Contentful, fetched in a single GraphQL query and validated at the boundary, so a malformed section degrades on its own instead of taking down the page
-- **Reforma in wireframe** — 12,414 buildings drawn as wire at heights measured from INEGI LiDAR, streamed as ~50 KB tiles and flown down the avenue with simulated traffic; on the home it loads behind a click so it costs nothing for visitors who scroll past, and `/lab/visor` is the same viewer full screen. The engine, the React bindings and the LiDAR tiles live in [@alberthiggs/ciudad-viewer](https://github.com/alberto-moreno-sa/cdmx-lidar), next to the pipeline that measured the heights, and come in as a package
+- **The city** — the page is a flight over Paseo de la Reforma: 12,414 buildings drawn as wire at heights measured from INEGI LiDAR, streamed as ~50 KB tiles behind the copy and flown down the avenue by scroll, with simulated traffic and the landmarks labelled. Station 04 puts the city in a frame to orbit, zoom and walk the flight line, and `/visor` is that frame full screen. Where WebGL or motion is unavailable a still of the same view stands in, server-rendered. The engine, the React bindings and the tiles live in [@alberthiggs/ciudad-viewer](https://github.com/alberto-moreno-sa/cdmx-lidar), next to the pipeline that measured the heights, and come in as a package
+- **Headless CMS** — bio, experience, projects, skills and testimonials live in Contentful, fetched in a single GraphQL query and validated at the boundary, so a malformed section degrades on its own instead of taking down the page; a static snapshot stands in when the Worker has no credentials or the CMS is down
+- **Seven stations** — who I am, now, the record, the projects, the taco, who vouches and how to reach me, laid out along the avenue; each reveals as it scrolls into view and the HUD reads the camera's position as it passes
+- **Taco scan** — the taco assembled layer by layer by scroll, scanned into place over the city
 - **Edge-cached SSR** — the rendered document is served from Cloudflare's edge with `stale-while-revalidate`, so repeat visits do not re-invoke the Worker
 - **Image proxy** — Contentful assets are served same-origin through `/asset/*`, resized and converted to WebP, which keeps the CMS domain out of the CSP entirely
-- **Scroll-driven animations** — IntersectionObserver reveals with staggered delays
-- **Taco Builder** — scroll-progress section that assembles a taco layer by layer
-- **Expandable cards** — experience and project cards expand with ResizeObserver-based height transitions
-- **Animated counters** — hero stats count up with ease-out cubic easing
 - **Security headers** — CSP, HSTS, X-Frame-Options and Permissions-Policy set in the server entry
-- **Accessibility** — skip link, keyboard-operable disclosures, AA contrast, and `prefers-reduced-motion` honoured in CSS, JS and the WebGL viewer; enforced by `eslint-plugin-jsx-a11y`
+- **Accessibility** — skip link, a keyboard-operable viewer (arrow keys and buttons), AA contrast, and `prefers-reduced-motion` honoured in CSS, JS and the WebGL viewer; enforced by `eslint-plugin-jsx-a11y`
 
 ## Project Structure
 
@@ -34,33 +34,19 @@ Personal portfolio site, built with [TanStack Start](https://tanstack.com/start)
 src/
 ├── routes/                  # File-based routing (TanStack Router)
 │   ├── __root.tsx           # Document shell, head, skip link, error pages
-│   ├── index.tsx            # Home — loader + section layout
-│   ├── lab/ciudad.tsx       # /lab/ciudad — the city page (hero prototype)
-│   ├── lab/visor.tsx        # /lab/visor — the wireframe viewer full screen
-│   ├── lab/survey.tsx       # Redirects the old viewer's URL to /lab/visor
+│   ├── index.tsx            # Home — the city page: loader + CiudadHero
+│   ├── visor.tsx            # /visor — the wireframe viewer full screen
+│   ├── lab/survey.tsx       # Redirects the old viewer's URL to /visor
 │   ├── asset.$type.$slug.ts # Server route: same-origin Contentful image proxy
 │   ├── resume.ts            # Server route: same-origin résumé proxy
 │   └── sitemap[.]xml.ts     # Server route
 ├── components/
-│   ├── ui/                  # Shared primitives — SectionHeader, Card, Pill, icons
-│   ├── ciudad/              # /lab/ciudad — the page around the city viewer (stations, taco scan, CMS data)
-│   ├── About.tsx            # Bio, highlights, education
-│   ├── Contact.tsx          # Email, phone and social links
-│   ├── Experience.tsx       # Work timeline with expandable cards
-│   ├── Footer.tsx
-│   ├── GoogleAnalytics.tsx  # GA4 script injection
-│   ├── Hero.tsx             # Hero section with animated stats
-│   ├── Navbar.tsx           # Sticky nav with scroll tracking
-│   ├── Projects.tsx         # Featured & filtered project sliders
-│   ├── Skills.tsx           # Skill categories grid
-│   ├── Reforma.tsx          # Reforma section — the wireframe city in a frame, live behind a click
-│   ├── TacoBuilder.tsx      # Scroll-driven taco assembly
-│   └── Testimonials.tsx
+│   ├── ciudad/              # The page: hero, stage, HUD copy, stations, viewer frame, taco scan, CMS data + snapshot
+│   ├── taco/                # The taco's layers, drawing and copy
+│   ├── ui/                  # Shared primitives — Pill, icons
+│   └── GoogleAnalytics.tsx  # GA4 script injection
 ├── hooks/
-│   ├── useCountUp.ts             # Animated number counter
-│   ├── useExpandable.ts          # Expand/collapse with ResizeObserver
-│   ├── useScrollAnimation.ts     # Scroll-triggered visibility
-│   ├── useScrollProgress.ts      # Scroll progress (0–1)
+│   ├── useScrollProgress.ts     # Scroll progress (0–1)
 │   └── usePrefersReducedMotion.ts
 ├── lib/
 │   ├── analytics.ts         # GA4 event helpers
@@ -187,4 +173,4 @@ Set these in the **Cloudflare Pages** project environment variables:
 
 ## Data Credits
 
-Elevation data — Fuente: INEGI, Modelos Digitales de Elevación de alta resolución LiDAR 1.5 m, sheets E14A39 B1–B4, 2020 edition. Building footprints © Overture Maps Foundation / © OpenStreetMap contributors (ODbL).
+Elevation data — Fuente: INEGI, Modelos Digitales de Elevación de alta resolución LiDAR 1.5 m, sheets E14A39 B1–B4, 2020 edition. Building footprints © Overture Maps Foundation / © OpenStreetMap contributors (ODbL). Streets © OpenStreetMap contributors (ODbL).

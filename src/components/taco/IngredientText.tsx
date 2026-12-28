@@ -8,8 +8,8 @@ export interface IngredientClasses {
   description: string;
 }
 
-/** The home's sizes; /lab/ciudad passes its own scale. */
-const HOME: IngredientClasses = {
+/** The default sizes; the taco station passes its own scale. */
+const DEFAULT: IngredientClasses = {
   label: "font-mono text-xs text-accent/70 tracking-wider uppercase",
   name: "text-2xl md:text-3xl font-bold font-mono mt-2 text-text-primary",
   description: "mt-4 text-text-secondary text-base leading-relaxed",
@@ -44,7 +44,7 @@ const Layer = ({
 export const IngredientText = ({
   progress,
   showAll = false,
-  classes = HOME,
+  classes = DEFAULT,
 }: {
   progress: number;
   showAll?: boolean;

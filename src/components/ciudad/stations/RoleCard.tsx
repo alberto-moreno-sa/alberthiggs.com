@@ -5,8 +5,8 @@ import { displayHost } from "../stationContent";
 import { CHIP, EXTERNAL, ITEM, META, PANEL, SUBHEAD } from "./panel";
 
 /**
- * One role, fully open: what the home's Experience card shows once expanded —
- * description, every achievement with its metric, the stack, the company link.
+ * One role, fully open: description, every achievement with its metric, the
+ * stack, the company link.
  */
 export const RoleCard = ({ experience: e }: { experience: Experience }) => (
   <article className={PANEL} aria-label={`${e.role} at ${e.company}`}>

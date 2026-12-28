@@ -47,9 +47,9 @@ const Quote = ({ t }: { t: Testimonial }) => {
 };
 
 /**
- * Station 06: who vouches — the home's testimonials, one under another in
- * the column (the home lays them out three abreast; here the column is the
- * width of a quote). With none in the CMS the panel says so rather than
+ * Station 06: who vouches — the testimonials, one under another in the
+ * column, which is the width of a quote. With none in the CMS the panel says
+ * so rather than
  * leaving a numbered stop empty.
  */
 export const StationTestimonios = ({

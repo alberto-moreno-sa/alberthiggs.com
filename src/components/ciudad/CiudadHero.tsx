@@ -28,10 +28,10 @@ import { StationTestimonios } from "./stations/StationTestimonios";
 import { StationTrayectoria } from "./stations/StationTrayectoria";
 import { BAND, CONTAINER } from "./stations/panel";
 
-const route = getRouteApi("/lab/ciudad");
+const route = getRouteApi("/");
 
 /**
- * "La ciudad medida" — the hero prototype.
+ * "La ciudad medida" — the home.
  *
  * Layered: a fixed stage behind everything (Stage: the canvas, a still, or
  * nothing, with the legibility veil and the landmark labels), the HUD, then
@@ -43,11 +43,10 @@ const route = getRouteApi("/lab/ciudad");
  * the same view takes its place and the card goes with it: the picture is
  * the background then.
  *
- * Every word about Alberto comes from the route loader: the same CMS data the
- * home renders, dealt out to the stations by `stationContent`; the taco's
- * layers come from `components/taco`, shared with the home. Station 04,
- * Proyectos, holds the city itself in a frame that opens the veil (VEIL_ID)
- * and takes the camera.
+ * Every word about Alberto comes from the route loader (the CMS, or the
+ * snapshot), dealt out to the stations by `stationContent`; the taco's layers
+ * come from `components/taco`. Station 04, Proyectos, holds the city itself
+ * in a frame that opens the veil (VEIL_ID) and takes the camera.
  */
 export const CiudadHero = () => {
   const data = route.useLoaderData();
@@ -87,13 +86,6 @@ export const CiudadHero = () => {
       <Stage live={live} still={still} />
 
       <Hud lines={HUD_LINES} still={still} />
-
-      <Link
-        to="/"
-        className="fixed left-4 top-4 z-20 rounded border border-white/10 bg-[#05070a]/85 px-3 py-1.5 font-mono text-xs text-white/70 transition hover:text-white sm:left-6 sm:top-6"
-      >
-        ← back
-      </Link>
 
       <main id="main-content" className="relative z-10">
         <section
@@ -160,7 +152,7 @@ export const CiudadHero = () => {
                     </span>
                   </a>
                   <Link
-                    to="/lab/visor"
+                    to="/visor"
                     className="whitespace-nowrap rounded-lg border border-border px-8 py-3.5 text-center font-mono text-sm text-text-secondary transition-all duration-300 hover:border-accent hover:text-accent 2xl:text-base"
                   >
                     Open the full viewer →
@@ -229,6 +221,7 @@ export const CiudadHero = () => {
               </span>
               , sheets E14A39 B1–B4, 2020 edition. Building footprints ©
               Overture Maps Foundation / © OpenStreetMap contributors (ODbL).
+              Streets © OpenStreetMap contributors (ODbL).
             </p>
           </div>
         </footer>

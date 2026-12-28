@@ -65,7 +65,7 @@ describe("tintStyle", () => {
     });
   });
 
-  it("is exactly the home's settled style once arrived", () => {
+  it("is exactly the drawing's settled style once arrived", () => {
     expect(tintStyle(0.5, 0.2)).toEqual({
       opacity: 1,
       transform: "translateY(0px)",

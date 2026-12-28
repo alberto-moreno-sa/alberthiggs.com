@@ -114,59 +114,6 @@ body {
   background: var(--color-accent-dim);
 }
 
-/* ── Keyframe Animations ── */
-@keyframes scroll-indicator {
-  0% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes preloader-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* ── Animation Utilities ── */
-.animate-scroll-indicator {
-  animation: scroll-indicator 1.5s ease-in-out infinite;
-}
-.animate-fade-in-up {
-  animation: fade-in-up 0.6s ease-out forwards;
-}
-
-/* ── Scroll Animation ── */
-.scroll-hidden {
-  opacity: 0;
-  transform: translateY(30px);
-  transition:
-    opacity 0.7s ease-out,
-    transform 0.7s ease-out;
-}
-.scroll-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 /* ── Glass Effect ── */
 .glass {
   background: rgba(10, 10, 10, 0.85);
@@ -192,7 +139,7 @@ body {
   background-size: 24px 24px;
 }
 
-/* ── /lab/ciudad ──
+/* ── The city page ──
    One set of measures for the page, read by the layout (CONTAINER and the
    column caps in components/ciudad) and by the stage veil below, so the
    opaque part of the veil always ends where the text does.
@@ -252,43 +199,6 @@ body {
   }
 }
 
-/* ── Nav Link ── */
-.nav-link {
-  position: relative;
-}
-.nav-link::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0%;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--color-accent);
-  transition: width 0.3s ease;
-}
-.nav-link:hover::after,
-.nav-link.nav-link-active::after {
-  width: 80%;
-}
-
-/* ── Expand/Collapse Chevron ── */
-.expand-chevron {
-  transition: transform 0.3s ease;
-}
-.expand-chevron-open {
-  transform: rotate(180deg);
-}
-
-/* ── Spin Animations ── */
-.preloader-spin {
-  animation: preloader-spin 20s linear infinite;
-}
-.preloader-spin-reverse {
-  animation: preloader-spin 15s linear infinite reverse;
-}
-
 /* ── Taco Builder ── */
 @keyframes taco-glow {
   0%,
@@ -301,15 +211,6 @@ body {
 }
 .taco-complete {
   animation: taco-glow 3s ease-in-out infinite;
-}
-
-/* ── Slider Scroll ── */
-.slider-scroll {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.slider-scroll::-webkit-scrollbar {
-  display: none;
 }
 
 /* ── Reduced Motion ── */

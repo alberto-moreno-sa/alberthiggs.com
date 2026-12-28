@@ -1,8 +1,8 @@
 /**
  * ciudad/tacoScan.ts — The maths of station 05's scan.
  *
- * The drawing is the home's TacoVisual, untouched; what this page adds is the
- * way it is revealed (left to right, cold, under a scan line), the ring it
+ * The drawing is TacoVisual, untouched; what the station adds is the way it
+ * is revealed (left to right, cold, under a scan line), the ring it
  * sits in, the readout beside it and how much the city dims while the camera
  * holds. Pure functions, so the SVG, the station and the canvas all compute
  * the same numbers and vitest can pin them.
@@ -55,9 +55,9 @@ export const scanX = (frontier: number): number =>
 
 /**
  * The scan reveal for one layer: hidden before its threshold, then drawn left
- * to right as it rises the home's 20 px, cold (sepia pushed to cyan, brighter)
- * and warming as it materialises. Once arrived it is exactly the home's
- * settled style, so at progress 1 the taco is the home's drawing.
+ * to right as it rises its 20 px, cold (sepia pushed to cyan, brighter) and
+ * warming as it materialises. Once arrived it is exactly the drawing's own
+ * settled style, so at progress 1 the taco is TacoVisual as drawn.
  */
 export const tintStyle = (
   progress: number,

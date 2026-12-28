@@ -4,12 +4,14 @@ import { siteConfig } from "~/lib/seo";
 /**
  * Indexable routes.
  *
- * Deliberately hand-listed: the site is one page, and every entry here is
- * static. The lab routes (/lab/ciudad, /lab/visor) ask crawlers to leave them
- * alone, so they are not listed; /lab/survey, which was, now redirects to the
- * viewer. Add new public routes as they appear.
+ * Deliberately hand-listed: the site is the home and its full-screen viewer,
+ * and every entry here is static. /lab/survey, once listed, now redirects to
+ * /visor and is left out. Add new public routes as they appear.
  */
-const ROUTES = [{ path: "/", changefreq: "monthly", priority: "1.0" }];
+const ROUTES = [
+  { path: "/", changefreq: "monthly", priority: "1.0" },
+  { path: "/visor", changefreq: "monthly", priority: "0.7" },
+];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {

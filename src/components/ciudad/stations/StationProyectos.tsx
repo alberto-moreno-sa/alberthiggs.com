@@ -139,10 +139,8 @@ const MoreProjects = ({ more }: { more: ResolvedProject[] }) => (
  *
  * The flyover project's card comes first, in the column; under it, spanning
  * the container, the frame (ReformaFrame) through which the same wire the
- * page flies over is seen whole and handled. That was the home's "Reforma in
- * 3D" section and this page's own station 04; as a station it told the
- * card's story a second time, in the engineer's words. Here it is the live
- * proof next to the project it belongs to, told once. The other featured
+ * page flies over is seen whole and handled: the live proof next to the
+ * project it belongs to, its story told once, by the card. The other featured
  * projects and the rest follow, back in the column.
  */
 export const StationProyectos = ({

@@ -1,5 +1,5 @@
 /**
- * The centred page: everything at /lab/ciudad lives inside this. Capped at
+ * The centred page: everything on it lives inside this. Capped at
  * `--ciudad-container` (100rem) so on a 2000 px screen the copy starts about
  * 260 px in rather than hugging the left edge; up to 1600 px it is the
  * viewport, and the gutter alone sets the margin, as it always did.

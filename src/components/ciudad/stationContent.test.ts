@@ -11,7 +11,7 @@ import {
 } from "./stationContent";
 
 describe("siteSnapshot", () => {
-  it("carries the sections the home renders", () => {
+  it("carries every section of the site", () => {
     expect(SITE_SNAPSHOT.personal.name).toBe("Alberto Moreno");
     expect(SITE_SNAPSHOT.experience.length).toBeGreaterThanOrEqual(4);
     expect(SITE_SNAPSHOT.projects.length).toBeGreaterThanOrEqual(6);
@@ -20,7 +20,7 @@ describe("siteSnapshot", () => {
     expect(SITE_SNAPSHOT.personal.education).toContain("Computer Systems");
   });
 
-  it("has no image fields: the prototype draws none", () => {
+  it("has no image fields: the page draws none", () => {
     for (const e of SITE_SNAPSHOT.experience)
       expect(e.imageUrl).toBeUndefined();
     for (const p of SITE_SNAPSHOT.projects) expect(p.imageUrl).toBeUndefined();
