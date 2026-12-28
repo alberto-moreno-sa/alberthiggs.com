@@ -31,11 +31,12 @@ export const BAND =
  * the taco's copy — sits on a plate cut like the panel itself: same inset,
  * border, corners and tint, so the two stack as one card over the city. A
  * full-bleed band there read as a loose slab, with a strip of city between
- * it and the rounded card. From lg up the veil does the work and the plate
- * is nothing.
+ * it and the rounded card. Capped at the column like the card, so on a
+ * tablet the two share a right edge. From lg up the veil does the work and
+ * the plate is nothing.
  */
 export const PLATE =
-  "max-lg:rounded-lg max-lg:border max-lg:border-white/10 max-lg:bg-[#05070a]/92 max-lg:px-5 sm:max-lg:px-6";
+  "max-lg:max-w-(--ciudad-column) max-lg:rounded-lg max-lg:border max-lg:border-white/10 max-lg:bg-[#05070a]/92 max-lg:px-5 sm:max-lg:px-6";
 
 /*
  * Type scale. The column is 40rem, 44rem from xl and 50rem from 2xl
