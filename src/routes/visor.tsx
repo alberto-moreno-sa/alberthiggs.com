@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CiudadVisor } from "~/components/ciudad/CiudadVisor";
+import { cityPreloadLinks } from "~/lib/cityPreload";
 
 /**
  * /visor — the city's live viewer on its own, full screen: where "Open the
@@ -8,8 +9,9 @@ import { CiudadVisor } from "~/components/ciudad/CiudadVisor";
  */
 export const Route = createFileRoute("/visor")({
   head: () => ({
+    links: cityPreloadLinks,
     meta: [
-      { title: "Visor de la ciudad — Alberto Moreno" },
+      { title: "City viewer — Alberto Moreno" },
       {
         name: "description",
         content:

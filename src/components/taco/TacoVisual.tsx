@@ -100,7 +100,7 @@ export const TacoVisual = ({
       <circle cx="170" cy="210" r="2" fill="#cc3333" opacity="0.6" />
     </g>
 
-    {/* Limón — lime wedge + juice */}
+    {/* Lime — wedge + juice */}
     <g style={layerStyle(progress, 0.8)}>
       {/* Lime wedge */}
       <path

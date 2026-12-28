@@ -263,12 +263,8 @@ export const ReformaFrame = ({
               className={cn(BRACKET, "-bottom-px -right-px border-b border-r")}
             />
 
-            <span
-              aria-hidden="true"
-              lang="es"
-              className={cn(CORNER, "left-3 top-3")}
-            >
-              {full ? "Visor · Reforma" : `Estación ${station.index} · Visor`}
+            <span aria-hidden="true" className={cn(CORNER, "left-3 top-3")}>
+              {full ? "Viewer · Reforma" : `Station ${station.index} · Viewer`}
             </span>
             <span
               aria-hidden="true"
@@ -278,21 +274,17 @@ export const ReformaFrame = ({
                 ? `E ${formatMetres(coords[0])} · N ${formatMetres(coords[1])}`
                 : "E — · N —"}
             </span>
-            <span
-              aria-hidden="true"
-              lang="es"
-              className={cn(CORNER, "bottom-3 left-3")}
-            >
+            <span aria-hidden="true" className={cn(CORNER, "bottom-3 left-3")}>
               {live ? (
                 <>
-                  Arrastra para girar
+                  Drag to orbit
                   <span className="max-sm:hidden">
                     {" "}
-                    · flechas para moverte · pellizca para acercar
+                    · arrows to move · pinch to zoom
                   </span>
                 </>
               ) : (
-                "Visor estático"
+                "Static viewer"
               )}
             </span>
             <span aria-hidden="true" className={cn(CORNER, "bottom-3 right-3")}>
