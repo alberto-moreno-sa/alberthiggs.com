@@ -1,12 +1,12 @@
 import { cn } from "~/lib/cn";
 import type { Station } from "./copy";
-import { BAND } from "./stations/panel";
+import { PLATE } from "./stations/panel";
 
 /**
- * "Estación 0n / 0N · Label" and the title. Outside the text column on
- * purpose: below lg its band then spans the whole viewport, not just the
- * column. From lg the title scales with the viewport (46 px at 1280, 52 at
- * 1440, 72 at 2000) so a wide screen does not read as small print.
+ * "Station 0n / 0N · Label" and the title. Outside the text column on
+ * purpose, so from lg the title can scale with the viewport (46 px at 1280,
+ * 52 at 1440, 72 at 2000) and a wide screen does not read as small print.
+ * Below lg it sits on a plate cut like the card under it (PLATE).
  */
 export const StationHeader = ({
   station,
@@ -17,7 +17,7 @@ export const StationHeader = ({
   total: number;
   titleId: string;
 }) => (
-  <header className={cn(BAND, "max-lg:py-5")}>
+  <header className={cn(PLATE, "max-lg:py-4")}>
     <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent/70 lg:text-[clamp(11px,0.65vw,14px)]">
       Station {station.index} / {String(total).padStart(2, "0")} ·{" "}
       {station.label}

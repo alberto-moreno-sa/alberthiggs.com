@@ -34,7 +34,9 @@ export const StationSection = ({
     >
       <div className={cn(CONTAINER, revealClass(active))}>
         <StationHeader station={station} total={total} titleId={titleId} />
-        <div className="mt-8 max-w-(--ciudad-column) space-y-6">{children}</div>
+        <div className="mt-4 max-w-(--ciudad-column) space-y-6 lg:mt-8">
+          {children}
+        </div>
       </div>
     </section>
   );

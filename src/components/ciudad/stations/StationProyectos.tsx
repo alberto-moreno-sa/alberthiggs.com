@@ -170,7 +170,7 @@ export const StationProyectos = ({
       <div className={cn(CONTAINER, revealClass(active))}>
         <StationHeader station={station} total={total} titleId={titleId} />
         {flyover ? (
-          <div className={cn("mt-8", COLUMN)}>
+          <div className={cn("mt-4 lg:mt-8", COLUMN)}>
             <FeaturedCard project={flyover} flyover />
           </div>
         ) : null}

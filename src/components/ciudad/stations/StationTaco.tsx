@@ -19,7 +19,7 @@ import { ScanBed } from "../ScanBed";
 import { StationHeader } from "../StationHeader";
 import { focusRamp, readout, tintStyle } from "../tacoScan";
 import { revealClass, useStationReveal } from "../useStationReveal";
-import { BAND, CONTAINER } from "./panel";
+import { CONTAINER, PLATE } from "./panel";
 
 /*
  * This station's type scales with the viewport from lg, like the title in
@@ -99,7 +99,7 @@ export const StationTaco = ({
       <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-[clamp(32px,6vw,140px)]">
         <div>
           <StationHeader station={station} total={total} titleId={titleId} />
-          <div className={cn(BAND, "mt-6 max-lg:py-5 lg:mt-8")}>
+          <div className={cn(PLATE, "mt-4 max-lg:py-5 lg:mt-8")}>
             <IngredientText progress={p} showAll={!animate} classes={TEXT} />
             {animate ? (
               <p

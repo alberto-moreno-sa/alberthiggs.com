@@ -26,6 +26,17 @@ export const PANEL =
 export const BAND =
   "max-lg:-mx-6 max-lg:bg-[#05070a]/88 max-lg:px-6 sm:max-lg:-mx-10 sm:max-lg:px-10";
 
+/**
+ * Below lg, a block of text that stands above a panel — a station's header,
+ * the taco's copy — sits on a plate cut like the panel itself: same inset,
+ * border, corners and tint, so the two stack as one card over the city. A
+ * full-bleed band there read as a loose slab, with a strip of city between
+ * it and the rounded card. From lg up the veil does the work and the plate
+ * is nothing.
+ */
+export const PLATE =
+  "max-lg:rounded-lg max-lg:border max-lg:border-white/10 max-lg:bg-[#05070a]/92 max-lg:px-5 sm:max-lg:px-6";
+
 /*
  * Type scale. The column is 40rem, 44rem from xl and 50rem from 2xl
  * (`--ciudad-column` in styles.css); the text grows with it so a wide screen
