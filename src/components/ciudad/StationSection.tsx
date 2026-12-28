@@ -1,0 +1,41 @@
+import { useRef, type ReactNode } from "react";
+import { cn } from "~/lib/cn";
+import type { Station } from "./copy";
+import { StationHeader } from "./StationHeader";
+import { CONTAINER } from "./stations/panel";
+import { revealClass, useStationReveal } from "./useStationReveal";
+
+/**
+ * One stop along the corridor: a section at least a viewport tall, whose
+ * content slides in when it reaches the middle band of the screen. The content
+ * is capped at `--ciudad-column` (40rem, 44rem from xl, 50rem from 2xl) so the
+ * city stays in view beside it; the stage veil ends where the column does.
+ */
+export const StationSection = ({
+  station,
+  total,
+  children,
+}: {
+  station: Station;
+  total: number;
+  children: ReactNode;
+}) => {
+  const ref = useRef<HTMLElement>(null);
+  const active = useStationReveal(ref);
+  const titleId = `${station.id}-title`;
+
+  return (
+    <section
+      ref={ref}
+      id={station.id}
+      aria-labelledby={titleId}
+      data-active={active}
+      className="relative flex min-h-screen items-center py-24"
+    >
+      <div className={cn(CONTAINER, revealClass(active))}>
+        <StationHeader station={station} total={total} titleId={titleId} />
+        <div className="mt-8 max-w-(--ciudad-column) space-y-6">{children}</div>
+      </div>
+    </section>
+  );
+};

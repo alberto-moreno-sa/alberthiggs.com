@@ -1,6 +1,10 @@
 node_modules
 
 /.cache
+
+# The city tiles, roads and stills: synced from @alberthiggs/ciudad-viewer by
+# scripts/sync-city-data.mjs before dev and build.
+/public/data/city
 /dist
 
 # OS
@@ -20,6 +24,8 @@ Thumbs.db
 .claude/*
 !.claude/skills/
 !.claude/agents/
+# Superpowers plan workspaces (ledgers and briefs of in-flight plans)
+/.superpowers
 
 # Dependencies
 node_modules/

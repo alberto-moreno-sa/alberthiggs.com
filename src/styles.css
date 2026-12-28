@@ -5,6 +5,10 @@
    that happens to be a valid class name ("block", "fixed", "grid", ...). */
 @source not "../.claude";
 
+/* The city viewer's HUD, labels and still picture carry Tailwind classes of
+   their own; the package ships compiled, so point Tailwind at its output. */
+@source "../node_modules/@alberthiggs/ciudad-viewer/dist";
+
 /* ── Self-hosted fonts ── */
 @font-face {
   font-family: "Inter";
@@ -110,59 +114,6 @@ body {
   background: var(--color-accent-dim);
 }
 
-/* ── Keyframe Animations ── */
-@keyframes scroll-indicator {
-  0% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes preloader-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* ── Animation Utilities ── */
-.animate-scroll-indicator {
-  animation: scroll-indicator 1.5s ease-in-out infinite;
-}
-.animate-fade-in-up {
-  animation: fade-in-up 0.6s ease-out forwards;
-}
-
-/* ── Scroll Animation ── */
-.scroll-hidden {
-  opacity: 0;
-  transform: translateY(30px);
-  transition:
-    opacity 0.7s ease-out,
-    transform 0.7s ease-out;
-}
-.scroll-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 /* ── Glass Effect ── */
 .glass {
   background: rgba(10, 10, 10, 0.85);
@@ -188,41 +139,64 @@ body {
   background-size: 24px 24px;
 }
 
-/* ── Nav Link ── */
-.nav-link {
-  position: relative;
+/* ── The city page ──
+   One set of measures for the page, read by the layout (CONTAINER and the
+   column caps in components/ciudad) and by the stage veil below, so the
+   opaque part of the veil always ends where the text does.
+   - container: the page is centred and capped at 100rem, so on a 2000 px
+     screen the copy starts ~260 px in instead of 64; up to 1600 px it is the
+     viewport and nothing moves.
+   - gutter: the horizontal padding, matching px-6 / sm:px-10 / lg:px-16.
+   - column: the text column, 40rem, 44rem from xl, 50rem from 2xl. */
+.ciudad {
+  --ciudad-container: 100rem;
+  --ciudad-gutter: 1.5rem;
+  --ciudad-column: 40rem;
 }
-.nav-link::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0%;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--color-accent);
-  transition: width 0.3s ease;
+@media (min-width: 40rem) {
+  .ciudad {
+    --ciudad-gutter: 2.5rem;
+  }
 }
-.nav-link:hover::after,
-.nav-link.nav-link-active::after {
-  width: 80%;
+@media (min-width: 64rem) {
+  .ciudad {
+    --ciudad-gutter: 4rem;
+  }
+}
+@media (min-width: 80rem) {
+  .ciudad {
+    --ciudad-column: 44rem;
+  }
+}
+@media (min-width: 96rem) {
+  .ciudad {
+    --ciudad-column: 50rem;
+  }
 }
 
-/* ── Expand/Collapse Chevron ── */
-.expand-chevron {
-  transition: transform 0.3s ease;
+/* Below lg the copy and the city share the width: a light scrim calms the
+   wire and each block of text brings its own band (BAND in stations/panel.ts).
+   From lg up the veil is opaque from the left edge to the end of the text
+   column — container margin + gutter + column — and clear 10rem later, so the
+   city stays whole beyond the text at 1024, 1440, 1920 and 2560 alike. The
+   `50%` is the gradient box, i.e. the viewport, so `max(50% - container/2, 0)`
+   is the container's margin. */
+.ciudad-veil {
+  background: rgb(5 7 10 / 0.5);
 }
-.expand-chevron-open {
-  transform: rotate(180deg);
-}
-
-/* ── Spin Animations ── */
-.preloader-spin {
-  animation: preloader-spin 20s linear infinite;
-}
-.preloader-spin-reverse {
-  animation: preloader-spin 15s linear infinite reverse;
+@media (min-width: 64rem) {
+  .ciudad-veil {
+    --ciudad-veil-edge: calc(
+      max(50% - var(--ciudad-container) / 2, 0px) + var(--ciudad-gutter) +
+        var(--ciudad-column) + 0.5rem
+    );
+    background: linear-gradient(
+      90deg,
+      #05070a 0,
+      #05070a var(--ciudad-veil-edge),
+      rgb(5 7 10 / 0) calc(var(--ciudad-veil-edge) + 10rem)
+    );
+  }
 }
 
 /* ── Taco Builder ── */
@@ -237,15 +211,6 @@ body {
 }
 .taco-complete {
   animation: taco-glow 3s ease-in-out infinite;
-}
-
-/* ── Slider Scroll ── */
-.slider-scroll {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.slider-scroll::-webkit-scrollbar {
-  display: none;
 }
 
 /* ── Reduced Motion ── */
