@@ -65,7 +65,7 @@ const FeaturedCard = ({
               aria-hidden="true"
               className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
             />
-            <span className={`text-text-muted ${META}`}>{h}</span>
+            <span className={`text-text-secondary ${META}`}>{h}</span>
           </li>
         ))}
       </ul>

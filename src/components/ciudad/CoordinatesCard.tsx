@@ -32,7 +32,7 @@ export const CoordinatesCard = ({
         className,
       )}
     >
-      <figcaption className="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-accent/70">
+      <figcaption className="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-accent/90">
         <span>GeoJSON · Point</span>
         <span>{formatCoords(HERO_COORDS.lat, HERO_COORDS.lon)}</span>
       </figcaption>

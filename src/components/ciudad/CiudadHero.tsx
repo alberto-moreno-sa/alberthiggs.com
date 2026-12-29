@@ -27,7 +27,7 @@ import { StationTaco } from "./stations/StationTaco";
 import { StationTestimonios } from "./stations/StationTestimonios";
 import { StationTrayectoria } from "./stations/StationTrayectoria";
 import { StationVisor } from "./stations/StationVisor";
-import { BAND, CONTAINER } from "./stations/panel";
+import { BAND, CONTAINER, HUD_PLATE } from "./stations/panel";
 
 const route = getRouteApi("/");
 
@@ -96,6 +96,7 @@ export const CiudadHero = () => {
         lines={HUD_LINES}
         still={still}
         className={cn(
+          HUD_PLATE,
           "max-lg:absolute legacy-hidden transition-opacity duration-300",
           hudCovered && "lg:opacity-0",
         )}
@@ -124,7 +125,7 @@ export const CiudadHero = () => {
                   <br />
                   <span className="text-accent">{lastName}</span>
                 </h1>
-                <p className="mt-6 font-mono text-sm tracking-wide text-accent/70 sm:text-base 2xl:text-lg">
+                <p className="mt-6 font-mono text-sm tracking-wide text-accent/90 sm:text-base 2xl:text-lg">
                   {personal.title}
                 </p>
                 <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary md:text-xl lg:max-w-none 2xl:text-2xl">

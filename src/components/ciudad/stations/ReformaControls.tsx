@@ -257,7 +257,7 @@ export const ReformaControls = ({
                   touched: true,
                 })
               }
-              className="absolute bottom-0 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.12em] text-accent/70 transition hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+              className="absolute bottom-0 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.12em] text-accent/90 transition hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
               style={{ left: `${(m.t * 100).toFixed(2)}%` }}
             >
               {m.label}

@@ -12,7 +12,7 @@ import { cn } from "~/lib/cn";
 export type PillTone = "accent" | "accent-strong" | "neutral";
 
 const TONE: Record<PillTone, string> = {
-  accent: "text-accent/70 bg-accent/5 border-accent/10",
+  accent: "text-accent/90 bg-accent/5 border-accent/10",
   "accent-strong": "text-accent border-accent/30",
   neutral: "bg-surface text-text-secondary border-border/50",
 };
