@@ -1,7 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { activeCard } from "./activeCard";
 import { MIN_FONT, label } from "./brush";
 import { loadKit } from "./kit";
 import { loadLidar } from "./lidar";
@@ -16,13 +15,19 @@ const CITY = join(
   "node_modules/@alberthiggs/ciudad-viewer/data/city",
 );
 
-/** The frame beside the cards at 1180, 1280, 1440 and 2000; the card of a tablet and of phones 390, 360 and 320 wide. */
+/**
+ * The frame is as tall as its card: narrow and tall at 1180, wide and low at
+ * 2000. Then the card of a tablet and of phones 390, 360 and 320 wide.
+ */
 const SIZES = [
-  [378, 274],
-  [414, 298],
-  [574, 438],
-  [638, 494],
-  [592, 296],
+  [378, 410],
+  [378, 560],
+  [378, 258],
+  [574, 370],
+  [574, 500],
+  [638, 330],
+  [638, 500],
+  [588, 294],
   [340, 272],
   [310, 248],
   [270, 216],
@@ -113,22 +118,6 @@ describe("previewFor", () => {
     expect(previewFor(url("a-new-one"))).toBeNull();
     expect(previewFor("not a url")).toBeNull();
     expect(previewFor(undefined)).toBeNull();
-  });
-});
-
-describe("activeCard", () => {
-  const tops = [100, 700, 1300];
-
-  it("is the card the line crosses, the one above it in a gap", () => {
-    expect(activeCard(tops, 400)).toBe(0);
-    expect(activeCard(tops, 699)).toBe(0);
-    expect(activeCard(tops, 700)).toBe(1);
-    expect(activeCard(tops, 5000)).toBe(2);
-  });
-
-  it("stays on the first before the line reaches any", () => {
-    expect(activeCard(tops, 0)).toBe(0);
-    expect(activeCard([], 0)).toBe(0);
   });
 });
 

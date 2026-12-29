@@ -35,8 +35,8 @@
 }
 
 @theme {
-  /* From here up there is room for the projects' preview frame beside their
-     cards (1180 px: 380 for the frame). */
+  /* From here up there is room for the projects' preview frames beside their
+     cards (1180 px: 380 for a frame). */
   --breakpoint-deck: 73.75rem;
 
   /* ── Minimal Dark Palette ── */

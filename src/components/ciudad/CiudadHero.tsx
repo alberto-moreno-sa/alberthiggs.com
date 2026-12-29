@@ -63,8 +63,8 @@ export const CiudadHero = () => {
   const load = useLoadState();
   useScrollDrive({ holdId: TACO_STATION_ID });
 
-  // What runs under the HUD from lg up: the projects' frame, on its way out,
-  // and the viewer, as wide as the page. One's leaving is not the other's.
+  // What runs under the HUD: the projects' frames and the viewer, as wide as
+  // the page. One's leaving is not the other's.
   const [previewUnderHud, setPreviewUnderHud] = useState(false);
   const [viewerUnderHud, setViewerUnderHud] = useState(false);
 
