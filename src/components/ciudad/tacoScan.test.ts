@@ -18,10 +18,10 @@ import {
 
 describe("readout", () => {
   it("prints the scan percentage and the active layer like the HUD", () => {
-    expect(readout(0)).toBe("SCAN 0 % · CAPA 01 / 05");
-    expect(readout(0.5)).toBe("SCAN 50 % · CAPA 03 / 05");
-    expect(readout(0.62)).toBe("SCAN 62 % · CAPA 04 / 05");
-    expect(readout(1)).toBe("SCAN 100 % · CAPA 05 / 05");
+    expect(readout(0)).toBe("SCAN 0 % · LAYER 01 / 05");
+    expect(readout(0.5)).toBe("SCAN 50 % · LAYER 03 / 05");
+    expect(readout(0.62)).toBe("SCAN 62 % · LAYER 04 / 05");
+    expect(readout(1)).toBe("SCAN 100 % · LAYER 05 / 05");
   });
 });
 
