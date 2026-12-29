@@ -22,7 +22,7 @@ const CORNERS = [
 ];
 
 /**
- * From xl up: one frame over the city, beside the cards, that stays put while
+ * From `deck` up: one frame over the city, beside the cards, that stays put while
  * they scroll and shows the project whose card is level with its middle — the
  * two are joined there by a line. A project without a preview leaves the city
  * as it is.
@@ -50,7 +50,7 @@ export const PreviewDeck = ({
       const box = frameRef.current?.getBoundingClientRect();
       const cards = cardsRef.current?.children;
       if (!box || !cards) return;
-      // Hidden below xl: no size, nothing beside the cards.
+      // Hidden below `deck`: no size, nothing beside the cards.
       const shown = box.height > 0;
       onUnderHud(shown && box.top < UNDER_HUD - 8 && box.bottom > 0);
       if (!shown) return;
@@ -84,7 +84,7 @@ export const PreviewDeck = ({
   const count = (n: number) => String(n).padStart(2, "0");
 
   return (
-    <div className="legacy-hidden max-xl:hidden noscript:hidden">
+    <div className="legacy-hidden max-deck:hidden noscript:hidden">
       <div
         ref={frameRef}
         style={{ top: UNDER_HUD }}

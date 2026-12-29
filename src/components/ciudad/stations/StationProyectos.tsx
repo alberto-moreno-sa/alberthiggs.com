@@ -125,7 +125,7 @@ const MoreProjects = ({ more }: { more: ResolvedProject[] }) => (
 /**
  * Station 04: the featured projects, each on its card with the flyover one
  * first, and the rest in one panel. What each one does is shown as well as
- * told: from xl up in one frame over the city beside the cards (PreviewDeck),
+ * told: from `deck` up in one frame over the city beside the cards (PreviewDeck),
  * below that at the top of the card itself. The city itself, to be handled, is
  * the next station (StationVisor).
  */
@@ -141,7 +141,7 @@ export const StationProyectos = ({
   const cardsRef = useRef<HTMLDivElement>(null);
   return (
     <>
-      <div className="[--deck-gap:2rem] xl:grid xl:grid-cols-[var(--ciudad-column)_minmax(0,1fr)] xl:gap-x-(--deck-gap)">
+      <div className="[--deck-gap:2rem] deck:grid deck:grid-cols-[var(--ciudad-column)_minmax(0,1fr)] deck:gap-x-(--deck-gap)">
         <div ref={cardsRef} className="max-w-(--ciudad-column) space-y-6">
           {featured.map((p, i) => (
             <FeaturedCard key={p.slug} project={p} flyover={i === 0} />

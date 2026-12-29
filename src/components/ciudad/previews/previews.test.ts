@@ -16,8 +16,9 @@ const CITY = join(
   "node_modules/@alberthiggs/ciudad-viewer/data/city",
 );
 
-/** The frame beside the cards at 1280, 1440 and 2000; the card of a tablet and of phones 390, 360 and 320 wide. */
+/** The frame beside the cards at 1180, 1280, 1440 and 2000; the card of a tablet and of phones 390, 360 and 320 wide. */
 const SIZES = [
+  [378, 274],
   [414, 298],
   [574, 438],
   [638, 494],

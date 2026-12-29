@@ -3,7 +3,7 @@ import { PreviewCanvas } from "./PreviewCanvas";
 import type { Preview } from "./scene";
 
 /**
- * Below xl there is no city to the right of the cards wide enough for the
+ * Below `deck` there is no city to the right of the cards wide enough for the
  * frame (PreviewDeck), so each card opens with its own. On a phone it takes the
  * whole width of the card: every pixel counts there.
  */
@@ -13,7 +13,7 @@ export const CardPreview = ({ preview }: { preview: Preview }) => {
   if (failed) return null;
 
   return (
-    <div className="legacy-hidden mb-5 overflow-hidden border-accent/25 noscript:hidden max-sm:-mx-5 max-sm:-mt-5 max-sm:border-b sm:rounded-md sm:border xl:hidden">
+    <div className="legacy-hidden mb-5 overflow-hidden border-accent/25 noscript:hidden max-sm:-mx-5 max-sm:-mt-5 max-sm:border-b sm:rounded-md sm:border deck:hidden">
       <PreviewCanvas
         preview={preview}
         onError={fail}
