@@ -1,9 +1,10 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { cn } from "~/lib/cn";
 import { REFORMA, type Station } from "../copy";
 import { StationHeader } from "../StationHeader";
 import { revealClass, useStationReveal } from "../useStationReveal";
+import { useUnderHud } from "../useUnderHud";
 import { BODY, CONTAINER, PLATE } from "./panel";
 import { ReformaFrame } from "./ReformaFrame";
 
@@ -38,21 +39,7 @@ export const StationVisor = ({
   const wideRef = useRef<HTMLDivElement>(null);
   const active = useStationReveal(ref);
   const titleId = `${station.id}-title`;
-
-  // The HUD's lines end about 160 px down, inside the top quarter.
-  useEffect(() => {
-    const el = wideRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => onUnderHud(entry.isIntersecting),
-      { rootMargin: "0px 0px -75% 0px" },
-    );
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      onUnderHud(false);
-    };
-  }, [onUnderHud]);
+  useUnderHud(wideRef, onUnderHud);
 
   return (
     <section

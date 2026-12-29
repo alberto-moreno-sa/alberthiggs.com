@@ -14,10 +14,13 @@ import { revealClass, useStationReveal } from "./useStationReveal";
 export const StationSection = ({
   station,
   total,
+  wide = false,
   children,
 }: {
   station: Station;
   total: number;
+  /** The content sets its own columns instead of taking the text column. */
+  wide?: boolean;
   children: ReactNode;
 }) => {
   const ref = useRef<HTMLElement>(null);
@@ -34,7 +37,12 @@ export const StationSection = ({
     >
       <div className={cn(CONTAINER, revealClass(active))}>
         <StationHeader station={station} total={total} titleId={titleId} />
-        <div className="mt-4 max-w-(--ciudad-column) space-y-6 lg:mt-8">
+        <div
+          className={cn(
+            "mt-4 space-y-6 lg:mt-8",
+            !wide && "max-w-(--ciudad-column)",
+          )}
+        >
           {children}
         </div>
       </div>

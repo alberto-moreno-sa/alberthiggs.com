@@ -27,7 +27,7 @@ import { StationTaco } from "./stations/StationTaco";
 import { StationTestimonios } from "./stations/StationTestimonios";
 import { StationTrayectoria } from "./stations/StationTrayectoria";
 import { StationVisor } from "./stations/StationVisor";
-import { BAND, CONTAINER } from "./stations/panel";
+import { BAND, CONTAINER, HUD_PLATE } from "./stations/panel";
 
 const route = getRouteApi("/");
 
@@ -63,7 +63,10 @@ export const CiudadHero = () => {
   const load = useLoadState();
   useScrollDrive({ holdId: TACO_STATION_ID });
 
-  const [hudCovered, setHudCovered] = useState(false);
+  // What runs under the HUD: the projects' frames and the viewer, as wide as
+  // the page. One's leaving is not the other's.
+  const [previewUnderHud, setPreviewUnderHud] = useState(false);
+  const [viewerUnderHud, setViewerUnderHud] = useState(false);
 
   const showCard = live ? !load.ready : !still;
 
@@ -90,14 +93,14 @@ export const CiudadHero = () => {
 
       {/* Below lg the copy and the city share the width, so the readout
           stays with the hero instead of floating over the stations' text.
-          From lg up it stays put, and gives way to the one station that is
-          as wide as the page. */}
+          From lg up it stays put, and gives way to what runs under it. */}
       <Hud
         lines={HUD_LINES}
         still={still}
         className={cn(
+          HUD_PLATE,
           "max-lg:absolute legacy-hidden transition-opacity duration-300",
-          hudCovered && "lg:opacity-0",
+          (previewUnderHud || viewerUnderHud) && "lg:opacity-0",
         )}
       />
 
@@ -124,7 +127,7 @@ export const CiudadHero = () => {
                   <br />
                   <span className="text-accent">{lastName}</span>
                 </h1>
-                <p className="mt-6 font-mono text-sm tracking-wide text-accent/70 sm:text-base 2xl:text-lg">
+                <p className="mt-6 font-mono text-sm tracking-wide text-accent/90 sm:text-base 2xl:text-lg">
                   {personal.title}
                 </p>
                 <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary md:text-xl lg:max-w-none 2xl:text-2xl">
@@ -198,14 +201,18 @@ export const CiudadHero = () => {
             skills={data.skills}
           />
         </StationSection>
-        <StationSection station={STATIONS[3]} total={STATIONS.length}>
-          <StationProyectos featured={projects.featured} more={projects.more} />
+        <StationSection station={STATIONS[3]} total={STATIONS.length} wide>
+          <StationProyectos
+            featured={projects.featured}
+            more={projects.more}
+            onUnderHud={setPreviewUnderHud}
+          />
         </StationSection>
         <StationVisor
           station={STATIONS[4]}
           total={STATIONS.length}
           live={live}
-          onUnderHud={setHudCovered}
+          onUnderHud={setViewerUnderHud}
         />
         <StationTaco
           station={STATIONS[5]}

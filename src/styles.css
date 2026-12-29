@@ -35,17 +35,22 @@
 }
 
 @theme {
+  /* From here up there is room for the projects' preview frames beside their
+     cards (1180 px: 380 for a frame). */
+  --breakpoint-deck: 73.75rem;
+
   /* ── Minimal Dark Palette ── */
   --color-bg: #0a0a0a;
   --color-surface: #111111;
   --color-card: #161616;
   --color-border: #222222;
   --color-border-light: #333333;
-  --color-text-primary: #e5e5e5;
-  --color-text-secondary: #999999; /* 6.95:1 on --color-bg */
-  /* Was #777777 — 4.42:1, just under the 4.5:1 AA floor, and used for section
-     labels, dates, footer and hero stat labels. #808080 is 5.01:1. */
-  --color-text-muted: #808080;
+  /* Text sits beside a bright moving wireframe, where a gray that passes AA
+     still reads as faded: titles 18:1 on the stage, copy 13:1, labels, dates
+     and metrics 8:1. Floors in textContrast.test.ts. */
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #d4d4d4;
+  --color-text-muted: #a8a8a8;
 
   /* Cyan accent */
   --color-accent: #66d9ed;

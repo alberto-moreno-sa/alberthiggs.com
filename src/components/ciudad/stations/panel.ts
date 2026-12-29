@@ -38,6 +38,15 @@ export const BAND =
 export const PLATE =
   "max-lg:max-w-(--ciudad-column) max-lg:rounded-lg max-lg:border max-lg:border-white/10 max-lg:bg-[#05070a]/92 max-lg:px-5 sm:max-lg:px-6";
 
+/**
+ * The corridor readout floats over the city itself, and its small print was
+ * lost whenever a building or the traffic passed behind it. The same colour as
+ * the panels, with a soft edge: a shadow rather than padding, so the readout
+ * keeps its place and width, and over the empty sky nothing shows.
+ */
+export const HUD_PLATE =
+  "bg-[#05070a]/80 shadow-[0_0_12px_12px_rgb(5_7_10/0.8)]";
+
 /*
  * Type scale. The column is 40rem, 44rem from xl and 50rem from 2xl
  * (`--ciudad-column` in styles.css); the text grows with it so a wide screen

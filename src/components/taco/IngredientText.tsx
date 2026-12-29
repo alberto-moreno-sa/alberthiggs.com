@@ -10,7 +10,7 @@ export interface IngredientClasses {
 
 /** The default sizes; the taco station passes its own scale. */
 const DEFAULT: IngredientClasses = {
-  label: "font-mono text-xs text-accent/70 tracking-wider uppercase",
+  label: "font-mono text-xs text-accent/90 tracking-wider uppercase",
   name: "text-2xl md:text-3xl font-bold font-mono mt-2 text-text-primary",
   description: "mt-4 text-text-secondary text-base leading-relaxed",
 };

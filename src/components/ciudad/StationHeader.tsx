@@ -18,7 +18,7 @@ export const StationHeader = ({
   titleId: string;
 }) => (
   <header className={cn(PLATE, "max-lg:py-4")}>
-    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent/70 lg:text-[clamp(11px,0.65vw,14px)]">
+    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent/90 lg:text-[clamp(11px,0.65vw,14px)]">
       Station {station.index} / {String(total).padStart(2, "0")} ·{" "}
       {station.label}
     </p>

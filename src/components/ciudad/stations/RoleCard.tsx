@@ -15,7 +15,7 @@ export const RoleCard = ({ experience: e }: { experience: Experience }) => (
         <h3 className="font-mono text-xl font-bold text-text-primary lg:text-2xl">
           {e.company}
         </h3>
-        <p className="mt-0.5 text-sm font-medium text-accent/70 lg:text-base">
+        <p className="mt-0.5 text-sm font-medium text-accent/90 lg:text-base">
           {e.role}
         </p>
       </div>

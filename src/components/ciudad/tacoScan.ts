@@ -25,9 +25,9 @@ const css = (v: number): string => String(Math.round(v * 1000) / 1000);
 
 const two = (n: number): string => String(n).padStart(2, "0");
 
-/** "SCAN 62 % · CAPA 04 / 05": the line under the copy, in the HUD's voice. */
+/** "SCAN 62 % · LAYER 04 / 05": the line under the copy, in the HUD's voice. */
 export const readout = (progress: number): string =>
-  `SCAN ${Math.round(progress * 100)} % · CAPA ${two(activeLayerIndex(progress) + 1)} / ${two(TACO_LAYERS.length)}`;
+  `SCAN ${Math.round(progress * 100)} % · LAYER ${two(activeLayerIndex(progress) + 1)} / ${two(TACO_LAYERS.length)}`;
 
 // ── Scan line ───────────────────────────────────────────────────────────────
 

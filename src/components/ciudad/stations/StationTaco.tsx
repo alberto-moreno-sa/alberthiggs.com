@@ -30,7 +30,7 @@ const LABEL =
   "font-mono uppercase tracking-[0.14em] text-[11px] lg:text-[clamp(11px,0.65vw,14px)]";
 
 const TEXT: IngredientClasses = {
-  label: `${LABEL} text-accent/70`,
+  label: `${LABEL} text-accent/90`,
   name: "mt-2 font-mono text-2xl font-bold text-text-primary lg:text-[clamp(22px,1.8vw,36px)] lg:leading-tight",
   description:
     "mt-4 max-w-[42ch] text-base leading-relaxed text-text-secondary lg:text-[clamp(15px,0.95vw,20px)]",
