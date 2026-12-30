@@ -9,6 +9,14 @@
    their own; the package ships compiled, so point Tailwind at its output. */
 @source "../node_modules/@alberthiggs/ciudad-viewer/dist";
 
+/* Laptops, by the height the browser leaves for the page, from lg up.
+   - low: up to 58rem — 13" and 14" MacBooks. The city's skyline is close to
+     the menu, so there is little sky to write on.
+   - short: up to 46rem — 1366 × 768, 1536 × 864, 1280 × 720. The hero has to
+     tighten for its buttons to be on the first screen. */
+@custom-variant low (@media (min-width: 64rem) and (max-height: 58rem));
+@custom-variant short (@media (min-width: 64rem) and (max-height: 46rem));
+
 /* ── Self-hosted fonts ── */
 @font-face {
   font-family: "Inter";
@@ -67,8 +75,9 @@ html {
   scroll-behavior: smooth;
   background-color: var(--color-bg);
   color: var(--color-text-primary);
-  /* The nav is fixed, so anchor targets would land underneath it — hiding the
-     section heading and any element that just received focus (WCAG 2.4.11). */
+  /* The menu's bar is fixed (--ciudad-bar, below), so anchor targets would
+     land underneath it — hiding the section heading and any element that just
+     received focus (WCAG 2.4.11). */
   scroll-padding-top: 5rem;
 }
 
@@ -120,6 +129,7 @@ body {
 }
 html.legacy .legacy-notice {
   display: block;
+  order: -1;
   margin: 0;
   padding: 0.75rem 1.5rem;
   border-bottom: 1px solid #333333;
@@ -139,6 +149,8 @@ html.legacy body {
   color: #e5e5e5;
 }
 html.legacy body {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   font-family: "Inter", system-ui, sans-serif;
   line-height: 1.5;
@@ -153,6 +165,22 @@ html.legacy .sticky {
 }
 html.legacy .min-h-screen {
   min-height: 0;
+}
+html.legacy .metro ol {
+  display: block;
+  padding-left: 1.5rem;
+}
+html.legacy .metro nav > div {
+  min-width: 0;
+}
+html.legacy .metro li > a + span {
+  margin-left: 0.75em;
+}
+html.legacy .metro {
+  max-width: 44rem;
+  height: auto;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 0;
 }
 html.legacy main {
   max-width: 44rem;
@@ -265,11 +293,18 @@ html.legacy .skip-link {
      screen the copy starts ~260 px in instead of 64; up to 1600 px it is the
      viewport and nothing moves.
    - gutter: the horizontal padding, matching px-6 / sm:px-10 / lg:px-16.
-   - column: the text column, 40rem, 44rem from xl, 50rem from 2xl. */
+   - column: the text column, 40rem, 44rem from xl, 50rem from 2xl.
+   - bar: the height of the menu fixed at the top (components/ciudad/metro). */
 .ciudad {
   --ciudad-container: 100rem;
   --ciudad-gutter: 1.5rem;
   --ciudad-column: 40rem;
+  --ciudad-bar: 4.625rem;
+}
+@media (min-width: 48rem) {
+  .ciudad {
+    --ciudad-bar: 5rem;
+  }
 }
 @media (min-width: 40rem) {
   .ciudad {
@@ -333,6 +368,10 @@ html.legacy .skip-link {
 
 /* ── Reduced Motion ── */
 @media (prefers-reduced-motion: reduce) {
+  /* A jump from the menu lands at once, with no flight down the page. */
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {

@@ -21,7 +21,8 @@ Personal portfolio site, built with [TanStack Start](https://tanstack.com/start)
 
 - **The city** — the page is a flight over Paseo de la Reforma: 12,414 buildings drawn as wire at heights measured from INEGI LiDAR, streamed as ~50 KB tiles behind the copy and flown down the avenue by scroll, with simulated traffic and the landmarks labelled. Station 05 puts the city in a frame to orbit, zoom and walk the flight line, and `/visor` is that frame full screen. Where WebGL or motion is unavailable a still of the same view stands in, server-rendered. The engine, the React bindings and the tiles live in [@alberthiggs/ciudad-viewer](https://github.com/alberto-moreno-sa/cdmx-lidar), next to the pipeline that measured the heights, and come in as a package
 - **Headless CMS** — bio, experience, projects, skills and testimonials live in Contentful, fetched in a single GraphQL query and validated at the boundary, so a malformed section degrades on its own instead of taking down the page; a static snapshot stands in when the Worker has no credentials or the CMS is down
-- **Eight stations** — who I am, now, the record, the projects, the city to handle, the taco, who vouches and how to reach me, laid out along the avenue; each reveals as it scrolls into view and the HUD reads the camera's position as it passes
+- **Eight stations** — who I am, now, the record, the projects, the city to handle, the taco, who vouches and how to reach me, laid out along the avenue; each reveals as it scrolls into view
+- **The menu** — the eight stations as a metro line fixed at the top, each stop a link with its own pictogram; a train rides the line with the scroll and lights the stop the page is in. On a phone the line slides sideways and follows the page. Server-rendered, so it works before (and without) JavaScript
 - **Project previews** — each featured project shows what it does in a short loop drawn on canvas: over the city beside its card on a wide screen, at the top of the card elsewhere. Every drawing is a chunk of its own, fetched when it is about to be seen and stopped when it is not. They are keyed by repository in `previews/registry.ts`; a project without one has no preview
 - **Taco scan** — the taco assembled layer by layer by scroll, scanned into place over the city
 - **Edge-cached SSR** — the rendered document is served from Cloudflare's edge with `stale-while-revalidate`, so repeat visits do not re-invoke the Worker
@@ -42,7 +43,7 @@ src/
 │   ├── resume.ts            # Server route: same-origin résumé proxy
 │   └── sitemap[.]xml.ts     # Server route
 ├── components/
-│   ├── ciudad/              # The page: hero, stage, HUD copy, stations, viewer frame, taco scan, CMS data + snapshot
+│   ├── ciudad/              # The page: hero, stage, HUD copy, metro menu, stations, viewer frame, taco scan, CMS data + snapshot
 │   │   └── previews/        # The projects' previews: one drawing per repository, the player and the frames
 │   ├── taco/                # The taco's layers, drawing and copy
 │   ├── ui/                  # Shared primitives — Pill, icons
@@ -128,7 +129,7 @@ the `/asset`, `/resume` and sitemap server routes. `dev` does not run
 | `npm run dev`          | Start the Vite dev server                     |
 | `npm run build`        | Production build                              |
 | `npm run preview`      | Preview production build locally via Wrangler |
-| `npm run deploy`       | Deploy to Cloudflare Pages                    |
+| `npm run deploy`       | Build and deploy by hand, in one step         |
 | `npm run typecheck`    | Run TypeScript type checking                  |
 | `npm run lint`         | ESLint, including jsx-a11y rules              |
 | `npm run format`       | Format with Prettier                          |
@@ -154,7 +155,13 @@ Pushing to `main` runs `.github/workflows/release.yml`, which:
 
 1. **verify** — typecheck, lint, format check and build. Everything downstream depends on this, so a red check never reaches production.
 2. **release** — cuts the next patch tag and creates a GitHub release with generated notes.
-3. **deploy** — builds and runs `wrangler deploy` (Workers, not Pages).
+3. **deploy** — builds and runs `scripts/deploy.mjs`, which deploys with Wrangler (Workers, not Pages) in two steps.
+
+A deploy takes a few seconds to reach all of Cloudflare, and meanwhile a page of one release can ask the other for its stylesheet and get a 404. So the live release goes up again first, with the new release's files beside its own, and 30 seconds later the new one, with the live one's files. The live release is the last commit GitHub records as deployed to `production`; it is rebuilt from source. A deploy or a rollback made by hand is not in that record, so revert on `main` instead.
+
+### Domains
+
+`alberthiggs.com` and `www.alberthiggs.com` are Custom Domains of the Worker, added in Cloudflare's dashboard (**Workers & Pages → alberthiggs-com → Settings → Domains & Routes**) and deliberately not in `wrangler.jsonc`: a deploy with a list there replaces the whole set. `www` answers with a redirect to the main address (`src/lib/wwwRedirect.ts`).
 
 ### Required secrets
 

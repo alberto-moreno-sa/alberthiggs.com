@@ -138,15 +138,17 @@ export const StationTaco = ({
       id={station.id}
       aria-labelledby={titleId}
       data-active={active}
-      className="relative"
+      // The pinned frame is a whole screen with room for the menu's bar in it,
+      // so a jump lands on its very top. Not only when `animate`: a link that
+      // opens the page here lands before it is known.
+      className="relative -scroll-mt-20"
     >
       {animate ? (
         <div ref={trackRef} className="relative h-[250vh]">
-          {/* Below lg the frame starts under the HUD instead of centring:
-              centred, a frame taller than the screen would climb into it.
-              The HUD's last line ends about 130 px down at 390 wide; 160 px
-              of padding keeps the ring at least 24 px clear of it. */}
-          <div className="sticky top-0 flex h-screen overflow-hidden max-lg:items-start max-lg:pb-6 max-lg:pt-40 lg:items-center lg:py-16">
+          {/* Below lg the frame starts under the menu's bar instead of
+              centring: centred, a frame taller than the screen would climb
+              into it. From lg it centres in what the bar leaves. */}
+          <div className="sticky top-0 flex h-screen overflow-hidden pt-[calc(var(--ciudad-bar)+2.5rem)] max-lg:items-start max-lg:pb-6 lg:items-center lg:pb-10">
             {content}
           </div>
         </div>

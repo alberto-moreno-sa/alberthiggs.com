@@ -292,10 +292,12 @@ export const ReformaControls = ({
           />
         </div>
       </div>
+      {/* Six buttons in a row: on the narrowest phones they close up and give
+          a little, or the row would make the whole page wider than the screen. */}
       <div
         role="group"
         aria-label="Move the camera"
-        className="flex items-center gap-2 max-lg:order-1 max-lg:basis-full"
+        className="flex min-w-0 items-center gap-2 max-lg:order-1 max-lg:basis-full max-[23rem]:gap-1 max-[23rem]:*:shrink"
       >
         {MOVES.map((m, i) => (
           <button

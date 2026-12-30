@@ -1,3 +1,6 @@
+import type { PersonalInfo } from "./contentful";
+import { safeHttpUrl } from "./safeUrl";
+
 const SITE_URL = "https://alberthiggs.com";
 
 export const siteConfig = {
@@ -59,3 +62,43 @@ export const rootMeta = [
   { property: "og:image:width", content: "1200" },
   { property: "og:image:height", content: "630" },
 ];
+
+/** The one address of a page, whatever name or query it was reached by. */
+export const canonical = (path: `/${string}`) => ({
+  rel: "canonical",
+  href: `${siteConfig.url}${path}`,
+});
+
+/**
+ * What the home is, for machines (schema.org, as JSON-LD): a person's
+ * professional page. Search engines and web filters otherwise have to work it
+ * out from a page about a city. The email and the phone are on the page for
+ * people and stay out of here.
+ */
+export const profilePage = (personal: PersonalInfo) => ({
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: canonical("/").href,
+  name: siteConfig.title,
+  description: siteConfig.description,
+  inLanguage: "en",
+  mainEntity: {
+    "@type": "Person",
+    name: personal.name,
+    jobTitle: personal.title,
+    description: personal.heroTagline,
+    url: canonical("/").href,
+    knowsAbout: personal.highlights,
+    sameAs: [personal.githubUrl, personal.linkedinUrl].flatMap(
+      (url) => safeHttpUrl(url) ?? [],
+    ),
+  },
+});
+
+/**
+ * Data for machines as the text of a `<script type="application/ld+json">`.
+ * The browser does not run it, but it does end it at the first `</script`,
+ * and the words come from the CMS: no `<` gets through as itself.
+ */
+export const jsonLd = (data: object): string =>
+  JSON.stringify(data).replace(/</g, "\\u003c");
