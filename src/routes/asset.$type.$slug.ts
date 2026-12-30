@@ -19,7 +19,8 @@ const VALID_CONTENT_TYPES = [
 ];
 
 const IMAGE_DEFAULTS: Record<string, { w: number; q: number }> = {
-  experience: { w: 600, q: 80 },
+  // Up to 640 CSS px beside its card, on a screen of two pixels to one.
+  experience: { w: 1200, q: 80 },
   project: { w: 760, q: 80 },
   testimonial: { w: 80, q: 80 },
 };

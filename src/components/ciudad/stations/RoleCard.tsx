@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Experience } from "~/lib/contentful";
 import { Pill } from "~/components/ui/Pill";
 import { ArrowUpRightIcon } from "~/components/ui/icons";
@@ -8,8 +9,16 @@ import { CHIP, EXTERNAL, ITEM, META, PANEL, SUBHEAD } from "./panel";
  * One role, fully open: description, every achievement with its metric, the
  * stack, the company link.
  */
-export const RoleCard = ({ experience: e }: { experience: Experience }) => (
+export const RoleCard = ({
+  experience: e,
+  picture,
+}: {
+  experience: Experience;
+  /** Above everything else on the card. */
+  picture?: ReactNode;
+}) => (
   <article className={PANEL} aria-label={`${e.role} at ${e.company}`}>
+    {picture}
     <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
       <div>
         <h3 className="font-mono text-xl font-bold text-text-primary lg:text-2xl">

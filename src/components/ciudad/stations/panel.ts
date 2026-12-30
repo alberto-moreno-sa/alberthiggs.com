@@ -47,6 +47,14 @@ export const PLATE =
 export const HUD_PLATE =
   "bg-[#05070a]/80 shadow-[0_0_12px_12px_rgb(5_7_10/0.8)]";
 
+/** The bright corners of a frame over the city. */
+export const CORNERS = [
+  "-left-px -top-px border-l border-t",
+  "-right-px -top-px border-r border-t",
+  "-bottom-px -left-px border-b border-l",
+  "-bottom-px -right-px border-b border-r",
+];
+
 /*
  * Type scale. The column is 40rem, 44rem from xl and 50rem from 2xl
  * (`--ciudad-column` in styles.css); the text grows with it so a wide screen

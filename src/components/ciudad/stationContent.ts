@@ -10,6 +10,7 @@ import type {
   PersonalInfo,
   ResolvedProject,
 } from "~/lib/contentful";
+import { slugify } from "~/lib/slugify";
 
 /** The slug of the project this hero is flying over. It goes first. */
 export const FLYOVER_PROJECT_SLUG = "cdmx-lidar";
@@ -63,6 +64,10 @@ export const initials = (name: string): string =>
     .join("")
     .slice(0, 2)
     .toUpperCase();
+
+/** Where a company's site is pictured, if the CMS has it (routes/asset.*). */
+export const sitePicture = (e: Experience): string | undefined =>
+  e.imageUrl ? `/asset/experience/${slugify(e.company)}` : undefined;
 
 /** Host only, for link labels; the href keeps the full URL. */
 export const displayHost = (url: string): string => {

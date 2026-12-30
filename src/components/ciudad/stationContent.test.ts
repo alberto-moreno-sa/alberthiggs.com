@@ -8,6 +8,7 @@ import {
   initials,
   orderProjects,
   pastRoles,
+  sitePicture,
 } from "./stationContent";
 
 describe("siteSnapshot", () => {
@@ -20,7 +21,7 @@ describe("siteSnapshot", () => {
     expect(SITE_SNAPSHOT.personal.education).toContain("Computer Systems");
   });
 
-  it("has no image fields: the page draws none", () => {
+  it("has no image fields: with the CMS out of reach, so are they", () => {
     for (const e of SITE_SNAPSHOT.experience)
       expect(e.imageUrl).toBeUndefined();
     for (const p of SITE_SNAPSHOT.projects) expect(p.imageUrl).toBeUndefined();
@@ -106,5 +107,20 @@ describe("initials / displayHost", () => {
     expect(initials("Rodrigo")).toBe("R");
     expect(displayHost("https://www.kueski.com/some/page")).toBe("kueski.com");
     expect(displayHost("not a url")).toBe("not a url");
+  });
+});
+
+describe("sitePicture", () => {
+  const role = SITE_SNAPSHOT.experience[0];
+
+  it("serves a company's picture from the site itself", () => {
+    const imageUrl = "https://images.ctfassets.net/space/id/hash/site.png";
+    expect(sitePicture({ ...role, company: "L'Oréal", imageUrl })).toBe(
+      "/asset/experience/loral",
+    );
+  });
+
+  it("has none for a role without one", () => {
+    expect(sitePicture({ ...role, imageUrl: undefined })).toBeUndefined();
   });
 });

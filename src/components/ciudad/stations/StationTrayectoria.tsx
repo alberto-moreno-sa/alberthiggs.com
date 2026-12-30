@@ -1,6 +1,6 @@
 import type { Experience, SkillCategory } from "~/lib/contentful";
 import { HEADING, ITEM, META, PANEL, SUBHEAD } from "./panel";
-import { RoleCard } from "./RoleCard";
+import { Role } from "./Role";
 
 /** Station 03: every earlier role, then education, then the skill map. */
 export const StationTrayectoria = ({
@@ -13,27 +13,32 @@ export const StationTrayectoria = ({
   skills: SkillCategory[];
 }) => (
   <>
-    <ol className="relative space-y-6 border-l border-border pl-6">
+    {/* The cards end where the column does: the timeline's rule and its
+        padding (25 px) come out of theirs. */}
+    <ol className="relative space-y-6 border-l border-border pl-6 max-deck:max-w-(--ciudad-column)">
       {roles.map((e) => (
         <li key={`${e.company}-${e.period}`} className="relative">
           <span
             aria-hidden="true"
             className="absolute -left-[31px] top-6 h-3 w-3 rounded-full bg-accent ring-4 ring-[#05070a]"
           />
-          <RoleCard experience={e} />
+          <Role
+            experience={e}
+            className="[--deck-gap:2rem] deck:grid-cols-[calc(var(--ciudad-column)-25px)_minmax(0,1fr)]"
+          />
         </li>
       ))}
     </ol>
 
     {education ? (
-      <div className={PANEL}>
+      <div className={`max-w-(--ciudad-column) ${PANEL}`}>
         <h3 className={SUBHEAD}>Education</h3>
         <p className={ITEM}>{education}</p>
       </div>
     ) : null}
 
     {skills.length > 0 ? (
-      <div className={PANEL}>
+      <div className={`max-w-(--ciudad-column) ${PANEL}`}>
         <h3 className={HEADING}>Skills</h3>
         <div className="mt-4 space-y-5">
           {skills.map((category) => (
