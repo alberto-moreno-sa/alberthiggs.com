@@ -75,6 +75,11 @@ describe("MetroMenu", () => {
     expect(new Set(drawn).size).toBe(STATIONS.length);
   });
 
+  it("leaves the name to the hero while the hero is on screen", () => {
+    const slot = html.slice(0, html.indexOf('href="#portada"'));
+    expect(slot).toMatch(/class="[^"]*\binvisible\b/);
+  });
+
   it("lights no stop until the page says where it is", () => {
     expect(html).not.toContain("aria-current");
   });

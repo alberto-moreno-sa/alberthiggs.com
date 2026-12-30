@@ -21,7 +21,8 @@ const RAIL =
  *
  * Below md the line is wider than the screen: it slides under the thumb, and
  * follows the page by itself when the stop changes. From lg the name leads
- * back to the top.
+ * back to the top: it gets on at the first stop, once the hero's own is off
+ * the screen, and until then the line has its place.
  *
  * Server-rendered whole. Without JavaScript the links work, with no train
  * moving and no stop lit.
@@ -67,14 +68,25 @@ export const MetroMenu = ({
 
   return (
     <header className="metro fixed inset-x-0 top-0 z-30 h-(--ciudad-bar) border-b border-accent/20 bg-[#05070a] font-mono">
-      <div className="mx-auto flex h-full w-full max-w-(--ciudad-container) md:px-6 lg:gap-8 lg:px-16">
-        <a
-          href={`#${HERO_ID}`}
-          aria-label={`${firstName} ${lastName}, back to the top`}
-          className="self-center rounded text-sm font-bold leading-tight tracking-tight text-text-primary transition-colors hover:text-accent max-lg:hidden"
+      <div className="mx-auto flex h-full w-full max-w-(--ciudad-container) md:px-6 lg:px-16">
+        <div
+          className={cn(
+            "grid items-center transition-[grid-template-columns,opacity,visibility] duration-500 ease-out max-lg:hidden",
+            stop < 0
+              ? "invisible grid-cols-[0fr] opacity-0"
+              : "grid-cols-[1fr] opacity-100",
+          )}
         >
-          {firstName} <span className="block text-accent">{lastName}</span>
-        </a>
+          <div className="min-w-0 overflow-hidden">
+            <a
+              href={`#${HERO_ID}`}
+              aria-label={`${firstName} ${lastName}, back to the top`}
+              className="mr-8 block whitespace-nowrap text-sm font-bold leading-tight tracking-tight text-text-primary underline-offset-2 transition-colors hover:text-accent focus-visible:underline focus-visible:outline-none"
+            >
+              {firstName} <span className="block text-accent">{lastName}</span>
+            </a>
+          </div>
+        </div>
 
         <nav
           ref={stripRef}
