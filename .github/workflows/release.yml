@@ -59,6 +59,9 @@ jobs:
     needs: [verify, release]
     runs-on: ubuntu-latest
     environment: production
+    # Two steps to a deploy (scripts/deploy.mjs), so two of them must not mix.
+    concurrency:
+      group: production
     permissions:
       contents: read
       deployments: write
@@ -73,11 +76,37 @@ jobs:
       - run: npm ci
       - run: npm run build
 
+      # The commit in production: the last one this environment took in whole.
+      - name: Find the live release
+        id: live
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sha=$(gh api graphql \
+            -F owner="$GITHUB_REPOSITORY_OWNER" \
+            -F name="${GITHUB_REPOSITORY#*/}" \
+            -f query='
+              query ($owner: String!, $name: String!) {
+                repository(owner: $owner, name: $name) {
+                  deployments(
+                    environments: ["production"]
+                    first: 50
+                    orderBy: { field: CREATED_AT, direction: DESC }
+                  ) {
+                    nodes { commitOid latestStatus { state } }
+                  }
+                }
+              }' \
+            --jq '[.data.repository.deployments.nodes[]
+              | select(.latestStatus.state == "SUCCESS")][0].commitOid // ""')
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
       # Workers, not Pages: TanStack Start's Cloudflare adapter builds a Worker
-      # (dist/server) that serves dist/client as its static assets, so this is
-      # `wrangler deploy` against wrangler.jsonc rather than `pages deploy`.
-      - uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy
+      # (dist/server) that serves dist/client as its static assets, so the
+      # script runs `wrangler deploy` against wrangler.jsonc rather than
+      # `pages deploy`. In two steps, for no page to miss its files meanwhile.
+      - run: node scripts/deploy.mjs
+        env:
+          LIVE_SHA: ${{ steps.live.outputs.sha }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

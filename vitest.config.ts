@@ -2,8 +2,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
 /**
- * Unit tests for the pure modules only — tile generation, wireframe geometry,
- * camera maths. Kept apart from vite.config.ts because that one boots the
+ * Unit tests for the pure modules and the scripts only. Kept apart from vite.config.ts because that one boots the
  * Cloudflare Workers environment and the TanStack Start plugin, neither of
  * which has any business running under a test.
  */
@@ -13,6 +12,6 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["src/**/*.test.ts"],
+    include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
   },
 });

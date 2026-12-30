@@ -128,7 +128,7 @@ the `/asset`, `/resume` and sitemap server routes. `dev` does not run
 | `npm run dev`          | Start the Vite dev server                     |
 | `npm run build`        | Production build                              |
 | `npm run preview`      | Preview production build locally via Wrangler |
-| `npm run deploy`       | Deploy to Cloudflare Pages                    |
+| `npm run deploy`       | Build and deploy by hand, in one step         |
 | `npm run typecheck`    | Run TypeScript type checking                  |
 | `npm run lint`         | ESLint, including jsx-a11y rules              |
 | `npm run format`       | Format with Prettier                          |
@@ -154,7 +154,9 @@ Pushing to `main` runs `.github/workflows/release.yml`, which:
 
 1. **verify** — typecheck, lint, format check and build. Everything downstream depends on this, so a red check never reaches production.
 2. **release** — cuts the next patch tag and creates a GitHub release with generated notes.
-3. **deploy** — builds and runs `wrangler deploy` (Workers, not Pages).
+3. **deploy** — builds and runs `scripts/deploy.mjs`, which deploys with Wrangler (Workers, not Pages) in two steps.
+
+A deploy takes a few seconds to reach all of Cloudflare, and meanwhile a page of one release can ask the other for its stylesheet and get a 404. So the live release goes up again first, with the new release's files beside its own, and 30 seconds later the new one, with the live one's files. The live release is the last commit GitHub records as deployed to `production`; it is rebuilt from source. A deploy or a rollback made by hand is not in that record, so revert on `main` instead.
 
 ### Required secrets
 
