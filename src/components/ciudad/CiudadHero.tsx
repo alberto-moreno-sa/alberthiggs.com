@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, getRouteApi } from "@tanstack/react-router";
+import { useHashLanding } from "~/hooks/useHashLanding";
 import { usePrefersReducedMotion } from "~/hooks/usePrefersReducedMotion";
 import { cn } from "~/lib/cn";
 import {
@@ -9,7 +10,8 @@ import {
   useScrollDrive,
 } from "@alberthiggs/ciudad-viewer";
 import { CoordinatesCard } from "./CoordinatesCard";
-import { HUD_LINES, STATIONS, TACO_STATION_ID } from "./copy";
+import { HERO_ID, HUD_LINES, STATIONS, TACO_STATION_ID } from "./copy";
+import { MetroMenu } from "./metro/MetroMenu";
 import { Stage } from "./Stage";
 import { useStageMode } from "./useStageMode";
 import {
@@ -37,7 +39,7 @@ const route = getRouteApi("/");
  * Layered: a fixed stage behind everything (Stage: the canvas, a still, or
  * nothing, with the legibility veil and the landmark labels), the HUD, then
  * the scrolling copy on top, centred in a 100rem container (CONTAINER in
- * stations/panel.ts). The copy and the coordinates card are server-rendered;
+ * stations/panel.ts), and over it all the menu (MetroMenu). The copy and the coordinates card are server-rendered;
  * the canvas mounts on the client only when motion is allowed and WebGL
  * exists (useStageMode), and the card fades out once the first tile has
  * painted. Where the canvas cannot mount, or the stage is lost, a still of
@@ -62,11 +64,7 @@ export const CiudadHero = () => {
   const reducedMotion = usePrefersReducedMotion();
   const load = useLoadState();
   useScrollDrive({ holdId: TACO_STATION_ID });
-
-  // What runs under the HUD: the projects' frames and the viewer, as wide as
-  // the page. One's leaving is not the other's.
-  const [previewUnderHud, setPreviewUnderHud] = useState(false);
-  const [viewerUnderHud, setViewerUnderHud] = useState(false);
+  useHashLanding();
 
   const showCard = live ? !load.ready : !still;
 
@@ -91,23 +89,27 @@ export const CiudadHero = () => {
     <div className="ciudad relative min-h-screen bg-[#05070a] text-text-primary">
       <Stage live={live} still={still} />
 
-      {/* Below lg the copy and the city share the width, so the readout
-          stays with the hero instead of floating over the stations' text.
-          From lg up it stays put, and gives way to what runs under it. */}
+      <MetroMenu firstName={firstName} lastName={lastName} />
+
+      {/* The readout belongs to the hero: it hangs from the menu's bar and
+          leaves with the first screen, so nothing ever runs under it. */}
       <Hud
         lines={HUD_LINES}
         still={still}
         className={cn(
           HUD_PLATE,
-          "max-lg:absolute legacy-hidden transition-opacity duration-300",
-          (previewUnderHud || viewerUnderHud) && "lg:opacity-0",
+          "legacy-hidden absolute! top-[calc(var(--ciudad-bar)+1rem)]!",
         )}
       />
 
       <main id="main-content" className="relative z-10">
         <section
+          id={HERO_ID}
           aria-labelledby="hero-name"
-          className="flex min-h-screen items-center pb-24 pt-28"
+          // The top padding clears the readout, which hangs over the copy
+          // until lg: three lines on a phone, five where they wrap, seven
+          // from sm up.
+          className="flex min-h-screen items-center pb-24 pt-28 max-[23rem]:pt-36 sm:max-lg:pt-52"
         >
           <div className={CONTAINER}>
             {/* Starts at the container's left edge, like the stations, so the
@@ -202,17 +204,12 @@ export const CiudadHero = () => {
           />
         </StationSection>
         <StationSection station={STATIONS[3]} total={STATIONS.length} wide>
-          <StationProyectos
-            featured={projects.featured}
-            more={projects.more}
-            onUnderHud={setPreviewUnderHud}
-          />
+          <StationProyectos featured={projects.featured} more={projects.more} />
         </StationSection>
         <StationVisor
           station={STATIONS[4]}
           total={STATIONS.length}
           live={live}
-          onUnderHud={setViewerUnderHud}
         />
         <StationTaco
           station={STATIONS[5]}

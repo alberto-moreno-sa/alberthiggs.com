@@ -1,4 +1,3 @@
-import { useRef } from "react";
 import type { ResolvedProject } from "~/lib/contentful";
 import { Pill } from "~/components/ui/Pill";
 import { ExternalLinkIcon, GitHubIcon } from "~/components/ui/icons";
@@ -6,7 +5,6 @@ import { CardPreview } from "../previews/CardPreview";
 import { PreviewFrame } from "../previews/PreviewFrame";
 import { previewFor } from "../previews/registry";
 import type { Preview } from "../previews/scene";
-import { useUnderHud } from "../useUnderHud";
 import { CHIP, EXTERNAL, HEADING, ITEM, META, PANEL, SUBHEAD } from "./panel";
 
 const Links = ({ project: p }: { project: ResolvedProject }) => (
@@ -129,31 +127,17 @@ const MoreProjects = ({ more }: { more: ResolvedProject[] }) => (
  * told: from `deck` up in a frame of its own over the city, beside its card
  * (PreviewFrame), below that at the top of the card itself. The city itself,
  * to be handled, is the next station (StationVisor).
- *
- * The frames scroll with their cards, so they pass under the HUD:
- * `onUnderHud` says when, for the page to clear it away.
  */
 export const StationProyectos = ({
   featured,
   more,
-  onUnderHud,
 }: {
   featured: ResolvedProject[];
   more: ResolvedProject[];
-  onUnderHud: (under: boolean) => void;
 }) => {
-  const framesRef = useRef<HTMLSpanElement>(null);
-  useUnderHud(framesRef, onUnderHud);
-
   return (
     <>
-      <div className="relative space-y-6 [--deck-gap:2rem]">
-        {/* The stretch of page the frames take up. */}
-        <span
-          ref={framesRef}
-          aria-hidden="true"
-          className="absolute inset-y-0 right-0 w-px max-deck:hidden"
-        />
+      <div className="space-y-6 [--deck-gap:2rem]">
         {featured.map((p, i) => {
           const preview = previewFor(p.githubUrl);
           return (

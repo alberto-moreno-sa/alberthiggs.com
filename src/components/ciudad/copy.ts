@@ -17,7 +17,12 @@ export interface Station {
   index: string;
   label: string;
   title: string;
+  /** What is there, in a few words, for the menu. */
+  hint: string;
 }
+
+/** The id of the hero: the name in the menu leads back up to it. */
+export const HERO_ID = "portada";
 
 /** The id of the taco's station: its section is also where the camera holds. */
 export const TACO_STATION_ID = "taco";
@@ -31,24 +36,62 @@ export const VIEWER_STATION_ID = "visor";
  * how I build (the taco), who vouches, and how to reach me.
  */
 export const STATIONS: readonly Station[] = [
-  { id: "sobre-mi", index: "01", label: "About", title: "About Me" },
-  { id: "ahora", index: "02", label: "Now", title: "Now" },
-  { id: "trayectoria", index: "03", label: "Trajectory", title: "Trajectory" },
-  { id: "proyectos", index: "04", label: "Projects", title: "Projects" },
+  {
+    id: "sobre-mi",
+    index: "01",
+    label: "About",
+    title: "About Me",
+    hint: "Who I am",
+  },
+  {
+    id: "ahora",
+    index: "02",
+    label: "Now",
+    title: "Now",
+    hint: "What I do today",
+  },
+  {
+    id: "trayectoria",
+    index: "03",
+    label: "Trajectory",
+    title: "Trajectory",
+    hint: "Where I have worked",
+  },
+  {
+    id: "proyectos",
+    index: "04",
+    label: "Projects",
+    title: "Projects",
+    hint: "What I have built",
+  },
   {
     id: VIEWER_STATION_ID,
     index: "05",
     label: "Viewer",
     title: "Explore the City",
+    hint: "The city, up close",
   },
-  { id: TACO_STATION_ID, index: "06", label: "Taco", title: "Build Your Taco" },
+  {
+    id: TACO_STATION_ID,
+    index: "06",
+    label: "Taco",
+    title: "Build Your Taco",
+    hint: "How I build software",
+  },
   {
     id: "testimonios",
     index: "07",
     label: "Testimonials",
     title: "Testimonials",
+    hint: "What colleagues say",
   },
-  { id: "contacto", index: "08", label: "Contact", title: "Get in touch" },
+  {
+    id: "contacto",
+    index: "08",
+    label: "Contact",
+    title: "Get in touch",
+    hint: "Get in touch",
+  },
 ];
 
 /** What the viewer's station says over the frame, and the figures under it. */

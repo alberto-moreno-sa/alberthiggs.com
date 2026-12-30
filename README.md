@@ -21,7 +21,8 @@ Personal portfolio site, built with [TanStack Start](https://tanstack.com/start)
 
 - **The city** — the page is a flight over Paseo de la Reforma: 12,414 buildings drawn as wire at heights measured from INEGI LiDAR, streamed as ~50 KB tiles behind the copy and flown down the avenue by scroll, with simulated traffic and the landmarks labelled. Station 05 puts the city in a frame to orbit, zoom and walk the flight line, and `/visor` is that frame full screen. Where WebGL or motion is unavailable a still of the same view stands in, server-rendered. The engine, the React bindings and the tiles live in [@alberthiggs/ciudad-viewer](https://github.com/alberto-moreno-sa/cdmx-lidar), next to the pipeline that measured the heights, and come in as a package
 - **Headless CMS** — bio, experience, projects, skills and testimonials live in Contentful, fetched in a single GraphQL query and validated at the boundary, so a malformed section degrades on its own instead of taking down the page; a static snapshot stands in when the Worker has no credentials or the CMS is down
-- **Eight stations** — who I am, now, the record, the projects, the city to handle, the taco, who vouches and how to reach me, laid out along the avenue; each reveals as it scrolls into view and the HUD reads the camera's position as it passes
+- **Eight stations** — who I am, now, the record, the projects, the city to handle, the taco, who vouches and how to reach me, laid out along the avenue; each reveals as it scrolls into view
+- **The menu** — the eight stations as a metro line fixed at the top, each stop a link with its own pictogram; a train rides the line with the scroll and lights the stop the page is in. On a phone the line slides sideways and follows the page. Server-rendered, so it works before (and without) JavaScript
 - **Project previews** — each featured project shows what it does in a short loop drawn on canvas: over the city beside its card on a wide screen, at the top of the card elsewhere. Every drawing is a chunk of its own, fetched when it is about to be seen and stopped when it is not. They are keyed by repository in `previews/registry.ts`; a project without one has no preview
 - **Taco scan** — the taco assembled layer by layer by scroll, scanned into place over the city
 - **Edge-cached SSR** — the rendered document is served from Cloudflare's edge with `stale-while-revalidate`, so repeat visits do not re-invoke the Worker
@@ -42,7 +43,7 @@ src/
 │   ├── resume.ts            # Server route: same-origin résumé proxy
 │   └── sitemap[.]xml.ts     # Server route
 ├── components/
-│   ├── ciudad/              # The page: hero, stage, HUD copy, stations, viewer frame, taco scan, CMS data + snapshot
+│   ├── ciudad/              # The page: hero, stage, HUD copy, metro menu, stations, viewer frame, taco scan, CMS data + snapshot
 │   │   └── previews/        # The projects' previews: one drawing per repository, the player and the frames
 │   ├── taco/                # The taco's layers, drawing and copy
 │   ├── ui/                  # Shared primitives — Pill, icons

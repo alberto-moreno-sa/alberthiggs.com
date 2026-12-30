@@ -60,7 +60,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body className="bg-bg text-text-primary antialiased">
         {/* WCAG 2.4.1 — lets keyboard users jump past the fixed chrome (the
-            HUD, the viewer links) straight to the content. */}
+            menu, the viewer's links) straight to the content. */}
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

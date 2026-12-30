@@ -67,8 +67,9 @@ html {
   scroll-behavior: smooth;
   background-color: var(--color-bg);
   color: var(--color-text-primary);
-  /* The nav is fixed, so anchor targets would land underneath it — hiding the
-     section heading and any element that just received focus (WCAG 2.4.11). */
+  /* The menu's bar is fixed (--ciudad-bar, below), so anchor targets would
+     land underneath it — hiding the section heading and any element that just
+     received focus (WCAG 2.4.11). */
   scroll-padding-top: 5rem;
 }
 
@@ -153,6 +154,22 @@ html.legacy .sticky {
 }
 html.legacy .min-h-screen {
   min-height: 0;
+}
+html.legacy .metro ol {
+  display: block;
+  padding-left: 1.5rem;
+}
+html.legacy .metro nav > div {
+  min-width: 0;
+}
+html.legacy .metro li > a + span {
+  margin-left: 0.75em;
+}
+html.legacy .metro {
+  max-width: 44rem;
+  height: auto;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 0;
 }
 html.legacy main {
   max-width: 44rem;
@@ -265,11 +282,18 @@ html.legacy .skip-link {
      screen the copy starts ~260 px in instead of 64; up to 1600 px it is the
      viewport and nothing moves.
    - gutter: the horizontal padding, matching px-6 / sm:px-10 / lg:px-16.
-   - column: the text column, 40rem, 44rem from xl, 50rem from 2xl. */
+   - column: the text column, 40rem, 44rem from xl, 50rem from 2xl.
+   - bar: the height of the menu fixed at the top (components/ciudad/metro). */
 .ciudad {
   --ciudad-container: 100rem;
   --ciudad-gutter: 1.5rem;
   --ciudad-column: 40rem;
+  --ciudad-bar: 4.625rem;
+}
+@media (min-width: 48rem) {
+  .ciudad {
+    --ciudad-bar: 5rem;
+  }
 }
 @media (min-width: 40rem) {
   .ciudad {
@@ -333,6 +357,10 @@ html.legacy .skip-link {
 
 /* ── Reduced Motion ── */
 @media (prefers-reduced-motion: reduce) {
+  /* A jump from the menu lands at once, with no flight down the page. */
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
