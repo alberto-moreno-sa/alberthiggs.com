@@ -23,6 +23,7 @@ import {
 } from "./stationContent";
 import { StationSection } from "./StationSection";
 import { StationAhora } from "./stations/StationAhora";
+import { CastleWindow } from "./stations/CastleWindow";
 import { StationContacto } from "./stations/StationContacto";
 import { StationProyectos } from "./stations/StationProyectos";
 import { StationSobreMi } from "./stations/StationSobreMi";
@@ -124,7 +125,9 @@ export const CiudadHero = () => {
                   id="hero-name"
                   className="mt-4 font-mono text-5xl font-bold leading-[0.9] tracking-tight sm:text-7xl lg:text-[clamp(4.5rem,12.4vh,6rem)] 2xl:text-[clamp(4.5rem,13vh,8rem)] short:mt-3"
                 >
-                  {firstName}
+                  {/* The space is for whoever reads the text and not the line
+                      break: a search engine would get one word. */}
+                  {`${firstName} `}
                   <br />
                   <span className="text-accent">{lastName}</span>
                 </h1>
@@ -192,10 +195,10 @@ export const CiudadHero = () => {
         <StationSection station={STATIONS[0]} total={STATIONS.length}>
           <StationSobreMi personal={personal} />
         </StationSection>
-        <StationSection station={STATIONS[1]} total={STATIONS.length}>
+        <StationSection station={STATIONS[1]} total={STATIONS.length} wide>
           <StationAhora role={role} />
         </StationSection>
-        <StationSection station={STATIONS[2]} total={STATIONS.length}>
+        <StationSection station={STATIONS[2]} total={STATIONS.length} wide>
           <StationTrayectoria
             roles={pastRoles(data.experience)}
             education={personal.education}
@@ -220,6 +223,7 @@ export const CiudadHero = () => {
         </StationSection>
         <StationSection station={STATIONS[7]} total={STATIONS.length}>
           <StationContacto personal={personal} />
+          {live ? <CastleWindow /> : null}
         </StationSection>
 
         <footer className="pb-10 pt-4">

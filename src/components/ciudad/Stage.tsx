@@ -13,6 +13,7 @@ import { StageBoundary } from "./StageBoundary";
 import {
   LandmarkLabels,
   StaticCity,
+  VEIL_COLUMN_ID,
   VEIL_ID,
   VEIL_SOLID_ID,
 } from "@alberthiggs/ciudad-viewer";
@@ -52,7 +53,10 @@ export const Stage = ({ live, still }: { live: boolean; still: boolean }) => (
       id={VEIL_ID}
       aria-hidden="true"
       className="ciudad-veil pointer-events-none absolute inset-0"
-    />
+    >
+      {/* As wide as the veil is opaque: the camera looks beside it. */}
+      <div id={VEIL_COLUMN_ID} className="h-0 w-0 lg:w-(--ciudad-veil-edge)" />
+    </div>
     {/* The viewer frame in station 05 fades this in around itself (useVeilHole). */}
     <div
       id={VEIL_SOLID_ID}

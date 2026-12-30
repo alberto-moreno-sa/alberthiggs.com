@@ -3,12 +3,16 @@
  *
  * Nothing is fetched until the canvas is about to be on screen and nothing is
  * drawn while it is off it, so a page with five of them pays for the one being
- * looked at. A hidden canvas (the layout the screen does not use) never is.
+ * looked at. A hidden canvas (the layout the screen does not use) never is, and
+ * one that has gone by gives its pixels back: several megabytes each on a retina
+ * screen, drawn again in one frame when it returns.
  */
 import type { Preview } from "./scene";
 
 /** Fetch this far before it is on screen. */
 const AHEAD = "400px 0px";
+/** Draw it, and keep its pixels, from here on: it is painted by the time it shows. */
+const MARGIN = "120px 0px";
 /** The loops are slow: half of a 60 Hz screen's frames go to the city. */
 const FRAME_MS = 1000 / 31;
 const MAX_RATIO = 2;
@@ -58,8 +62,13 @@ export const playPreview = (
   const update = () => {
     cancelAnimationFrame(frame);
     if (stopped || !draw) return;
-    if (still) paint();
-    else if (onScreen) frame = requestAnimationFrame(tick);
+    if (!onScreen) {
+      canvas.width = 0;
+      canvas.height = 0;
+      return;
+    }
+    paint();
+    if (!still) frame = requestAnimationFrame(tick);
   };
 
   const near = new IntersectionObserver(
@@ -81,14 +90,17 @@ export const playPreview = (
     },
     { rootMargin: AHEAD },
   );
-  const seen = new IntersectionObserver((entries) => {
-    // Several can come at once after a stall; the last is how things are.
-    onScreen = entries[entries.length - 1].isIntersecting;
-    update();
-  });
+  const seen = new IntersectionObserver(
+    (entries) => {
+      // Several can come at once after a stall; the last is how things are.
+      onScreen = entries[entries.length - 1].isIntersecting;
+      update();
+    },
+    { rootMargin: MARGIN },
+  );
   const measure = new ResizeObserver(([entry]) => {
     size = { w: entry.contentRect.width, h: entry.contentRect.height };
-    if (still) paint();
+    if (still && onScreen) paint();
   });
   near.observe(canvas);
   seen.observe(canvas);
