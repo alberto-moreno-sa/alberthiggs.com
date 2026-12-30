@@ -13,7 +13,7 @@ export const DEFAULT_STATION_COUNT = 50;
 
 /** What the keys do, for whoever arrives at the camera with them. */
 export const VIEWER_KEYS =
-  "Camera. The up and down arrows move, left and right or Q and E turn, Shift with up and down tilts, W, A, S and D move, plus and minus zoom.";
+  "Camera. The up and down arrows move, left and right or Q and E turn, Shift with up and down tilts, W, A, S and D move, plus and minus zoom, Space flies.";
 
 /**
  * Back to the opening view: where the frame opens, or else the flight — the

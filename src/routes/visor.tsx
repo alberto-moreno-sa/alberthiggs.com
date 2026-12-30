@@ -3,7 +3,7 @@ import { CiudadVisor } from "~/components/ciudad/CiudadVisor";
 import { canonical, pageMeta, viewerPage } from "~/lib/seo";
 
 /**
- * /visor — the city's live viewer on its own, full screen: where "Open the
+ * /visor — the city's live viewer on its own, in the whole window: where "Open the
  * full viewer" on the home and "Open full screen" over station 05's frame
  * lead (see CiudadVisor). The city's index and streets go out with the
  * HTML (CityPreload, via the shell).

@@ -8,14 +8,14 @@ import {
   useViewer,
   useViewerGestures,
   viewerPlace,
-  zoomLabel,
 } from "@alberthiggs/ciudad-viewer";
 import { REFORMA, type Station } from "../copy";
 import type { Opening } from "../opening";
 import { META } from "./panel";
-import { ReformaControls } from "./ReformaControls";
+import { Instruments } from "../viewer/Instruments";
 import { ViewerNote } from "../viewer/ViewerNote";
-import { DEFAULT_STATION_COUNT, VIEWER_KEYS } from "../viewer/controls";
+import { VIEWER_KEYS } from "../viewer/controls";
+import { usePlayKey } from "../viewer/usePlayKey";
 import { useViewerNote } from "../viewer/useViewerNote";
 
 /** How much of the frame must be on screen before it takes the camera. */
@@ -23,10 +23,11 @@ const ACTIVE_RATIO = 0.5;
 
 /**
  * Corner labels inside the frame, in the HUD's voice. They sit on bright wire
- * with no veil, so each carries a dark halo.
+ * with no veil, so each carries a dark halo. On a small screen the open pad
+ * reaches up to them, and they make way.
  */
 const CORNER =
-  "pointer-events-none absolute font-mono text-[10px] uppercase leading-none tracking-[0.12em] text-accent/85 [text-shadow:0_0_6px_#05070a,0_0_3px_#05070a,0_1px_2px_#05070a] sm:text-[11px] lg:text-[clamp(11px,0.65vw,14px)]";
+  "pointer-events-none absolute font-mono text-[10px] uppercase leading-none tracking-[0.12em] text-accent/85 [text-shadow:0_0_6px_#05070a,0_0_3px_#05070a,0_1px_2px_#05070a] transition-opacity max-lg:group-has-[[aria-expanded=true]]/frame:opacity-0 sm:text-[11px] lg:text-[clamp(11px,0.65vw,14px)]";
 
 /** Viewfinder brackets at the frame's corners. */
 const BRACKET = "pointer-events-none absolute h-4 w-4 border-accent/90";
@@ -35,12 +36,12 @@ const BRACKET = "pointer-events-none absolute h-4 w-4 border-accent/90";
  * The city itself, in a frame, for station 05 (StationVisor). Nothing new is
  * drawn: the frame is a window in the stage veil (useVeilHole) through which
  * the same wire the whole page flies over is seen whole, centred and
- * undimmed, and while the frame is on screen the visitor has the camera —
- * drag to turn, pinch to zoom, the arrow keys on the frame (all three
- * useViewerGestures, in the engine) or the controls under it to move, the
- * scrubber or play to walk the fifty stations (ReformaControls). The whole
- * flight runs down the avenue
- * (avenue.ts), so the frame opens over it wherever the scroll is, and until
+ * undimmed, and while the frame is on screen the visitor has the camera, with
+ * the hands and the controls /visor has: the trackpad, the mouse, the fingers
+ * and the keys (useViewerGestures, in the engine) and, over the bottom of the
+ * city, the flight and the pad (Instruments). The page keeps its scroll while
+ * the frame only passes under the cursor; brought to the city, the cursor
+ * takes it there. The whole flight runs down the avenue (avenue.ts), so the frame opens over it wherever the scroll is, and until
  * they touch it the scroll keeps flying. With `opening` the camera glides to that
  * view instead and waits. Leaving the frame gives the
  * camera back to the scroll.
@@ -60,15 +61,15 @@ export const ReformaFrame = ({
   /** Must keep its identity between renders: a new one opens the frame again. */
   opening?: Opening;
 }) => {
+  const areaRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const path = useFlightPath();
   const viewer = useViewer();
-  const count = path?.stations.length ?? DEFAULT_STATION_COUNT;
   const coords = path ? viewerPlace(viewer, path) : null;
 
   useVeilHole(frameRef, live);
-  // The wheel, two fingers and a thumb going up or down stay the page's.
-  useViewerGestures(frameRef, { enabled: live });
+  useViewerGestures(frameRef, { enabled: live, area: areaRef });
+  usePlayKey(live, areaRef);
 
   // The frame takes the camera once half of it is on screen and gives it back
   // when it leaves — or when the page does.
@@ -108,16 +109,23 @@ export const ReformaFrame = ({
           so half of it can always be on screen. */}
       <div className="@container mt-8 lg:mt-10">
         <div
-          ref={frameRef}
-          role={live ? "application" : undefined}
-          aria-label={live ? VIEWER_KEYS : undefined}
-          tabIndex={live ? 0 : undefined}
+          ref={areaRef}
           className={cn(
-            "relative h-[min(125cqw,62vh)] w-full border border-accent/40 focus-visible:outline-2 focus-visible:outline-accent sm:h-[min(70cqw,70vh)] lg:h-[min(56.25cqw,78vh)]",
-            live &&
-              "cursor-grab touch-pan-y select-none active:cursor-grabbing",
+            "group/frame relative h-[max(20rem,min(125cqw,62vh))] w-full border border-accent/40 transition-colors sm:h-[max(20rem,min(70cqw,70vh))] lg:h-[min(56.25cqw,78vh)]",
+            live && "hover:border-accent",
           )}
         >
+          <div
+            ref={frameRef}
+            role={live ? "application" : undefined}
+            aria-label={live ? VIEWER_KEYS : undefined}
+            tabIndex={live ? 0 : undefined}
+            className={cn(
+              "absolute inset-0 focus-visible:outline-2 focus-visible:outline-accent",
+              live &&
+                "cursor-grab touch-pan-y select-none active:cursor-grabbing",
+            )}
+          />
           <span className={cn(BRACKET, "-left-px -top-px border-l border-t")} />
           <span
             className={cn(BRACKET, "-right-px -top-px border-r border-t")}
@@ -140,28 +148,17 @@ export const ReformaFrame = ({
               ? `E ${formatMetres(coords[0])} · N ${formatMetres(coords[1])}`
               : "E — · N —"}
           </span>
-          <span aria-hidden="true" className={cn(CORNER, "bottom-3 left-3")}>
-            {live ? (
-              <>
-                Drag to turn
-                <span className="max-sm:hidden">
-                  {" "}
-                  · arrows to move · pinch to zoom
-                </span>
-              </>
-            ) : (
-              "Static viewer"
-            )}
-          </span>
-          <span aria-hidden="true" className={cn(CORNER, "bottom-3 right-3")}>
-            Zoom {zoomLabel(viewer.zoom)}
-          </span>
+          {live ? (
+            <Instruments opening={opening} />
+          ) : (
+            <span aria-hidden="true" className={cn(CORNER, "bottom-3 left-3")}>
+              Static viewer
+            </span>
+          )}
 
           {note ? <ViewerNote>{note}</ViewerNote> : null}
         </div>
       </div>
-
-      {live ? <ReformaControls count={count} opening={opening} /> : null}
 
       <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/10 pt-5">
         {REFORMA.stats.map((s) => (
