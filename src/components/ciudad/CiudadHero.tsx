@@ -92,13 +92,15 @@ export const CiudadHero = () => {
       <MetroMenu firstName={firstName} lastName={lastName} />
 
       {/* The readout belongs to the hero: it hangs from the menu's bar and
-          leaves with the first screen, so nothing ever runs under it. */}
+          leaves with the first screen, so nothing ever runs under it. On a
+          low screen its live half (the lines hidden from screen readers)
+          would cover the towers, so only the first three lines stay. */}
       <Hud
         lines={HUD_LINES}
         still={still}
         className={cn(
           HUD_PLATE,
-          "legacy-hidden absolute! top-[calc(var(--ciudad-bar)+1rem)]!",
+          "legacy-hidden absolute! top-[calc(var(--ciudad-bar)+1rem)]! low:[&>p[aria-hidden]]:hidden",
         )}
       />
 
@@ -109,7 +111,7 @@ export const CiudadHero = () => {
           // The top padding clears the readout, which hangs over the copy
           // until lg: three lines on a phone, five where they wrap, seven
           // from sm up.
-          className="flex min-h-screen items-center pb-24 pt-28 max-[23rem]:pt-36 sm:max-lg:pt-52"
+          className="flex min-h-screen items-center pb-24 pt-28 max-[23rem]:pt-36 sm:max-lg:pt-52 short:pb-4 short:pt-24"
         >
           <div className={CONTAINER}>
             {/* Starts at the container's left edge, like the stations, so the
@@ -121,23 +123,24 @@ export const CiudadHero = () => {
                 className={cn(BAND, "max-lg:py-8 lg:max-w-(--ciudad-column)")}
               >
                 <span className="section-label">// the measured city</span>
+                {/* From lg the name follows the height of the screen. */}
                 <h1
                   id="hero-name"
-                  className="mt-4 font-mono text-5xl font-bold leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl 2xl:text-9xl"
+                  className="mt-4 font-mono text-5xl font-bold leading-[0.9] tracking-tight sm:text-7xl lg:text-[clamp(4.5rem,12.4vh,6rem)] 2xl:text-[clamp(4.5rem,13vh,8rem)] short:mt-3"
                 >
                   {firstName}
                   <br />
                   <span className="text-accent">{lastName}</span>
                 </h1>
-                <p className="mt-6 font-mono text-sm tracking-wide text-accent/90 sm:text-base 2xl:text-lg">
+                <p className="mt-6 font-mono text-sm tracking-wide text-accent/90 sm:text-base 2xl:text-lg short:mt-4">
                   {personal.title}
                 </p>
-                <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary md:text-xl lg:max-w-none 2xl:text-2xl">
+                <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary md:text-xl lg:max-w-none 2xl:text-2xl short:mt-4 short:text-lg">
                   {personal.heroTagline}
                 </p>
 
                 <dl
-                  className="mt-10 grid max-w-md divide-x divide-border 2xl:max-w-lg"
+                  className="mt-10 grid max-w-md divide-x divide-border 2xl:max-w-lg short:mt-6"
                   style={{
                     gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))`,
                   }}
@@ -157,7 +160,7 @@ export const CiudadHero = () => {
                   ))}
                 </dl>
 
-                <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+                <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap short:mt-6">
                   <a
                     href="#ahora"
                     className="group whitespace-nowrap rounded-lg border border-accent px-8 py-3.5 text-center font-mono text-sm text-accent transition-all duration-300 hover:bg-accent hover:text-bg 2xl:text-base"

@@ -9,6 +9,14 @@
    their own; the package ships compiled, so point Tailwind at its output. */
 @source "../node_modules/@alberthiggs/ciudad-viewer/dist";
 
+/* Laptops, by the height the browser leaves for the page, from lg up.
+   - low: up to 58rem — 13" and 14" MacBooks. The city's skyline is close to
+     the menu, so there is little sky to write on.
+   - short: up to 46rem — 1366 × 768, 1536 × 864, 1280 × 720. The hero has to
+     tighten for its buttons to be on the first screen. */
+@custom-variant low (@media (min-width: 64rem) and (max-height: 58rem));
+@custom-variant short (@media (min-width: 64rem) and (max-height: 46rem));
+
 /* ── Self-hosted fonts ── */
 @font-face {
   font-family: "Inter";
