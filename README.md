@@ -156,6 +156,10 @@ Pushing to `main` runs `.github/workflows/release.yml`, which:
 2. **release** — cuts the next patch tag and creates a GitHub release with generated notes.
 3. **deploy** — builds and runs `wrangler deploy` (Workers, not Pages).
 
+### Domains
+
+`alberthiggs.com` and `www.alberthiggs.com` are Custom Domains of the Worker, added in Cloudflare's dashboard (**Workers & Pages → alberthiggs-com → Settings → Domains & Routes**) and deliberately not in `wrangler.jsonc`: a deploy with a list there replaces the whole set. `www` answers with a redirect to the main address (`src/lib/wwwRedirect.ts`).
+
 ### Required secrets
 
 Set these in the repo under **Settings → Secrets and variables → Actions**:
