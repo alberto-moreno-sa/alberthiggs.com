@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, getRouteApi } from "@tanstack/react-router";
 import { usePrefersReducedMotion } from "~/hooks/usePrefersReducedMotion";
 import { cn } from "~/lib/cn";
+import { jsonLd, profilePage } from "~/lib/seo";
 import {
   Hud,
   ciudadStore,
@@ -89,20 +90,15 @@ export const CiudadHero = () => {
 
   return (
     <div className="ciudad relative min-h-screen bg-[#05070a] text-text-primary">
-      <Stage live={live} still={still} />
-
-      {/* Below lg the copy and the city share the width, so the readout
-          stays with the hero instead of floating over the stations' text.
-          From lg up it stays put, and gives way to what runs under it. */}
-      <Hud
-        lines={HUD_LINES}
-        still={still}
-        className={cn(
-          HUD_PLATE,
-          "max-lg:absolute legacy-hidden transition-opacity duration-300",
-          (previewUnderHud || viewerUnderHud) && "lg:opacity-0",
-        )}
+      {/* Here and not in the route's head: the Worker writes its own inline
+          scripts at the top of <head> (server.ts), and React, hydrating,
+          takes the first of them for this one and leaves this one behind on
+          every visit to another page. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(profilePage(personal)) }}
       />
+      <Stage live={live} still={still} />
 
       <main id="main-content" className="relative z-10">
         <section
@@ -242,6 +238,21 @@ export const CiudadHero = () => {
           </div>
         </footer>
       </main>
+
+      {/* Below lg the copy and the city share the width, so the readout
+          stays with the hero instead of floating over the stations' text.
+          From lg up it stays put, and gives way to what runs under it. It comes
+          after the copy in the document, so whoever reads it in order meets
+          the person before the figures. */}
+      <Hud
+        lines={HUD_LINES}
+        still={still}
+        className={cn(
+          HUD_PLATE,
+          "max-lg:absolute legacy-hidden transition-opacity duration-300",
+          (previewUnderHud || viewerUnderHud) && "lg:opacity-0",
+        )}
+      />
     </div>
   );
 };
