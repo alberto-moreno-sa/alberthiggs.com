@@ -5,13 +5,40 @@ const SITE_URL = "https://alberthiggs.com";
 
 export const siteConfig = {
   url: SITE_URL,
-  title: "Alberto Moreno — Senior Software Engineer",
+  title: "Alberto Moreno — Senior Software Engineer, Design Systems & AI",
   description:
-    "Senior Software Engineer with 13+ years of experience architecting scalable frontend ecosystems. Specialized in React, TypeScript, and high-performance web applications.",
-  shortDescription:
-    "13+ years architecting scalable frontend ecosystems supporting millions of users.",
-  ogImage: `${SITE_URL}/og-image.jpg`,
+    "Senior software engineer with 13+ years building design systems, APIs and AI-driven tools other teams depend on. Experience, projects and a measured 3D city.",
   themeColor: "#0a0a0a",
+};
+
+/** What a search result says of a page, and the card it is shared with. */
+interface Page {
+  path: `/${string}`;
+  title: string;
+  description: string;
+  /** In `public/`, 1200 × 630. A new picture takes a new name: the networks
+      keep the one they already have for an address. */
+  image: `/${string}.jpg`;
+  imageAlt: string;
+}
+
+const homePage: Page = {
+  path: "/",
+  title: siteConfig.title,
+  description: siteConfig.description,
+  image: "/og-home.jpg",
+  imageAlt:
+    "Alberto Moreno, Senior Software Engineer, beside a wireframe of Mexico City's Reforma avenue with the Angel of Independence.",
+};
+
+export const viewerPage: Page = {
+  path: "/visor",
+  title: "City viewer: Paseo de la Reforma in 3D — Alberto Moreno",
+  description:
+    "Fly over Mexico City's Paseo de la Reforma: 12,414 buildings at heights measured from public LiDAR, in live 3D with simulated traffic.",
+  image: "/og-visor.jpg",
+  imageAlt:
+    "A wireframe of Mexico City along Paseo de la Reforma, drawn from public LiDAR.",
 };
 
 export const rootLinks = [
@@ -41,6 +68,24 @@ export const rootLinks = [
   { rel: "manifest", href: "/site.webmanifest" },
 ];
 
+/** The one address of a page, whatever name or query it was reached by. */
+export const canonical = (path: `/${string}`) => ({
+  rel: "canonical",
+  href: `${siteConfig.url}${path}`,
+});
+
+/** A page's title, description and card; a route's win over the root's. */
+export const pageMeta = (page: Page) => [
+  { title: page.title },
+  { name: "description", content: page.description },
+  { property: "og:title", content: page.title },
+  { property: "og:description", content: page.description },
+  { property: "og:url", content: canonical(page.path).href },
+  { property: "og:image", content: `${SITE_URL}${page.image}` },
+  { property: "og:image:alt", content: page.imageAlt },
+  { name: "twitter:card", content: "summary_large_image" },
+];
+
 export const rootMeta = [
   // Under Remix these two were literal JSX in root.tsx's <head>. TanStack Start
   // builds the head from this array instead and injects neither for you, so
@@ -50,24 +95,14 @@ export const rootMeta = [
   // first in the list.
   { charSet: "utf-8" },
   { name: "viewport", content: "width=device-width, initial-scale=1" },
-  { title: siteConfig.title },
-  { name: "description", content: siteConfig.description },
+  ...pageMeta(homePage),
   { name: "theme-color", content: siteConfig.themeColor },
-  { property: "og:title", content: siteConfig.title },
-  { property: "og:description", content: siteConfig.shortDescription },
+  { property: "og:site_name", content: "Alberto Moreno" },
   { property: "og:type", content: "website" },
-  { property: "og:url", content: siteConfig.url },
-  { property: "og:image", content: siteConfig.ogImage },
   { property: "og:image:type", content: "image/jpeg" },
   { property: "og:image:width", content: "1200" },
   { property: "og:image:height", content: "630" },
 ];
-
-/** The one address of a page, whatever name or query it was reached by. */
-export const canonical = (path: `/${string}`) => ({
-  rel: "canonical",
-  href: `${siteConfig.url}${path}`,
-});
 
 /**
  * What the home is, for machines (schema.org, as JSON-LD): a person's

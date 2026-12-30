@@ -161,7 +161,7 @@ A deploy takes a few seconds to reach all of Cloudflare, and meanwhile a page of
 
 ### Domains
 
-`alberthiggs.com` and `www.alberthiggs.com` are Custom Domains of the Worker, added in Cloudflare's dashboard (**Workers & Pages → alberthiggs-com → Settings → Domains & Routes**) and deliberately not in `wrangler.jsonc`: a deploy with a list there replaces the whole set. `www` answers with a redirect to the main address (`src/lib/wwwRedirect.ts`).
+`alberthiggs.com` and `www.alberthiggs.com` are Custom Domains of the Worker, added in Cloudflare's dashboard (**Workers & Pages → alberthiggs-com → Domains**) and deliberately not in `wrangler.jsonc`: a deploy with a list there replaces the whole set. `www` answers with a redirect to the main address (`src/lib/wwwRedirect.ts`).
 
 ### Required secrets
 
