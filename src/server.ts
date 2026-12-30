@@ -5,12 +5,13 @@ import {
 import { CITY_PRELOAD_ATTR, cityPreloadTag } from "~/lib/cityPreload";
 import { legacyGateTag } from "~/lib/legacyGate";
 import { securityHeaders } from "~/lib/securityHeaders";
+import { wwwRedirect } from "~/lib/wwwRedirect";
 
 /**
  * Worker entry, replacing `@tanstack/react-start/server-entry`.
  *
  * Start's default entry is a thin wrapper around `createStartHandler`. This one
- * owns two things the framework leaves to the app:
+ * owns three things the framework leaves to the app:
  *
  * 1. Security headers on *every* response. Setting them from the root loader,
  *    or even from request middleware, missed the 404 and 500 paths — Start
@@ -22,6 +23,8 @@ import { securityHeaders } from "~/lib/securityHeaders";
  *    every visit paid a full SSR pass plus a Contentful round trip. Doing it
  *    here rather than with a dashboard Cache Rule keeps the TTL in one place,
  *    in version control, next to the header that declares it.
+ *
+ * 3. Sending www to the main address (lib/wwwRedirect.ts).
  */
 const handler = createStartHandler(defaultStreamHandler);
 
@@ -118,6 +121,7 @@ export default {
       request.method === "GET" ? await edgeCache.match(cacheKey) : undefined;
 
     const response =
+      wwwRedirect(request.url) ??
       cached ??
       (await (
         handler as (

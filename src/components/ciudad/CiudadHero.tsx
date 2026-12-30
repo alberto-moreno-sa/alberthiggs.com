@@ -3,6 +3,7 @@ import { Link, getRouteApi } from "@tanstack/react-router";
 import { useHashLanding } from "~/hooks/useHashLanding";
 import { usePrefersReducedMotion } from "~/hooks/usePrefersReducedMotion";
 import { cn } from "~/lib/cn";
+import { jsonLd, profilePage } from "~/lib/seo";
 import {
   Hud,
   ciudadStore,
@@ -87,22 +88,17 @@ export const CiudadHero = () => {
 
   return (
     <div className="ciudad relative min-h-screen bg-[#05070a] text-text-primary">
+      {/* Here and not in the route's head: the Worker writes its own inline
+          scripts at the top of <head> (server.ts), and React, hydrating,
+          takes the first of them for this one and leaves this one behind on
+          every visit to another page. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(profilePage(personal)) }}
+      />
       <Stage live={live} still={still} />
 
       <MetroMenu firstName={firstName} lastName={lastName} />
-
-      {/* The readout belongs to the hero: it hangs from the menu's bar and
-          leaves with the first screen, so nothing ever runs under it. On a
-          low screen its live half (the lines hidden from screen readers)
-          would cover the towers, so only the first three lines stay. */}
-      <Hud
-        lines={HUD_LINES}
-        still={still}
-        className={cn(
-          HUD_PLATE,
-          "legacy-hidden absolute! top-[calc(var(--ciudad-bar)+1rem)]! low:[&>p[aria-hidden]]:hidden",
-        )}
-      />
 
       <main id="main-content" className="relative z-10">
         <section
@@ -242,6 +238,21 @@ export const CiudadHero = () => {
           </div>
         </footer>
       </main>
+
+      {/* The readout belongs to the hero: it hangs from the menu's bar and
+          leaves with the first screen, so nothing ever runs under it. On a
+          low screen its live half (the lines hidden from screen readers)
+          would cover the towers, so only the first three lines stay.
+          It comes after the copy in the document, so whoever reads it in
+          order meets the person before the figures. */}
+      <Hud
+        lines={HUD_LINES}
+        still={still}
+        className={cn(
+          HUD_PLATE,
+          "legacy-hidden absolute! top-[calc(var(--ciudad-bar)+1rem)]! low:[&>p[aria-hidden]]:hidden",
+        )}
+      />
     </div>
   );
 };

@@ -159,6 +159,10 @@ Pushing to `main` runs `.github/workflows/release.yml`, which:
 
 A deploy takes a few seconds to reach all of Cloudflare, and meanwhile a page of one release can ask the other for its stylesheet and get a 404. So the live release goes up again first, with the new release's files beside its own, and 30 seconds later the new one, with the live one's files. The live release is the last commit GitHub records as deployed to `production`; it is rebuilt from source. A deploy or a rollback made by hand is not in that record, so revert on `main` instead.
 
+### Domains
+
+`alberthiggs.com` and `www.alberthiggs.com` are Custom Domains of the Worker, added in Cloudflare's dashboard (**Workers & Pages → alberthiggs-com → Settings → Domains & Routes**) and deliberately not in `wrangler.jsonc`: a deploy with a list there replaces the whole set. `www` answers with a redirect to the main address (`src/lib/wwwRedirect.ts`).
+
 ### Required secrets
 
 Set these in the repo under **Settings → Secrets and variables → Actions**:
