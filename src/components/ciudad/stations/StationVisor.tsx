@@ -7,6 +7,7 @@ import { StationHeader } from "../StationHeader";
 import { revealClass, useStationReveal } from "../useStationReveal";
 import { BODY, CONTAINER, PLATE } from "./panel";
 import { ReformaFrame } from "./ReformaFrame";
+import { enterFullscreen } from "../viewer/fullscreen";
 
 /**
  * Station 05: the city itself, right after the projects.
@@ -50,6 +51,13 @@ export const StationVisor = ({
           </p>
           <Link
             to="/visor"
+            // The press is what a browser lets the page take the screen with;
+            // it stays taken while the viewer comes up. One that opens a tab
+            // leaves this page as it is, and a still needs no more room.
+            onClick={(e) => {
+              if (live && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey))
+                void enterFullscreen();
+            }}
             className="shrink-0 whitespace-nowrap rounded-lg border border-accent bg-[#05070a]/85 px-8 py-3.5 text-center font-mono text-sm text-accent transition-all duration-300 hover:bg-accent hover:text-bg max-sm:w-full 2xl:text-base"
           >
             {REFORMA.fullViewer}
