@@ -22,6 +22,7 @@ import {
   yawToward,
   zoomLabel,
 } from "@alberthiggs/ciudad-viewer";
+import type { Opening } from "../opening";
 
 const BUTTON =
   "flex h-11 w-11 shrink-0 items-center justify-center rounded border border-white/15 bg-[#05070a]/80 font-mono text-sm text-text-primary transition hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent";
@@ -69,10 +70,10 @@ const MOVES: ReadonlyArray<{ what: Nudge; glyph: string; label: string }> = [
  */
 export const ReformaControls = ({
   count,
-  opensAt,
+  opening,
 }: {
   count: number;
-  opensAt?: number;
+  opening?: Opening;
 }) => {
   const viewer = useViewer();
   const path = useFlightPath();
@@ -117,8 +118,9 @@ export const ReformaControls = ({
     ciudadStore.setViewer({
       ...INITIAL_VIEWER,
       active: true,
-      t: opensAt ?? ciudadStore.getProgress(),
-      touched: opensAt !== undefined,
+      t: ciudadStore.getProgress(),
+      ...opening,
+      touched: opening !== undefined,
     });
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {

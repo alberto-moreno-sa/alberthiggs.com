@@ -23,6 +23,7 @@ import {
   zoomLabel,
 } from "@alberthiggs/ciudad-viewer";
 import { REFORMA, type Station } from "../copy";
+import type { Opening } from "../opening";
 import { META } from "./panel";
 import { ReformaControls } from "./ReformaControls";
 
@@ -58,8 +59,8 @@ const useMounted = (): boolean => {
  * scrubber or play to walk the fifty stations (ReformaControls; the maths
  * in viewer.ts, read by CityCanvas). The whole flight runs down the avenue
  * (avenue.ts), so the frame opens over it wherever the scroll is, and until
- * they touch it the scroll keeps flying. With `opensAt` (0–1 along the line)
- * the camera glides there instead and waits. Leaving the frame gives the
+ * they touch it the scroll keeps flying. With `opening` the camera glides to that
+ * view instead and waits. Leaving the frame gives the
  * camera back to the scroll.
  * It carries no prose of its own, only the figures under it: the station says
  * what it is and leads to the full viewer.
@@ -74,12 +75,13 @@ export const ReformaFrame = ({
   station,
   live,
   full = false,
-  opensAt,
+  opening,
 }: {
   station: Station;
   live: boolean;
   full?: boolean;
-  opensAt?: number;
+  /** Must keep its identity between renders: a new one opens the frame again. */
+  opening?: Opening;
 }) => {
   const frameRef = useRef<HTMLDivElement>(null);
   const mounted = useMounted();
@@ -105,8 +107,7 @@ export const ReformaFrame = ({
         if (entry.intersectionRatio >= ACTIVE_RATIO) {
           if (ciudadStore.getViewer().active) return;
           ciudadStore.activateViewer();
-          if (opensAt !== undefined)
-            ciudadStore.setViewer({ t: opensAt, touched: true });
+          if (opening) ciudadStore.setViewer({ ...opening, touched: true });
         } else {
           ciudadStore.deactivateViewer();
         }
@@ -118,7 +119,7 @@ export const ReformaFrame = ({
       observer.disconnect();
       ciudadStore.deactivateViewer();
     };
-  }, [live, opensAt]);
+  }, [live, opening]);
 
   // ── Orbit by hand ─────────────────────────────────────────────────────
   // One pointer turns the camera; two pinch the zoom. The layer lets vertical
@@ -306,7 +307,7 @@ export const ReformaFrame = ({
           </div>
         </div>
 
-        {live ? <ReformaControls count={count} opensAt={opensAt} /> : null}
+        {live ? <ReformaControls count={count} opening={opening} /> : null}
 
         {full ? null : (
           <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/10 pt-5">
