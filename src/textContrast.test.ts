@@ -2,10 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-/**
- * The copy sits next to a bright, moving wireframe, where a gray that passes
- * WCAG AA still reads as faded. These floors are the page's own, above AA.
- */
+/** Stricter than AA: the copy sits beside a bright, moving wireframe. */
 const SRC = join(process.cwd(), "src");
 const STAGE = "#05070a";
 const css = readFileSync(join(SRC, "styles.css"), "utf8");

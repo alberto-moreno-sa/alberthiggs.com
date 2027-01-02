@@ -1,14 +1,7 @@
-/**
- * previews/registry.ts — Which projects have a preview, by repository.
- *
- * By repository and not by slug: the CMS names the projects, and the drawing
- * is of what is in the code. A project without one simply has no preview.
- * Only the words are here; each drawing is a chunk of its own, fetched when
- * its frame is about to be seen.
- */
+/** Keyed by repository, since names and slugs come from the CMS. */
 import type { Draw, Preview } from "./scene";
 
-/** One fetch however many times it is shown; a failed one can be retried. */
+/** A failed load can be retried. */
 const once = (load: () => Promise<Draw>): (() => Promise<Draw>) => {
   let loading: Promise<Draw> | null = null;
   return () => {
@@ -58,7 +51,6 @@ const PREVIEWS: Readonly<Record<string, Preview>> = {
   },
 };
 
-/** The preview of the project whose repository is at `githubUrl`, if any. */
 export const previewFor = (githubUrl: string | undefined): Preview | null => {
   const repository = githubUrl?.replace(/\/+$/, "").split("/").at(-1) ?? "";
   return Object.hasOwn(PREVIEWS, repository) ? PREVIEWS[repository] : null;

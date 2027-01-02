@@ -19,31 +19,20 @@ import {
 import { cn } from "~/lib/cn";
 import { togglePlay } from "./controls";
 
-/** Stations back from a tower that its mark flies to: ~150 m, so it rises between the camera and its look-ahead point. */
+/** Stations before the tower, ~150 m. */
 const LOOK_BACK = 4;
-/** Marks closer than this share one, as a fraction of the line. */
+/** Fraction of the line. */
 const MARK_GAP = 0.12;
-/** A mark flies out to here: a 240 m tower a kilometre off fits the frame, roof and label; the visitor can come closer. */
 const MARK_ZOOM = 1;
-/** …and a little farther when the frame is taller than wide, as on a phone, where it sees less of the sky. */
 const MARK_ZOOM_PORTRAIT = 0.85;
 
-/** The zoom a mark flies to, for the frame as it is now. */
 const markZoom = (): number => {
   const f = ciudadStore.getFrame();
   const portrait = f ? f.right - f.left < f.bottom - f.top : false;
   return portrait ? MARK_ZOOM_PORTRAIT : MARK_ZOOM;
 };
 
-/**
- * The scrubber over the flight's stations, with a mark for the towers it
- * passes. Seeking takes the camera back to the avenue; moving over the city
- * by hand takes the playhead along with it.
- *
- * It is a div, not an <input type=range>, so the ticks can show where the
- * fifty stations are; it still answers the keyboard as a slider, and Space or
- * Enter on it plays.
- */
+/** Not an <input type="range">: it couldn't show the stations. */
 export const FlightBar = ({
   count,
   className,
@@ -111,13 +100,7 @@ export const FlightBar = ({
     }
   };
 
-  // The towers found in the tiles, each over the station a few back from
-  // it, so a press flies to where it rises ahead rather than to its foot.
-  // Towers that would print on top of each other (the Torre Mayor group
-  // stands within 220 m of the line, Diana and Libertad 80 m apart) share
-  // one mark, led by the tallest of them.
-  // The monuments get no mark: the page opens on the Ángel. Nor does a tower
-  // behind the first station (Punta Reforma), which the flight never passes.
+  // Towers too close together share a mark, led by the tallest.
   const marks = useMemo(() => {
     if (!path) return [];
     const stops = landmarks
@@ -156,7 +139,6 @@ export const FlightBar = ({
     }));
   }, [landmarks, path, last]);
 
-  // The ticks never change for a given line; keep them out of each re-render.
   const ticks = useMemo(
     () =>
       Array.from({ length: count }, (_, i) => (
@@ -192,7 +174,6 @@ export const FlightBar = ({
             style={{ left: `${(m.t * 100).toFixed(2)}%` }}
           >
             {m.label}
-            {/* On a phone the names alone just fit. */}
             <span className="max-sm:hidden">{m.more}</span>
           </button>
         ))}

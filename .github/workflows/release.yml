@@ -5,8 +5,6 @@ on:
     branches: [main]
 
 jobs:
-  # Quality gate. Everything downstream depends on this, so a red typecheck or
-  # lint never reaches production — and never cuts a release tag either.
   verify:
     runs-on: ubuntu-latest
     permissions:
@@ -23,6 +21,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run format:check
+      - run: npm test
       - run: npm run build
 
   release:
@@ -59,7 +58,6 @@ jobs:
     needs: [verify, release]
     runs-on: ubuntu-latest
     environment: production
-    # Two steps to a deploy (scripts/deploy.mjs), so two of them must not mix.
     concurrency:
       group: production
     permissions:
@@ -76,7 +74,6 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-      # The commit in production: the last one this environment took in whole.
       - name: Find the live release
         id: live
         env:
@@ -101,10 +98,6 @@ jobs:
               | select(.latestStatus.state == "SUCCESS")][0].commitOid // ""')
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
-      # Workers, not Pages: TanStack Start's Cloudflare adapter builds a Worker
-      # (dist/server) that serves dist/client as its static assets, so the
-      # script runs `wrangler deploy` against wrangler.jsonc rather than
-      # `pages deploy`. In two steps, for no page to miss its files meanwhile.
       - run: node scripts/deploy.mjs
         env:
           LIVE_SHA: ${{ steps.live.outputs.sha }}

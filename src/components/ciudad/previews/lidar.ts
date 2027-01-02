@@ -1,11 +1,3 @@
-/**
- * previews/lidar.ts — cdmx-lidar: how a building gets its height.
- *
- * The blocks around Torre Mayor as flat footprints, the way open data has
- * them; a sweep crosses, the LiDAR returns fall on the roofs, and each
- * building stands up to the height they measured. The buildings, the heights
- * and the ground are the city's own tiles, read through the package.
- */
 import {
   fetchTile,
   type Building,
@@ -14,15 +6,14 @@ import {
 import { INK, accent, clamp, label, ramp, stage, textWidth } from "./brush";
 import type { Draw } from "./scene";
 
-/** The tiles Torre Mayor and its surroundings fall in. */
 const TILES = [
   [5, 4],
   [6, 4],
 ] as const;
 const CENTRE = "Torre Mayor";
-/** Metres around it to draw. */
+/** metres */
 const REACH = 185;
-/** From here up a building is a tower: named, and drawn brighter. */
+/** metres */
 const TOWER = 100;
 
 const LOOP = 12;
@@ -39,7 +30,7 @@ interface Block {
   returns: readonly Point[];
 }
 
-/** Repeatable noise, so the returns fall in the same places every time. */
+/** Deterministic, so the points don't jump between frames. */
 const noise = (seed: number) => {
   let state = seed;
   return () => {
@@ -65,7 +56,6 @@ const toBlock = (
   const mean = (axis: 0 | 1) =>
     ring.reduce((sum, p) => sum + p[axis], 0) / ring.length;
   const centre: Point = [mean(0), mean(1), z];
-  // Between the centre and a corner is always on the roof, near enough.
   const returns = Array.from(
     { length: building.h > TOWER ? 26 : 7 },
     (): Point => {
@@ -87,7 +77,6 @@ const toBlock = (
   };
 };
 
-/** One return in every few cells of the elevation grid: ground and treetops. */
 const groundOf = (
   tile: ParsedTile,
   origin: Point,
@@ -104,14 +93,12 @@ const groundOf = (
   return points;
 };
 
-/** Metres to pixels: turned by `angle`, seen from above at TILT. */
 const camera = (w: number, h: number, angle: number) => {
   const scale = Math.min(w / 430, h / 400);
   const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
   const [up, down] = [Math.cos(TILT), Math.sin(TILT)];
   return {
     scale,
-    /** Where a point is across the view, in metres: what the sweep crosses. */
     across: ([x, y]: Point) => x * cos - y * sin,
     depth: ([x, y]: Point) => x * sin + y * cos,
     project: ([x, y, z]: Point, lift = 0): [number, number] => [
@@ -165,7 +152,6 @@ const drawBlock = (
     ctx.stroke();
   }
 
-  // The returns land just ahead of the building standing up under them.
   if (risen < 1 || tower) {
     ctx.fillStyle = risen < 1 ? INK.text : INK.warm;
     block.returns.forEach((point, i) => {
@@ -197,7 +183,6 @@ const drawSweep = (
   ctx.stroke();
 };
 
-/** The towers' names and heights, counting up; one that would cover another waits. */
 const drawNames = (
   ctx: CanvasRenderingContext2D,
   cam: Camera,
@@ -251,7 +236,6 @@ export const loadLidar = async (): Promise<Draw> => {
   const blocks = near
     .map((b) => toBlock(b.building, b.tile, origin, random))
     .filter((b) => b.height > 2 && Math.hypot(...b.centre.slice(0, 2)) < REACH);
-  // Torre Mayor's own name first, then the tallest: the first ones win a place.
   const towers = blocks
     .filter((b) => b.height > TOWER)
     .sort(

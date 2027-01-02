@@ -5,6 +5,7 @@ import { CardPreview } from "../previews/CardPreview";
 import { PreviewFrame } from "../previews/PreviewFrame";
 import { previewFor } from "../previews/registry";
 import type { Preview } from "../previews/scene";
+import { FLYOVER_PROJECT_SLUG } from "../stationContent";
 import { CHIP, EXTERNAL, HEADING, ITEM, META, PANEL, SUBHEAD } from "./panel";
 
 const Links = ({ project: p }: { project: ResolvedProject }) => (
@@ -32,7 +33,6 @@ const Links = ({ project: p }: { project: ResolvedProject }) => (
   </div>
 );
 
-/** A featured project, fully open: long description, highlights, stack. */
 const FeaturedCard = ({
   project: p,
   preview,
@@ -90,7 +90,6 @@ const FeaturedCard = ({
   </article>
 );
 
-/** "More Projects": the rest, one line each. */
 const MoreProjects = ({ more }: { more: ResolvedProject[] }) => (
   <div className={`max-w-(--ciudad-column) ${PANEL}`}>
     <h3 className={HEADING}>More Projects</h3>
@@ -121,13 +120,6 @@ const MoreProjects = ({ more }: { more: ResolvedProject[] }) => (
   </div>
 );
 
-/**
- * Station 04: the featured projects, each on its card with the flyover one
- * first, and the rest in one panel. What each one does is shown as well as
- * told: from `deck` up in a frame of its own over the city, beside its card
- * (PreviewFrame), below that at the top of the card itself. The city itself,
- * to be handled, is the next station (StationVisor).
- */
 export const StationProyectos = ({
   featured,
   more,
@@ -145,7 +137,11 @@ export const StationProyectos = ({
               key={p.slug}
               className="max-deck:max-w-(--ciudad-column) deck:grid deck:grid-cols-[var(--ciudad-column)_minmax(0,1fr)] deck:gap-x-(--deck-gap)"
             >
-              <FeaturedCard project={p} preview={preview} flyover={i === 0} />
+              <FeaturedCard
+                project={p}
+                preview={preview}
+                flyover={p.slug === FLYOVER_PROJECT_SLUG}
+              />
               {preview ? (
                 <PreviewFrame
                   preview={preview}

@@ -15,24 +15,16 @@ import { BUTTON, DEFAULT_STATION_COUNT, LABEL, togglePlay } from "./controls";
 
 const keepClear = { [KEEP_CLEAR_ATTR]: "" };
 
-/**
- * The viewer's controls, along the bottom of the city: the flight on the left,
- * the camera on the right. The same in the page's frame and on /visor, laid
- * over whatever holds them; between the controls the city can still be
- * handled.
- */
 export const Instruments = ({
   opening,
   full = false,
 }: {
   opening?: Opening;
-  /** On /visor: the city has the whole window. */
   full?: boolean;
 }) => {
   const viewer = useViewer();
   const path = useFlightPath();
   const count = path?.stations.length ?? DEFAULT_STATION_COUNT;
-  /** On a small screen the hands do it all, and the pad waits behind its button. */
   const [pad, setPad] = useState(false);
 
   return (

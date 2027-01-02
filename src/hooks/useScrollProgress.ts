@@ -1,15 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-/**
- * Progress (0–1) of the viewport through the element `ref` points at: 0 while
- * its top is at the top of the screen, 1 once its bottom is. Meant for a tall
- * track with a sticky child. Under reduced motion it reports 1 at once, so
- * everything the scroll would reveal is simply shown.
- *
- * `enabled` false leaves the value at 0 and listens to nothing; flipping it
- * on later (re)attaches, so a page that mounts the track only after
- * hydration still gets a first reading.
- */
+/** 0–1 as the viewport crosses `ref`. Always 1 under reduced motion. */
 export const useScrollProgress = (
   enabled = true,
 ): {
@@ -23,7 +14,6 @@ export const useScrollProgress = (
   useEffect(() => {
     if (!enabled) return;
 
-    // Respect prefers-reduced-motion
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motionQuery.matches) {
       setProgress(1);
@@ -50,7 +40,7 @@ export const useScrollProgress = (
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    update(); // initial check
+    update();
 
     return () => {
       window.removeEventListener("scroll", onScroll);

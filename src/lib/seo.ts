@@ -11,13 +11,14 @@ export const siteConfig = {
   themeColor: "#0a0a0a",
 };
 
-/** What a search result says of a page, and the card it is shared with. */
 interface Page {
   path: `/${string}`;
   title: string;
   description: string;
-  /** In `public/`, 1200 × 630. A new picture takes a new name: the networks
-      keep the one they already have for an address. */
+  /**
+   * In public/, 1200 × 630. Rename it when it changes: social networks cache by
+   * URL.
+   */
   image: `/${string}.jpg`;
   imageAlt: string;
 }
@@ -42,8 +43,7 @@ export const viewerPage: Page = {
 };
 
 export const rootLinks = [
-  // The Hero <h1> renders in JetBrains Mono and is the likely LCP element.
-  // Without this, the font is only discovered once app.css is parsed.
+  // The <h1> font, likely the LCP element.
   {
     rel: "preload",
     href: "/fonts/jetbrains-mono-latin.woff2",
@@ -68,13 +68,11 @@ export const rootLinks = [
   { rel: "manifest", href: "/site.webmanifest" },
 ];
 
-/** The one address of a page, whatever name or query it was reached by. */
 export const canonical = (path: `/${string}`) => ({
   rel: "canonical",
   href: `${siteConfig.url}${path}`,
 });
 
-/** A page's title, description and card; a route's win over the root's. */
 export const pageMeta = (page: Page) => [
   { title: page.title },
   { name: "description", content: page.description },
@@ -87,12 +85,7 @@ export const pageMeta = (page: Page) => [
 ];
 
 export const rootMeta = [
-  // Under Remix these two were literal JSX in root.tsx's <head>. TanStack Start
-  // builds the head from this array instead and injects neither for you, so
-  // they have to be declared here. Without the viewport tag mobile browsers lay
-  // the page out on a ~980px virtual viewport and pan-and-zoom it instead of
-  // reflowing (WCAG 1.4.10). charSet has to land in the first 1024 bytes, hence
-  // first in the list.
+  // charSet has to be in the first 1024 bytes.
   { charSet: "utf-8" },
   { name: "viewport", content: "width=device-width, initial-scale=1" },
   ...pageMeta(homePage),
@@ -104,12 +97,7 @@ export const rootMeta = [
   { property: "og:image:height", content: "630" },
 ];
 
-/**
- * What the home is, for machines (schema.org, as JSON-LD): a person's
- * professional page. Search engines and web filters otherwise have to work it
- * out from a page about a city. The email and the phone are on the page for
- * people and stay out of here.
- */
+/** Email and phone stay out of here. */
 export const profilePage = (personal: PersonalInfo) => ({
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -130,10 +118,6 @@ export const profilePage = (personal: PersonalInfo) => ({
   },
 });
 
-/**
- * Data for machines as the text of a `<script type="application/ld+json">`.
- * The browser does not run it, but it does end it at the first `</script`,
- * and the words come from the CMS: no `<` gets through as itself.
- */
+/** Escapes `<` so CMS text can't close the script tag. */
 export const jsonLd = (data: object): string =>
   JSON.stringify(data).replace(/</g, "\\u003c");

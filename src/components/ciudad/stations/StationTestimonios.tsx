@@ -46,12 +46,6 @@ const Quote = ({ t }: { t: Testimonial }) => {
   );
 };
 
-/**
- * Station 06: who vouches — the testimonials, one under another in the
- * column, which is the width of a quote. With none in the CMS the panel says
- * so rather than
- * leaving a numbered stop empty.
- */
 export const StationTestimonios = ({
   testimonials,
 }: {
@@ -65,8 +59,6 @@ export const StationTestimonios = ({
     </div>
   ) : (
     <div className={PANEL}>
-      <p className={BODY}>
-        Recommendations are synced from LinkedIn; none yet.
-      </p>
+      <p className={BODY}>No recommendations yet.</p>
     </div>
   );

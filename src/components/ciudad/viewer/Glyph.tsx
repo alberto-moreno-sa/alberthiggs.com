@@ -1,4 +1,3 @@
-/** The viewer's own controls, on a 24 px grid, in the same line as the metro's pictograms. */
 const GLYPHS = {
   play: "M7 4.5v15l12-7.5z",
   pause: "M8.5 5v14M15.5 5v14",
@@ -17,7 +16,7 @@ const GLYPHS = {
   shrink: "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5",
 } as const;
 
-export type GlyphName = keyof typeof GLYPHS;
+type GlyphName = keyof typeof GLYPHS;
 
 export const Glyph = ({ name }: { name: GlyphName }) => (
   <svg

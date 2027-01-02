@@ -8,14 +8,6 @@ import { BODY, CONTAINER, PLATE } from "./panel";
 import { ReformaFrame } from "./ReformaFrame";
 import { ScreenLink } from "../viewer/ScreenLink";
 
-/**
- * Station 05: the city itself, right after the projects.
- *
- * What it is and the way to the full viewer first; under them, spanning the
- * container, the frame (ReformaFrame) through which the same wire the page
- * flies over is seen whole and handled. By this far down the page the scroll has
- * flown most of the line, so the frame goes back to where the page opened.
- */
 export const StationVisor = ({
   station,
   total,

@@ -1,22 +1,8 @@
 #!/usr/bin/env node
-// Deploys the build in dist/ without a moment in which a page can ask for a
-// file that is not there.
-//
-// A deploy takes a few seconds to reach all of Cloudflare, and each request
-// lands on either release: a page of one can ask the other for its stylesheet
-// and get a 404. Every file under /assets is named by its content, so both
-// releases' files fit in one deploy, and going up in two steps covers both
-// ways round:
-//
-//   1. the live release again, with the new files beside its own;
-//   2. once that has settled, the new release, with the live one's files.
-//
-// The second also serves the tabs left open on the old page, which load the
-// rest of its chunks as they scroll.
-//
-// LIVE_SHA is the commit in production; it is rebuilt here, since a build is
-// reproducible from its lockfile. Without it, or if it no longer builds, the
-// new release goes up in one step, as `wrangler deploy` alone would.
+// Two-step deploy. First the live release again, plus the new release's assets;
+// then the new release, plus the live one's. While Cloudflare rolls out, a page
+// from either one can ask the other for its files. LIVE_SHA is the commit in
+// production.
 import { execFileSync } from "node:child_process";
 import {
   copyFileSync,
@@ -32,7 +18,6 @@ import { setTimeout as sleep } from "node:timers/promises";
 const ASSETS = "dist/client/assets";
 const root = process.cwd();
 const liveSha = process.env.LIVE_SHA?.trim();
-/** Ten times the "few seconds" Cloudflare gives for a deploy to spread. */
 const settleSeconds = Number(process.env.SETTLE_SECONDS ?? 30);
 
 const run = (command, args, options = {}) =>
@@ -42,7 +27,6 @@ const warn = (message) => console.log(`::warning::${message}`);
 
 const deploy = (cwd) => run("npx", ["wrangler", "deploy"], { cwd });
 
-/** The files of one release that another lacks, copied over; their names. */
 const addAssets = (from, to) => {
   const added = readdirSync(join(from, ASSETS)).filter(
     (file) => !existsSync(join(to, ASSETS, file)),
@@ -53,10 +37,9 @@ const addAssets = (from, to) => {
   return added;
 };
 
-/** Checks the live release out in `dir` and builds it; whether it did. */
 const buildLive = (dir) => {
-  // Installing and building runs the dependencies' own code: not with the
-  // Cloudflare token in its environment.
+  // Dependencies run install scripts: keep the Cloudflare token out of their
+  // env.
   const env = Object.fromEntries(
     Object.entries(process.env).filter(([k]) => !k.startsWith("CLOUDFLARE_")),
   );
@@ -66,7 +49,6 @@ const buildLive = (dir) => {
         stdio: "ignore",
       });
     } catch {
-      // CI checks out one commit only.
       run("git", ["fetch", "--depth=1", "origin", liveSha]);
     }
     run("git", ["worktree", "add", "--detach", dir, liveSha]);
@@ -84,7 +66,7 @@ const live = resolve(temp, "live");
 try {
   if (!liveSha) warn("No live release given.");
   if (liveSha && buildLive(live)) {
-    // What the new release brings is read before the live one's files join it.
+    // Before the live assets are copied in.
     const added = addAssets(root, live);
     addAssets(live, root);
     if (added.length > 0) {
@@ -93,8 +75,7 @@ try {
         deploy(live);
         await sleep(settleSeconds * 1000);
       } catch (error) {
-        // Not worth holding the new release back for: it would hold back
-        // every one after it too.
+        // Don't hold the new release back for this.
         warn(`The live release could not go up again: ${error.message}`);
       }
     }
@@ -104,7 +85,7 @@ try {
   console.log("[deploy] the new release");
   deploy(root);
 } finally {
-  // The release is up by now: a leftover folder does not make it a failed one.
+  // Already deployed: a leftover folder is not a failure.
   try {
     rmSync(temp, { recursive: true, force: true });
     run("git", ["worktree", "prune"]);

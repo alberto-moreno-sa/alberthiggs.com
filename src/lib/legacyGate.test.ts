@@ -7,7 +7,6 @@ import {
   legacyGateTag,
 } from "./legacyGate";
 
-/** A browser, as far as the gate looks: the globals it tests and the document it marks. */
 const browser = (floor: {
   layers?: boolean;
   property?: boolean;
@@ -55,7 +54,6 @@ describe("legacy gate", () => {
   });
 
   it("marks a browser where the checks themselves throw", () => {
-    // No CSS object at all, no matchMedia: an old WebView.
     const b: Record<string, unknown> = {
       document: { documentElement: { className: "" } },
     };

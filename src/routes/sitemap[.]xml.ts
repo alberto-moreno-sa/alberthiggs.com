@@ -1,13 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { siteConfig } from "~/lib/seo";
 
-/**
- * Indexable routes.
- *
- * Deliberately hand-listed: the site is the home and its full-screen viewer,
- * and every entry here is static. /lab/survey, once listed, now redirects to
- * /visor and is left out. Add new public routes as they appear.
- */
+/** Add new public routes here. */
 const ROUTES = [
   { path: "/", changefreq: "monthly", priority: "1.0" },
   { path: "/visor", changefreq: "monthly", priority: "0.7" },

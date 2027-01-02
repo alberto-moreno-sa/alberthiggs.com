@@ -3,11 +3,6 @@ import { DeckFrame, FrameLabel } from "./DeckFrame";
 import { PreviewCanvas } from "./PreviewCanvas";
 import type { Preview } from "./scene";
 
-/**
- * From `deck` up: a project's preview in a frame over the city, beside its
- * card and as tall as it (DeckFrame). What is inside is out of
- * the flow, so it is the card that sets the height and never the canvas.
- */
 export const PreviewFrame = ({
   preview,
   name,
@@ -16,7 +11,6 @@ export const PreviewFrame = ({
 }: {
   preview: Preview;
   name: string;
-  /** From 1, as the header prints it. */
   index: number;
   total: number;
 }) => {

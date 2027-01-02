@@ -1,14 +1,12 @@
 import { cn } from "~/lib/cn";
 import { TACO_LAYERS, activeLayerIndex, type TacoLayer } from "./layers";
 
-/** Class names for the three lines of a layer's copy. */
 export interface IngredientClasses {
   label: string;
   name: string;
   description: string;
 }
 
-/** The default sizes; the taco station passes its own scale. */
 const DEFAULT: IngredientClasses = {
   label: "font-mono text-xs text-accent/90 tracking-wider uppercase",
   name: "text-2xl md:text-3xl font-bold font-mono mt-2 text-text-primary",
@@ -33,14 +31,6 @@ const Layer = ({
   </>
 );
 
-/**
- * The copy for the taco's layers.
- *
- * Driven by scroll, only the active layer shows, the others cross-fading
- * underneath it. With `showAll` every layer is listed in order — what the
- * server renders, and what a reader without JavaScript or with reduced motion
- * gets, so the metaphor is never cut to its last line.
- */
 export const IngredientText = ({
   progress,
   showAll = false,

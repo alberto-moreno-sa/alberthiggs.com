@@ -1,8 +1,3 @@
-/**
- * Page views for GA4, through the gtag the shell loads (GoogleAnalytics.tsx).
- * Nothing on the page fires events of its own.
- */
-
 declare global {
   interface Window {
     gtag: (...args: unknown[]) => void;

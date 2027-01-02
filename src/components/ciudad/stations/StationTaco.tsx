@@ -21,11 +21,6 @@ import { focusRamp, readout, tintStyle } from "../tacoScan";
 import { revealClass, useStationReveal } from "../useStationReveal";
 import { CONTAINER, PLATE } from "./panel";
 
-/*
- * This station's type scales with the viewport from lg, like the title in
- * StationHeader: labels 11 → 13 px, the ingredient name 22 → 26 → 36, the
- * body 15 → 19 at 42 characters a line.
- */
 const LABEL =
   "font-mono uppercase tracking-[0.14em] text-[11px] lg:text-[clamp(11px,0.65vw,14px)]";
 
@@ -36,7 +31,6 @@ const TEXT: IngredientClasses = {
     "mt-4 max-w-[42ch] text-base leading-relaxed text-text-secondary lg:text-[clamp(15px,0.95vw,20px)]",
 };
 
-/** The HUD's easting for the current station, formatted as it prints it. */
 const useEasting = (): string | null => {
   const station = useStation();
   const path = useFlightPath();
@@ -46,27 +40,6 @@ const useEasting = (): string | null => {
   return formatMetres(x);
 };
 
-/**
- * Station 06: the taco, scanned into place over the city, after the viewer
- * and before who vouches: how the work gets built.
- *
- * The drawing is TacoVisual as it is — same paths, same colours, same five
- * layers. What the station adds is around it and how it arrives: it sits in
- * a dark bed inside an instrument ring (ScanBed), each layer is drawn left to
- * right under a scan line, cold and brightening as it materialises
- * (tintStyle), the city dims while the scanner is on it (focusRamp through
- * the store, read by CityCanvas) and a readout under the copy counts the
- * scan. Meanwhile the camera all but holds (`flightProgress` in corridor.ts).
- *
- * Live (JavaScript, motion allowed): a 250vh track (the taco is one stop of
- * eight, and a screen and a half of scroll is enough to see the five layers
- * land) with a pinned viewport, `useScrollProgress` turning the scroll into
- * the layers' arrival.
- *
- * Static (server render, no JavaScript, reduced motion): no track and no
- * pin — a section like the others, the bed and ring drawn, the taco complete,
- * no scan line, no tint, no readout, every ingredient listed.
- */
 export const StationTaco = ({
   station,
   total,
@@ -90,12 +63,6 @@ export const StationTaco = ({
 
   const content = (
     <div className={cn(CONTAINER, revealClass(active))}>
-      {/* From lg the copy takes what the bed leaves: the bed is sized by the
-          viewport (42vw, capped by 72vh), justified to the end of the
-          container, with a proportional gap, so the pair stays centred as a
-          whole. Below lg they stack, the bed first, as wide as leaves room
-          for the header, the copy and the readout under it: 56 % of the
-          width at 390 × 844, where 66 % ran past the frame. */}
       <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-[clamp(32px,6vw,140px)]">
         <div>
           <StationHeader station={station} total={total} titleId={titleId} />
@@ -138,16 +105,11 @@ export const StationTaco = ({
       id={station.id}
       aria-labelledby={titleId}
       data-active={active}
-      // The pinned frame is a whole screen with room for the menu's bar in it,
-      // so a jump lands on its very top. Not only when `animate`: a link that
-      // opens the page here lands before it is known.
+      // Not only when `animate`: a deep link lands before that is known.
       className="relative -scroll-mt-20"
     >
       {animate ? (
         <div ref={trackRef} className="relative h-[250vh]">
-          {/* Below lg the frame starts under the menu's bar instead of
-              centring: centred, a frame taller than the screen would climb
-              into it. From lg it centres in what the bar leaves. */}
           <div className="sticky top-0 flex h-screen overflow-hidden pt-[calc(var(--ciudad-bar)+2.5rem)] max-lg:items-start max-lg:pb-6 lg:items-center lg:pb-10">
             {content}
           </div>

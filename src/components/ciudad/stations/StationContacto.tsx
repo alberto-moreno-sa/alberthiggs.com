@@ -5,7 +5,6 @@ import { BODY, EXTERNAL, PANEL } from "./panel";
 const linkClass =
   "inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2.5 font-mono text-sm text-text-secondary transition-all duration-300 hover:border-accent hover:text-accent lg:text-base";
 
-/** Station 07: the ways to reach Alberto. */
 export const StationContacto = ({ personal }: { personal: PersonalInfo }) => (
   <div className={PANEL}>
     <p className={BODY}>

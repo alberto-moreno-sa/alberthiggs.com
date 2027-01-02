@@ -5,18 +5,12 @@ import { DeckFrame, FrameLabel } from "../previews/DeckFrame";
 import { displayHost, sitePicture } from "../stationContent";
 import { RoleCard } from "./RoleCard";
 
-/**
- * One role and what the company's site looks like, laid out as the projects
- * are: from `deck` up in a frame beside the card, below that at the top of the
- * card itself. Only to be seen: the link is the card's. The `img` is in both
- * places, but a lazy one that is not displayed is never downloaded.
- */
+/** Both images are lazy, so the hidden one never downloads. */
 export const Role = ({
   experience: e,
   className,
 }: {
   experience: Experience;
-  /** The grid's columns, from `deck` up. */
   className: string;
 }) => {
   const [failed, setFailed] = useState(false);
@@ -28,8 +22,7 @@ export const Role = ({
       loading="lazy"
       decoding="async"
       onError={() => setFailed(true)}
-      // A site's logo is at its left: a picture too wide for the frame loses
-      // more of its right.
+      // Logos sit on the left: crop from the right.
       className={cn("block w-full object-cover object-[25%_0]", size)}
     />
   );

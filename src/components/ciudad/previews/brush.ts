@@ -1,8 +1,3 @@
-/**
- * previews/brush.ts — The strokes the previews share: the page's colours,
- * its easing and its small print.
- */
-
 export const INK = {
   stage: "#05070a",
   accent: "#66d9ed",
@@ -19,16 +14,14 @@ export const stage = (alpha: number): string => `rgba(5, 7, 10, ${alpha})`;
 export const clamp = (v: number, min = 0, max = 1): number =>
   Math.min(max, Math.max(min, v));
 
-/** 0 before `from`, 1 after `to`, eased in between. */
 export const ramp = (t: number, from: number, to: number): number => {
   const k = clamp((t - from) / (to - from));
   return k * k * (3 - 2 * k);
 };
 
-/** Below this the small print is decoration nobody can read. */
 export const MIN_FONT = 9;
 
-/** Every glyph of JetBrains Mono is this wide, in ems. */
+/** JetBrains Mono's advance width, in ems. */
 const ADVANCE = 0.6;
 
 export const textWidth = (text: string, size: number): number =>
@@ -39,7 +32,6 @@ interface LabelStyle {
   color?: string;
   weight?: 500 | 700;
   align?: "left" | "center" | "right";
-  /** Room for it: shrinks down to MIN_FONT to fit, and is cut past that. */
   max?: number;
 }
 
@@ -86,7 +78,6 @@ export const panel = (
   ctx.stroke();
 };
 
-/** A cable from one point to another, leaving and arriving level. */
 export const cable = (
   ctx: CanvasRenderingContext2D,
   x0: number,
@@ -104,7 +95,6 @@ export const cable = (
   ctx.stroke();
 };
 
-/** The point `u` of the way along that same cable. */
 export const alongCable = (
   x0: number,
   y0: number,
@@ -121,7 +111,6 @@ export const alongCable = (
   ];
 };
 
-/** The margins every scene but the city's keeps. */
 export const margins = (w: number, h: number) => {
   const side = Math.max(12, w * 0.045);
   const top = 30;

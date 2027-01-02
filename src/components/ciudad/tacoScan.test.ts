@@ -1,12 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { TACO_COMPLETE_AT } from "~/components/taco/layers";
 import {
-  CITY_DIM,
   FOCUS_RAMP,
   RING_TURN,
   SCAN_X0,
   SCAN_X1,
-  cityDim,
   focusRamp,
   readout,
   ringRotation,
@@ -86,13 +84,6 @@ describe("focusRamp", () => {
     expect(focusRamp(0.5)).toBe(1);
     expect(focusRamp(1 - FOCUS_RAMP / 2)).toBeCloseTo(0.5, 9);
     expect(focusRamp(1)).toBe(0);
-  });
-
-  it("takes most of the city's line opacity at full focus", () => {
-    expect(CITY_DIM).toBe(0.62);
-    expect(cityDim(0)).toBe(1);
-    expect(cityDim(1)).toBeCloseTo(0.38, 9);
-    expect(cityDim(0.5)).toBeCloseTo(0.69, 9);
   });
 });
 

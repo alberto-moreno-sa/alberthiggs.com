@@ -2,7 +2,6 @@ import type { Experience } from "~/lib/contentful";
 import { BODY, PANEL } from "./panel";
 import { Role } from "./Role";
 
-/** Station 02: the current role in full; the About copy is station 01's. */
 export const StationAhora = ({ role }: { role?: Experience }) =>
   role ? (
     <Role

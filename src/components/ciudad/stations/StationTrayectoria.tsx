@@ -2,7 +2,6 @@ import type { Experience, SkillCategory } from "~/lib/contentful";
 import { HEADING, ITEM, META, PANEL, SUBHEAD } from "./panel";
 import { Role } from "./Role";
 
-/** Station 03: every earlier role, then education, then the skill map. */
 export const StationTrayectoria = ({
   roles,
   education,
@@ -13,8 +12,6 @@ export const StationTrayectoria = ({
   skills: SkillCategory[];
 }) => (
   <>
-    {/* The cards end where the column does: the timeline's rule and its
-        padding (25 px) come out of theirs. */}
     <ol className="relative space-y-6 border-l border-border pl-6 max-deck:max-w-(--ciudad-column)">
       {roles.map((e) => (
         <li key={`${e.company}-${e.period}`} className="relative">

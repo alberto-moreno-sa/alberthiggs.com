@@ -5,16 +5,11 @@ import { ArrowUpRightIcon } from "~/components/ui/icons";
 import { displayHost } from "../stationContent";
 import { CHIP, EXTERNAL, ITEM, META, PANEL, SUBHEAD } from "./panel";
 
-/**
- * One role, fully open: description, every achievement with its metric, the
- * stack, the company link.
- */
 export const RoleCard = ({
   experience: e,
   picture,
 }: {
   experience: Experience;
-  /** Above everything else on the card. */
   picture?: ReactNode;
 }) => (
   <article className={PANEL} aria-label={`${e.role} at ${e.company}`}>

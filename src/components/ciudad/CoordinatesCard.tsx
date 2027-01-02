@@ -5,14 +5,6 @@ import {
 } from "@alberthiggs/ciudad-viewer";
 import { cn } from "~/lib/cn";
 
-/**
- * The static stand-in for the city: the hero as a GeoJSON point.
- *
- * Rendered on the server, so the page carries it with no JavaScript at all;
- * kept on the client when the user asked for reduced motion or the browser has
- * no WebGL; and shown briefly before the canvas paints, where it dissolves into
- * the measured city behind it.
- */
 export const CoordinatesCard = ({
   name,
   role,
@@ -37,7 +29,6 @@ export const CoordinatesCard = ({
         <span>{formatCoords(HERO_COORDS.lat, HERO_COORDS.lon)}</span>
       </figcaption>
 
-      {/* A reticle, not a map: the point is the whole claim. */}
       <svg
         viewBox="0 0 120 120"
         className="mx-auto my-4 h-28 w-28 text-accent"

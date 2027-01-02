@@ -1,23 +1,11 @@
 @import "tailwindcss";
 
-/* Claude Code skills/agents are tracked in git, so Tailwind's automatic source
-   detection would scan their markdown and emit utilities for any prose word
-   that happens to be a valid class name ("block", "fixed", "grid", ...). */
-@source not "../.claude";
-
-/* The city viewer's HUD, labels and still picture carry Tailwind classes of
-   their own; the package ships compiled, so point Tailwind at its output. */
 @source "../node_modules/@alberthiggs/ciudad-viewer/dist";
 
-/* Laptops, by the height the browser leaves for the page, from lg up.
-   - low: up to 58rem — 13" and 14" MacBooks. The city's skyline is close to
-     the menu, so there is little sky to write on.
-   - short: up to 46rem — 1366 × 768, 1536 × 864, 1280 × 720. The hero has to
-     tighten for its buttons to be on the first screen. */
+/* low: 13" and 14" laptops. short: 720 to 864 px tall screens. */
 @custom-variant low (@media (min-width: 64rem) and (max-height: 58rem));
 @custom-variant short (@media (min-width: 64rem) and (max-height: 46rem));
 
-/* ── Self-hosted fonts ── */
 @font-face {
   font-family: "Inter";
   font-style: normal;
@@ -43,41 +31,30 @@
 }
 
 @theme {
-  /* From here up there is room for the projects' preview frames beside their
-     cards (1180 px: 380 for a frame). */
+  /* 1180px: room for a preview beside its card. */
   --breakpoint-deck: 73.75rem;
 
-  /* ── Minimal Dark Palette ── */
   --color-bg: #0a0a0a;
   --color-surface: #111111;
-  --color-card: #161616;
   --color-border: #222222;
-  --color-border-light: #333333;
-  /* Text sits beside a bright moving wireframe, where a gray that passes AA
-     still reads as faded: titles 18:1 on the stage, copy 13:1, labels, dates
-     and metrics 8:1. Floors in textContrast.test.ts. */
+  /* Floors in textContrast.test.ts. */
   --color-text-primary: #f5f5f5;
   --color-text-secondary: #d4d4d4;
   --color-text-muted: #a8a8a8;
 
-  /* Cyan accent */
   --color-accent: #66d9ed;
   --color-accent-dim: #4db8cc;
   --color-accent-glow: #66d9ed33;
 
-  /* Typography */
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-/* ── Base ── */
 html {
   scroll-behavior: smooth;
   background-color: var(--color-bg);
   color: var(--color-text-primary);
-  /* The menu's bar is fixed (--ciudad-bar, below), so anchor targets would
-     land underneath it — hiding the section heading and any element that just
-     received focus (WCAG 2.4.11). */
+  /* Clears the fixed menu (WCAG 2.4.11). */
   scroll-padding-top: 5rem;
 }
 
@@ -92,9 +69,6 @@ body {
   color: var(--color-bg);
 }
 
-/* ── Skip link ──
-   Off-screen until focused, rather than display:none, so it stays reachable
-   by keyboard and is announced by screen readers. */
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -113,17 +87,8 @@ body {
   left: 0;
 }
 
-/* ── Below the floor ──
-   lib/legacyGate.ts marks `html.legacy` before anything is painted in a
-   browser the stylesheet was not built for (no cascade layers, @property,
-   color-mix() or media-query ranges: Chrome < 111, Safari < 16.4, Firefox
-   < 128), and the client never hydrates there. Everything Tailwind emits
-   sits in @layer, which such a browser may drop entirely, so these rules
-   are deliberately outside any layer — which is also what lets them win
-   over any utility that does apply — and name every value, since the
-   theme's custom properties live in a layer too. The result is the server's
-   HTML as one column of text on dark: no stage, no HUD, no viewer frame,
-   with the notice from __root.tsx on top. */
+/* Unsupported browsers (lib/legacyGate.ts). Unlayered on purpose: they
+   ignore @layer. */
 .legacy-notice {
   display: none;
 }
@@ -194,13 +159,9 @@ html.legacy main section {
 html.legacy main section + section {
   border-top: 1px solid #222222;
 }
-/* The two layouts that put something beside the copy from lg up (the hero's
-   card, the taco's bed) go back under it; the stats grid keeps its row. */
 html.legacy main [class*="lg:grid-cols"] {
   display: block;
 }
-/* The viewer page's title is for screen readers only while the viewer
-   itself is on screen; without it, it is the page. */
 html.legacy .sr-only {
   position: static;
   width: auto;
@@ -245,7 +206,6 @@ html.legacy .skip-link {
   color: #0a0a0a;
 }
 
-/* ── Scrollbar ── */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -260,14 +220,6 @@ html.legacy .skip-link {
   background: var(--color-accent-dim);
 }
 
-/* ── Glass Effect ── */
-.glass {
-  background: rgba(10, 10, 10, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-/* ── Section Label (// sectionName) ── */
 .section-label {
   font-family: var(--font-mono);
   font-size: 14px;
@@ -275,7 +227,6 @@ html.legacy .skip-link {
   letter-spacing: 0.05em;
 }
 
-/* ── Dot Grid Background ── */
 .dot-grid {
   background-image: radial-gradient(
     circle,
@@ -285,16 +236,6 @@ html.legacy .skip-link {
   background-size: 24px 24px;
 }
 
-/* ── The city page ──
-   One set of measures for the page, read by the layout (CONTAINER and the
-   column caps in components/ciudad) and by the stage veil below, so the
-   opaque part of the veil always ends where the text does.
-   - container: the page is centred and capped at 100rem, so on a 2000 px
-     screen the copy starts ~260 px in instead of 64; up to 1600 px it is the
-     viewport and nothing moves.
-   - gutter: the horizontal padding, matching px-6 / sm:px-10 / lg:px-16.
-   - column: the text column, 40rem, 44rem from xl, 50rem from 2xl.
-   - bar: the height of the menu fixed at the top (components/ciudad/metro). */
 .ciudad {
   --ciudad-container: 100rem;
   --ciudad-gutter: 1.5rem;
@@ -327,13 +268,6 @@ html.legacy .skip-link {
   }
 }
 
-/* Below lg the copy and the city share the width: a light scrim calms the
-   wire and each block of text brings its own band (BAND in stations/panel.ts).
-   From lg up the veil is opaque from the left edge to the end of the text
-   column — container margin + gutter + column — and clear 10rem later, so the
-   city stays whole beyond the text at 1024, 1440, 1920 and 2560 alike. The
-   `50%` is the gradient box, i.e. the viewport, so `max(50% - container/2, 0)`
-   is the container's margin. */
 .ciudad-veil {
   background: rgb(5 7 10 / 0.5);
 }
@@ -352,7 +286,6 @@ html.legacy .skip-link {
   }
 }
 
-/* ── Taco Builder ── */
 @keyframes taco-glow {
   0%,
   100% {
@@ -366,9 +299,7 @@ html.legacy .skip-link {
   animation: taco-glow 3s ease-in-out infinite;
 }
 
-/* ── Reduced Motion ── */
 @media (prefers-reduced-motion: reduce) {
-  /* A jump from the menu lands at once, with no flight down the page. */
   html {
     scroll-behavior: auto;
   }

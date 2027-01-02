@@ -1,19 +1,12 @@
 /**
- * previews/player.ts — Runs a preview on a canvas.
- *
- * Nothing is fetched until the canvas is about to be on screen and nothing is
- * drawn while it is off it, so a page with five of them pays for the one being
- * looked at. A hidden canvas (the layout the screen does not use) never is, and
- * one that has gone by gives its pixels back: several megabytes each on a retina
- * screen, drawn again in one frame when it returns.
+ * Nothing loads until the canvas is near the screen; off screen it frees its
+ * pixels.
  */
 import type { Preview } from "./scene";
 
-/** Fetch this far before it is on screen. */
 const AHEAD = "400px 0px";
-/** Draw it, and keep its pixels, from here on: it is painted by the time it shows. */
 const MARGIN = "120px 0px";
-/** The loops are slow: half of a 60 Hz screen's frames go to the city. */
+/** ~30 fps */
 const FRAME_MS = 1000 / 31;
 const MAX_RATIO = 2;
 const FONTS = ['500 12px "JetBrains Mono"', '700 12px "JetBrains Mono"'];
@@ -53,7 +46,6 @@ export const playPreview = (
     frame = requestAnimationFrame(tick);
     const passed = now - last;
     if (passed < FRAME_MS) return;
-    // After a pause it goes on from where it was, not from where it would be.
     t += Math.min(passed, 100) / 1000;
     last = now;
     paint();
@@ -77,7 +69,6 @@ export const playPreview = (
       near.disconnect();
       Promise.all([
         preview.load(),
-        // Without the font it is drawn in the system's monospace.
         ...FONTS.map((font) => document.fonts.load(font).catch(() => [])),
       ])
         .then(([loaded]) => {
@@ -92,7 +83,7 @@ export const playPreview = (
   );
   const seen = new IntersectionObserver(
     (entries) => {
-      // Several can come at once after a stall; the last is how things are.
+      // Several can arrive at once after a stall; the last one is current.
       onScreen = entries[entries.length - 1].isIntersecting;
       update();
     },

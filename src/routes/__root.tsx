@@ -13,14 +13,7 @@ import { CITY_PRELOAD_ATTR } from "~/lib/cityPreload";
 import { rootLinks, rootMeta } from "~/lib/seo";
 import appCss from "~/styles.css?url";
 
-/**
- * The shell's server data.
- *
- * Takes no input: this is reachable as a public RPC endpoint, and it used to
- * accept the CSP nonce as an argument that flowed unvalidated into the
- * `script-src 'nonce-...'` directive. Security headers are set by request
- * middleware now (src/start.ts), so nothing crosses this boundary.
- */
+/** A public endpoint: it takes no input. */
 const getShellData = createServerFn().handler(async () => ({
   gaTrackingId: env.GA_MEASUREMENT_ID ?? "",
 }));
@@ -32,10 +25,6 @@ export const Route = createRootRoute({
     links: [...rootLinks, { rel: "stylesheet", href: appCss }],
   }),
   shellComponent: RootDocument,
-  // TanStack calls this with { error, info, reset } — never with `status`.
-  // Destructuring `status` here meant every failure rendered as a generic 500
-  // and the actual error was never read, so a Contentful outage left no trace
-  // in the Worker logs.
   errorComponent: ({ error, reset }) => {
     console.error("[root] render error:", error);
     return <ErrorPage status={500} onRetry={reset} />;
@@ -45,8 +34,6 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   const { gaTrackingId } = Route.useLoaderData();
-  // A page that draws the city says so on <html>, and the Worker sends the
-  // city's index and streets out with its HTML (lib/cityPreload.ts).
   const drawsCity = useMatches().some((m) => m.staticData.cityPreload);
 
   return (
@@ -59,17 +46,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body className="bg-bg text-text-primary antialiased">
-        {/* WCAG 2.4.1 — lets keyboard users jump past the fixed chrome (the
-            menu, the viewer's links) straight to the content. */}
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
         {children}
-        {/* Hidden unless the gate (lib/legacyGate.ts) marked the browser as
-            below the floor: then the page is the server's HTML, unhydrated,
-            as a plain column (the html.legacy rules in styles.css, which also
-            put this on top). Last in the document, since a search engine or a
-            web filter reads it whether it shows or not. */}
         <p className="legacy-notice" role="status">
           This page is built for current browsers and you are seeing a
           simplified version. Update your browser to see it in full.
@@ -91,14 +71,17 @@ function ErrorPage({
   const isNotFound = status === 404;
 
   return (
-    <div className="min-h-screen bg-bg flex items-center justify-center px-6">
+    <main
+      id="main-content"
+      className="min-h-screen bg-bg flex items-center justify-center px-6"
+    >
       <div className="text-center max-w-md">
         <div className="font-mono text-accent text-8xl font-bold mb-4">
           {status}
         </div>
-        <p className="text-text-secondary text-lg mb-2">
+        <h1 className="text-text-secondary text-lg mb-2">
           {isNotFound ? "Page not found" : "Something went wrong"}
-        </p>
+        </h1>
         <p className="text-text-muted text-sm mb-8">
           {isNotFound
             ? "The page you're looking for doesn't exist or has been moved."
@@ -136,7 +119,7 @@ function ErrorPage({
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 

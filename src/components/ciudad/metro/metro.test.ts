@@ -6,7 +6,6 @@ import { MetroMenu } from "./MetroMenu";
 import { PICTOGRAMS } from "./pictograms";
 import { rideAt, type Span } from "./ride";
 
-/** Three sections of 1000, 500 and 2000 px, the first one starting at `top`. */
 const page = (top: number): Span[] => [
   { top, height: 1000 },
   { top: top + 1000, height: 500 },

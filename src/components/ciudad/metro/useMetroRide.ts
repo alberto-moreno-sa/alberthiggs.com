@@ -3,14 +3,7 @@ import { STATIONS } from "../copy";
 import { ARRIVAL, rideAt } from "./ride";
 
 /**
- * Keeps the train on `trackRef` where the page is, and returns the stop to
- * light (-1 while the hero is on screen, and on the server).
- *
- * The position goes straight to the element as `--ride`, 0–1, once a frame at
- * most: only a change of stop renders. The sections are measured on every
- * reading because the page grows under it — the taco's track mounts after
- * hydration, the fonts settle — and the observer catches the times it grows
- * with nobody scrolling.
+ * Sections are measured on every read: the page keeps growing after hydration.
  */
 export const useMetroRide = (
   trackRef: RefObject<HTMLElement | null>,

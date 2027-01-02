@@ -18,39 +18,14 @@ import { VIEWER_KEYS } from "../viewer/controls";
 import { usePlayKey } from "../viewer/usePlayKey";
 import { useViewerNote } from "../viewer/useViewerNote";
 
-/** How much of the frame must be on screen before it takes the camera. */
+/** Share of the frame on screen before it takes the camera. */
 const ACTIVE_RATIO = 0.5;
 
-/**
- * Corner labels inside the frame, in the HUD's voice. They sit on bright wire
- * with no veil, so each carries a dark halo. On a small screen the open pad
- * reaches up to them, and they make way.
- */
 const CORNER =
   "pointer-events-none absolute font-mono text-[10px] uppercase leading-none tracking-[0.12em] text-accent/85 [text-shadow:0_0_6px_#05070a,0_0_3px_#05070a,0_1px_2px_#05070a] transition-opacity max-lg:group-has-[[aria-expanded=true]]/frame:opacity-0 sm:text-[11px] lg:text-[clamp(11px,0.65vw,14px)]";
 
-/** Viewfinder brackets at the frame's corners. */
 const BRACKET = "pointer-events-none absolute h-4 w-4 border-accent/90";
 
-/**
- * The city itself, in a frame, for station 05 (StationVisor). Nothing new is
- * drawn: the frame is a window in the stage veil (useVeilHole) through which
- * the same wire the whole page flies over is seen whole, centred and
- * undimmed, and while the frame is on screen the visitor has the camera, with
- * the hands and the controls /visor has: the trackpad, the mouse, the fingers
- * and the keys (useViewerGestures, in the engine) and, over the bottom of the
- * city, the flight and the pad (Instruments). The page keeps its scroll while
- * the frame only passes under the cursor; brought to the city, the cursor
- * takes it there. The whole flight runs down the avenue (avenue.ts), so the frame opens over it wherever the scroll is, and until
- * they touch it the scroll keeps flying. With `opening` the camera glides to that
- * view instead and waits. Leaving the frame gives the
- * camera back to the scroll.
- * It carries no prose of its own, only the figures under it: the station says
- * what it is and leads to the full viewer.
- *
- * Static (server render, no WebGL, reduced motion): the figures under an
- * outlined frame; no controls, nothing to hold.
- */
 export const ReformaFrame = ({
   station,
   live,
@@ -58,7 +33,7 @@ export const ReformaFrame = ({
 }: {
   station: Station;
   live: boolean;
-  /** Must keep its identity between renders: a new one opens the frame again. */
+  /** Must be stable between renders: a new object reopens the frame. */
   opening?: Opening;
 }) => {
   const areaRef = useRef<HTMLDivElement>(null);
@@ -71,8 +46,6 @@ export const ReformaFrame = ({
   useViewerGestures(frameRef, { enabled: live, area: areaRef });
   usePlayKey(live, areaRef);
 
-  // The frame takes the camera once half of it is on screen and gives it back
-  // when it leaves — or when the page does.
   useEffect(() => {
     if (!live) return;
     const el = frameRef.current;
@@ -104,9 +77,6 @@ export const ReformaFrame = ({
       aria-label="Live viewer of the corridor"
       className="legacy-hidden"
     >
-      {/* The frame spans the container. Its height follows its width (cqw),
-          portrait on phones and 16:9 from lg, and is capped by the viewport
-          so half of it can always be on screen. */}
       <div className="@container mt-8 lg:mt-10">
         <div
           ref={areaRef}

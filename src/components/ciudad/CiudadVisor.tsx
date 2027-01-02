@@ -22,18 +22,6 @@ import { useViewerNote } from "./viewer/useViewerNote";
 
 const keepClear = { [KEEP_CLEAR_ATTR]: "" };
 
-/**
- * /visor — the city, edge to edge.
- *
- * The same stage as the page behind it, with nothing over it but the readout
- * and the controls, and nothing to scroll: the wheel, the trackpad, the
- * fingers and the keys are all the camera's (`roam` in useViewerGestures).
- * It fills the window, and leaves the browser and its tabs alone. It opens on
- * the view the page opens with, or on what the page's frame was looking at, so
- * "Open full screen" there is the same picture getting larger. "← back"
- * returns to that station. Where the stage cannot be live the still stands
- * in, and a note says so.
- */
 export const CiudadVisor = () => {
   const { live, still } = useStageMode();
   const frameRef = useRef<HTMLDivElement>(null);
@@ -51,7 +39,6 @@ export const CiudadVisor = () => {
     return () => ciudadStore.deactivateViewer();
   }, [live, handed]);
 
-  // Leaving forgets everything, so the page starts clean, like CiudadHero.
   useEffect(() => () => ciudadStore.resetAll(), []);
 
   const note = useViewerNote(live);
@@ -83,7 +70,6 @@ export const CiudadVisor = () => {
         className={cn(
           "legacy-hidden",
           HUD_PLATE,
-          // A phone on its side has no height for more than the facts.
           "[@media(max-height:30rem)]:[&>[aria-hidden]]:hidden",
         )}
       />

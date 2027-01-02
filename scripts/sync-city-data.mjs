@@ -1,8 +1,6 @@
 #!/usr/bin/env node
-// Copies the city's data files out of the installed @alberthiggs/ciudad-viewer
-// into public/data/city, where the site has always served them from — same
-// URLs, same _headers, same CSP. Runs before `dev` and `build`; the copy is
-// git-ignored and the package is the source of truth.
+// Copies the city data from @alberthiggs/ciudad-viewer to public/data/city,
+// which is git-ignored.
 import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 

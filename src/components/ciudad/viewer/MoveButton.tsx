@@ -10,7 +10,6 @@ import { cn } from "~/lib/cn";
 import { Glyph } from "./Glyph";
 import { BUTTON } from "./controls";
 
-/** What each move is called, for whoever cannot see its arrow. */
 const NAMES: Record<Nudge, string> = {
   forward: "Move ahead",
   back: "Move back",
@@ -24,7 +23,6 @@ const NAMES: Record<Nudge, string> = {
   out: "Zoom out",
 };
 
-/** A camera control: a tap is one step, and held the camera keeps going. */
 export const MoveButton = ({
   what,
   className,
@@ -32,7 +30,7 @@ export const MoveButton = ({
   what: Nudge;
   className?: string;
 }) => {
-  /** The press that is ending moved the camera already: its click is no step. */
+  /** Holding already moved the camera: skip the click that ends it. */
   const drove = useRef(false);
 
   const letGo = () => {
@@ -47,7 +45,7 @@ export const MoveButton = ({
   const onClick = (e: MouseEvent) => {
     const done = drove.current;
     drove.current = false;
-    // A click from the keyboard (detail 0) ends no press.
+    // detail 0 is a keyboard click.
     if (done && e.detail > 0) return;
     ciudadStore.setViewer(
       nudge(ciudadStore.getViewer(), what, ciudadStore.getPath()),

@@ -1,9 +1,4 @@
-/**
- * previews/platform.ts — frontend-platform: somebody uses a component of the
- * UI kit and the dashboard counts it, live over server-sent events. The
- * components and what is tracked on each are the playground's own; the
- * traffic is made up, and the caption says so.
- */
+/** The traffic is made up, and the caption says so. */
 import {
   INK,
   accent,
@@ -24,19 +19,16 @@ const COMPONENTS = [
   { name: "Badge", action: "click", before: 19 },
 ] as const;
 
-/** Which component is used next, over and over. */
 const ORDER = [0, 1, 0, 3, 2, 0, 1, 2, 0, 3] as const;
-/** Seconds between one use and the next. */
+/** seconds */
 const BEAT = 1.15;
 const LOOP = 24;
-/** Where in a beat the event reaches the dashboard. */
+/** fraction of a beat */
 const ARRIVES = 0.68;
 
-/** The component of beat `n`; before the loop there was traffic too. */
 const usedAt = (n: number): number =>
   ORDER[((n % ORDER.length) + ORDER.length) % ORDER.length];
 
-/** How often each was used by beat `n`, the event of that beat included. */
 const counts = (n: number, arrived: boolean): number[] =>
   COMPONENTS.map(
     ({ before }, i) =>
@@ -46,7 +38,6 @@ const counts = (n: number, arrived: boolean): number[] =>
       ).length,
   );
 
-/** What the component looks like, in a few strokes around its middle. */
 const ICONS: readonly ((
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -137,7 +128,6 @@ const drawDashboard = (
 
 const draw: Draw = (ctx, w, h, t) => {
   const u = t % LOOP;
-  // The count starts over with the loop: it goes dark for that.
   const shown = ramp(u, 0, 0.4) * (1 - ramp(u, LOOP - 0.5, LOOP));
   const beat = Math.floor(u / BEAT);
   const part = (u / BEAT) % 1;

@@ -15,10 +15,6 @@ const CITY = join(
   "node_modules/@alberthiggs/ciudad-viewer/data/city",
 );
 
-/**
- * The frame is as tall as its card: narrow and tall at 1180, wide and low at
- * 2000. Then the card of a tablet and of phones 390, 360 and 320 wide.
- */
 const SIZES = [
   [378, 410],
   [378, 560],
@@ -41,7 +37,6 @@ interface Text {
   size: number;
 }
 
-/** A 2D context that draws nothing and remembers what it was asked. */
 const recorder = () => {
   const texts: Text[] = [];
   const bad: string[] = [];
@@ -165,7 +160,6 @@ describe("scenes", () => {
           expect(depth(), at).toBe(0);
           for (const text of texts) {
             const what = `${at} "${text.text}"`;
-            // Only the narrowest phone gets the drawing scaled down.
             expect(text.size, what).toBeGreaterThanOrEqual(
               w < 300 ? 8 : MIN_FONT,
             );

@@ -1,7 +1,6 @@
 import type { PersonalInfo } from "~/lib/contentful";
 import { BODY, PANEL } from "./panel";
 
-/** Station 01: who I am — the bio, then the highlights. */
 export const StationSobreMi = ({ personal }: { personal: PersonalInfo }) => (
   <div className={PANEL}>
     <div className="space-y-4">

@@ -88,7 +88,7 @@ describe("pageMeta", () => {
     expect(tag(tags, "og:title")).toBe(title);
     expect(tag(tags, "og:description")).toBe(tag(tags, "description"));
     expect(tag(tags, "og:image:alt")).toBeTruthy();
-    // Without it X shows the picture as a thumbnail.
+    // Otherwise X shows a thumbnail.
     expect(tag(tags, "twitter:card")).toBe("summary_large_image");
   });
 

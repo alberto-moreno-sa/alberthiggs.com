@@ -8,30 +8,9 @@ const BRIGHT = "#cfeff5";
 const STAGE = "#05070a";
 const TICKS = tickPath();
 
-/*
- * The corner labels are HTML rather than SVG text so they can have a size of
- * their own. From lg they scale with the bed — 2.25 % of its width, the 9 of
- * 400 the drawing used — so nothing changes there. Below lg they hold at
- * 10–12 px: a ring a third the size would have shrunk them to 6. There they
- * also hang 8 px past the square on each side, out of the ring's way; the
- * square itself is never seen, only the ring and the bed inside it.
- */
 const LABELS =
   "pointer-events-none absolute inset-y-0 -inset-x-2 font-mono text-[clamp(10px,2.8vw,12px)] uppercase leading-none tracking-[0.1em] text-accent/80 lg:inset-[1.5%] lg:text-[2.25cqw] lg:tracking-[0.133em]";
 
-/**
- * The bed and the ring station 06's taco sits in: a square, viewBox 400.
- *
- * The bed is a radial of the stage colour, near-opaque at the centre and
- * gone at the rim, so the city's wire stays out of the drawing without a
- * panel. The ring is the instrument around it — a dashed outer circle, an
- * inner one, a tick every 5°, a gapped crosshair — and turns 60° over the
- * track. Four corner labels speak in the HUD's voice; the scan line sweeps
- * the layer mid-reveal. `children` is the taco, inset 16 % of the square.
- *
- * Renders on the server too: at progress 1 the ring has turned, the scan
- * line is gone and the corner reads "SCAN 100 %".
- */
 export const ScanBed = ({
   progress,
   stationIndex,
@@ -40,9 +19,9 @@ export const ScanBed = ({
   children,
 }: {
   progress: number;
-  /** "04": the station's index as the header prints it */
+  /** e.g. "04" */
   stationIndex: string;
-  /** "482 931": the HUD's easting for the current station, once it has one */
+  /** e.g. "482 931" */
   easting: string | null;
   className?: string;
   children: ReactNode;

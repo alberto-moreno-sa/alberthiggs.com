@@ -1,8 +1,3 @@
-/**
- * previews/kit.ts — go-service-kit: a service embeds the shared client in its
- * own and has its methods without writing them. The code is the README's,
- * and each call lights up the method it came with.
- */
 import {
   INK,
   accent,
@@ -17,10 +12,9 @@ import {
 import { magnified, type Draw } from "./scene";
 
 const LOOP = 11;
-/** Seconds to type it all. */
+/** seconds */
 const TYPING = 6.4;
 
-/** A line in three: before, the name that matters, after. */
 const CODE = [
   ["type ", "MyClient", " struct {"],
   ["  *", "contentful.Client", ""],
@@ -36,7 +30,6 @@ const FIRST_CALL = 5;
 const METHODS = CODE.slice(FIRST_CALL).map(([, name]) => name);
 const LONGEST = Math.max(...CODE.map((line) => line.join("").length));
 
-/** Characters typed before each line; an end of line takes a moment too. */
 const PAUSE = 3;
 const lineLength = (i: number) => CODE[i].join("").length;
 const startOf = (i: number): number =>
@@ -75,7 +68,6 @@ const drawCode = (
   });
 };
 
-/** What came back from the call, under the method's name. */
 const drawResult = (
   ctx: CanvasRenderingContext2D,
   method: number,

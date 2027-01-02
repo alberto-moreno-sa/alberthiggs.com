@@ -1,20 +1,13 @@
-/**
- * previews/site.ts — alberthiggs.com: this page, walked station by station
- * on a computer and a phone at once. The pictures are real captures, stacked
- * one station under the other.
- */
 import { INK, accent, clamp, label, ramp } from "./brush";
 import type { Draw } from "./scene";
 import desktopUrl from "./site-desktop.webp";
 import phoneUrl from "./site-phone.webp";
 
-/** Stations in each strip; the strips are cut in as many equal parts. */
 const STOPS = 7;
-/** Seconds a station holds, the last third of them spent moving on. */
+/** seconds per stop */
 const HOLD = 2.4;
 const BAR = 20;
 
-/** Which stop the loop is at, a fraction while it moves to the next. */
 const stopAt = (t: number): number => {
   const k = (t / HOLD) % STOPS;
   const stop = Math.floor(k);
@@ -69,7 +62,6 @@ export const siteScene =
     const bh = bw * 0.625;
     const ph = Math.min(h * 0.84, bh * 1.14);
     const pw = (ph * 390) / 844;
-    // The pair is centred as one: the phone overlaps the browser by a third.
     const x = (w - bw - pw * 0.62) / 2;
     const y = (h - bh - BAR - 12) / 2;
     const px = x + bw - pw * 0.38;

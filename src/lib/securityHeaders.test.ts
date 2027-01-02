@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { securityHeaders } from "./securityHeaders";
+import { securityHeaders, withSecurityHeaders } from "./securityHeaders";
 
 describe("securityHeaders", () => {
   const headers = securityHeaders("nonce-under-test");
@@ -19,9 +19,7 @@ describe("securityHeaders", () => {
   });
 
   it("lets Google Analytics report from any region", () => {
-    // GA4 answers from a regional host — region1.google-analytics.com in
-    // Europe — and gtag loads a pixel from googletagmanager.com. Seen blocked
-    // by the CSP on real devices abroad (BrowserStack, 2026-12-28).
+    // GA4 answers from regional hosts, like region1.google-analytics.com.
     const csp = headers["Content-Security-Policy"];
     const directive = (name: string) =>
       csp.split("; ").find((d) => d.startsWith(`${name} `)) ?? "";
@@ -41,5 +39,33 @@ describe("securityHeaders", () => {
       "frame-ancestors 'none'",
     );
     expect(headers["Strict-Transport-Security"]).toMatch(/^max-age=\d+/);
+  });
+});
+
+describe("withSecurityHeaders", () => {
+  const apply = (init: Record<string, string>) =>
+    withSecurityHeaders(new Headers(init), "n");
+
+  it("replaces the cache policy of a page", () => {
+    const headers = apply({
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "public, max-age=3600",
+    });
+    expect(headers.get("Cache-Control")).toContain("max-age=0");
+  });
+
+  it("keeps the cache policy of a file", () => {
+    const headers = apply({
+      "Content-Type": "application/pdf",
+      "Cache-Control": "public, max-age=3600",
+    });
+    expect(headers.get("Cache-Control")).toBe("public, max-age=3600");
+    expect(headers.get("X-Frame-Options")).toBe("DENY");
+  });
+
+  it("gives everything else the default policy", () => {
+    expect(
+      apply({ "Content-Type": "text/plain" }).get("Cache-Control"),
+    ).toContain("max-age=0");
   });
 });

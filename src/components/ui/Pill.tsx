@@ -1,15 +1,6 @@
 import { cn } from "~/lib/cn";
 
-/**
- * Small inline tag — technology chips, category badges, the "Featured" marker.
- *
- * Seven use sites had grown five different combinations of padding, radius and
- * colour for what reads as the same element. The two axes below are the ones
- * that were actually meaningful; the rest were drift.
- */
-
-/** `accent` marks something highlighted; `neutral` is a plain metadata tag. */
-export type PillTone = "accent" | "accent-strong" | "neutral";
+type PillTone = "accent" | "accent-strong" | "neutral";
 
 const TONE: Record<PillTone, string> = {
   accent: "text-accent/90 bg-accent/5 border-accent/10",

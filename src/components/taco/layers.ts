@@ -1,9 +1,3 @@
-/**
- * taco/layers.ts — The five layers of the taco and the maths that reveals them.
- *
- * The taco station (ciudad/stations/StationTaco) and its scan read these, so
- * the ingredients, their copy and their thresholds live in exactly one place.
- */
 import type { CSSProperties } from "react";
 
 export interface TacoLayer {
@@ -11,7 +5,7 @@ export interface TacoLayer {
   name: string;
   subtitle: string;
   description: string;
-  /** scroll progress (0–1) at which the layer starts to appear */
+  /** Scroll progress (0–1) at which it starts to appear. */
   threshold: number;
 }
 
@@ -58,38 +52,30 @@ export const TACO_LAYERS: readonly TacoLayer[] = [
   },
 ];
 
-/** Progress past which the taco counts as built and starts to glow. */
 export const TACO_COMPLETE_AT = 0.95;
 
-/** Each layer fades and settles over this much scroll past its threshold. */
 const REVEAL_SPAN = 0.15;
 
-/** 0 before the layer's threshold, 1 once it has fully arrived. */
 const reveal = (progress: number, threshold: number): number =>
   progress < threshold ? 0 : Math.min(1, (progress - threshold) / REVEAL_SPAN);
 
 export const layerOpacity = (progress: number, threshold: number): number =>
   reveal(progress, threshold);
 
-/** Pixels the layer still has to rise: 20 at first, 0 once settled. */
+/** px */
 export const layerTranslateY = (progress: number, threshold: number): number =>
   20 * (1 - reveal(progress, threshold));
 
-/** Inline style of one layer's group for a progress and its threshold. */
 export type LayerStyle = (progress: number, threshold: number) => CSSProperties;
 
-/** The plain reveal: each layer fades in as it rises its last 20 px. */
 export const fadeRise: LayerStyle = (progress, threshold) => ({
   opacity: layerOpacity(progress, threshold),
   transform: `translateY(${layerTranslateY(progress, threshold)}px)`,
 });
 
-/** The canvas TacoVisual was drawn on. */
 export const FULL_VIEW = "0 0 300 360";
-/** Just the drawing, shell to lime, for a frame that centres on the taco. */
 export const DRAWING_VIEW = "15 125 270 220";
 
-/** Index of the last layer whose threshold the progress has reached. */
 export const activeLayerIndex = (progress: number): number =>
   TACO_LAYERS.reduce(
     (acc, layer, i) => (progress >= layer.threshold ? i : acc),

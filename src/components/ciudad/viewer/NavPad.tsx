@@ -6,20 +6,12 @@ import { MoveButton } from "./MoveButton";
 import { ScreenLink } from "./ScreenLink";
 import { BUTTON } from "./controls";
 
-/**
- * Every move of the camera in one place, laid out as they go: the arrows
- * move over the city the way the camera looks, the corners above turn it, the
- * ones below raise and lower it, the compass in the middle leads back, and
- * the column on the right zooms, over the way in and out of the whole window.
- * A tap is a step; held, it keeps going.
- */
 export const NavPad = ({
   opening,
   full,
   className,
 }: {
   opening?: Opening;
-  /** On /visor, where the corner leads back to the page. */
   full?: boolean;
   className?: string;
 }) => (

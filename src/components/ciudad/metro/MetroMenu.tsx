@@ -4,29 +4,9 @@ import { HERO_ID, STATIONS } from "../copy";
 import { PICTOGRAMS } from "./pictograms";
 import { useMetroRide } from "./useMetroRide";
 
-/*
- * The stops are equal columns, so the first is centred a sixteenth of the way
- * in and the last a sixteenth from the end: the rail runs between the two.
- */
 const RAIL =
   "pointer-events-none absolute inset-x-[6.25%] top-7 h-[3px] -translate-y-1/2 rounded-full bg-accent/20";
 
-/**
- * The page's menu: the eight stations as a metro line, always on top.
- *
- * Each stop is a link to its section, with a pictogram and a name, in Mexico
- * City's manner. The line fills behind a train that rides with the scroll
- * (useMetroRide); the stop the page is in is lit. With a pointer or the
- * keyboard on a stop, a hint under the bar says what is there.
- *
- * Below md the line is wider than the screen: it slides under the thumb, and
- * follows the page by itself when the stop changes. From lg the name leads
- * back to the top: it gets on at the first stop, once the hero's own is off
- * the screen, and until then the line has its place.
- *
- * Server-rendered whole. Without JavaScript the links work, with no train
- * moving and no stop lit.
- */
 export const MetroMenu = ({
   firstName,
   lastName,
@@ -38,9 +18,6 @@ export const MetroMenu = ({
   const trackRef = useRef<HTMLDivElement>(null);
   const stop = useMetroRide(trackRef);
 
-  // Brings the stop to the middle of the strip; where the whole line fits
-  // there is nothing to scroll and this does nothing. The observer calls once
-  // on its own, and again when a phone is turned.
   useEffect(() => {
     const strip = stripRef.current;
     const here = strip?.querySelectorAll("li")[Math.max(0, stop)];
@@ -55,8 +32,7 @@ export const MetroMenu = ({
     return () => centre.disconnect();
   }, [stop]);
 
-  // A hint hangs over the page, so it can be sent away: with Escape, or by
-  // taking the stop. The next stop pointed at or focused brings hints back.
+  // WCAG 1.4.13: a hint can be dismissed.
   const [hushed, setHushed] = useState(false);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -142,8 +118,7 @@ export const MetroMenu = ({
                     </span>
                     <span>{station.label}</span>
                   </a>
-                  {/* The link's description, so hidden from the reading
-                      order: it would be heard twice. */}
+                  {/* Already read as the link's description. */}
                   <span
                     id={`metro-${station.id}`}
                     aria-hidden="true"

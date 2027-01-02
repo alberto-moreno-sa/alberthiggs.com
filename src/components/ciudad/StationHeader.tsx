@@ -2,12 +2,6 @@ import { cn } from "~/lib/cn";
 import type { Station } from "./copy";
 import { PLATE } from "./stations/panel";
 
-/**
- * "Station 0n / 0N · Label" and the title. Outside the text column on
- * purpose, so from lg the title can scale with the viewport (46 px at 1280,
- * 52 at 1440, 72 at 2000) and a wide screen does not read as small print.
- * Below lg it sits on a plate cut like the card under it (PLATE).
- */
 export const StationHeader = ({
   station,
   total,

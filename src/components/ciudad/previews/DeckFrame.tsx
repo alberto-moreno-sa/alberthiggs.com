@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { cn } from "~/lib/cn";
 import { CORNERS } from "../stations/panel";
 
-/** The line along the top of a frame: what it is, and whose. */
 export const FrameLabel = ({
   label,
   name,
@@ -16,10 +15,6 @@ export const FrameLabel = ({
   </p>
 );
 
-/**
- * From `deck` up: a frame over the city, beside a card and joined to it by a
- * line as long as the gap between the two (`--deck-gap`).
- */
 export const DeckFrame = ({
   className,
   children,

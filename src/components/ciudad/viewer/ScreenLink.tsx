@@ -4,21 +4,13 @@ import { VIEWER_STATION_ID } from "../copy";
 import { Glyph } from "./Glyph";
 import { carryView } from "./carry";
 
-/**
- * Between the page's frame and /visor, where the city fills the window. It
- * never takes the screen from the browser: the visitor's tabs stay where they
- * are. Going there keeps what the frame was looking at, so it is the same
- * picture getting larger; coming back, the frame opens as it always does.
- */
 export const ScreenLink = ({
   full = false,
   className,
   children,
 }: {
-  /** Already on /visor: this is the way back. */
   full?: boolean;
   className?: string;
-  /** What it says; without it, its pictogram. */
   children?: ReactNode;
 }) => {
   const label = full ? "Back to the page" : "Open full screen";
@@ -33,7 +25,7 @@ export const ScreenLink = ({
     <Link
       to="/visor"
       onClick={(e: MouseEvent) => {
-        // In another tab there is nobody to hand the view to.
+        // Not when it opens in a new tab.
         if (!(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) carryView();
       }}
       {...named}

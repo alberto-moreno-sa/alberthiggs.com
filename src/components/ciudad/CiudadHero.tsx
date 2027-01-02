@@ -35,24 +35,6 @@ import { BAND, CONTAINER, HUD_PLATE } from "./stations/panel";
 
 const route = getRouteApi("/");
 
-/**
- * "La ciudad medida" — the home.
- *
- * Layered: a fixed stage behind everything (Stage: the canvas, a still, or
- * nothing, with the legibility veil and the landmark labels), the HUD, then
- * the scrolling copy on top, centred in a 100rem container (CONTAINER in
- * stations/panel.ts), and over it all the menu (MetroMenu). The copy and the coordinates card are server-rendered;
- * the canvas mounts on the client only when motion is allowed and WebGL
- * exists (useStageMode), and the card fades out once the first tile has
- * painted. Where the canvas cannot mount, or the stage is lost, a still of
- * the same view takes its place and the card goes with it: the picture is
- * the background then.
- *
- * Every word about Alberto comes from the route loader (the CMS, or the
- * snapshot), dealt out to the stations by `stationContent`; the taco's layers
- * come from `components/taco`. Station 05, Visor, holds the city itself in a
- * frame that opens the veil (VEIL_ID) and takes the camera.
- */
 export const CiudadHero = () => {
   const data = route.useLoaderData();
   const { personal } = data;
@@ -70,9 +52,7 @@ export const CiudadHero = () => {
 
   const showCard = live ? !load.ready : !still;
 
-  // Once faded, the card goes `visibility: hidden` rather than unmounting: it
-  // leaves the accessibility tree either way, but keeps its box, so the copy
-  // stacked above it on narrow screens does not jump when the city paints.
+  // Hidden, not unmounted, so the copy above it doesn't jump.
   const [cardHidden, setCardHidden] = useState(false);
   useEffect(() => {
     if (showCard) {
@@ -83,16 +63,11 @@ export const CiudadHero = () => {
     return () => clearTimeout(t);
   }, [showCard]);
 
-  // Leaving the route forgets everything, including a lost-stage verdict, so
-  // the next visit gets a fresh attempt.
   useEffect(() => () => ciudadStore.resetAll(), []);
 
   return (
     <div className="ciudad relative min-h-screen bg-[#05070a] text-text-primary">
-      {/* Here and not in the route's head: the Worker writes its own inline
-          scripts at the top of <head> (server.ts), and React, hydrating,
-          takes the first of them for this one and leaves this one behind on
-          every visit to another page. */}
+      {/* Not in the route's head: server.ts writes inline scripts there and hydration would mismatch this one. */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(profilePage(personal)) }}
@@ -105,28 +80,19 @@ export const CiudadHero = () => {
         <section
           id={HERO_ID}
           aria-labelledby="hero-name"
-          // The top padding clears the readout, which hangs over the copy
-          // until lg: three lines on a phone, five where they wrap, seven
-          // from sm up.
           className="flex min-h-screen items-center pb-24 pt-28 max-[23rem]:pt-36 sm:max-lg:pt-52 short:pb-4 short:pt-24"
         >
           <div className={CONTAINER}>
-            {/* Starts at the container's left edge, like the stations, so the
-              copy ends inside the opaque part of the stage veil. The grid is
-              as wide as the column plus the card's track, so in the fallback
-              the card sits next to the copy rather than at the far right. */}
             <div className="grid w-full max-w-[calc(var(--ciudad-column)_+_29rem)] grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
               <div
                 className={cn(BAND, "max-lg:py-8 lg:max-w-(--ciudad-column)")}
               >
                 <span className="section-label">// the measured city</span>
-                {/* From lg the name follows the height of the screen. */}
                 <h1
                   id="hero-name"
                   className="mt-4 font-mono text-5xl font-bold leading-[0.9] tracking-tight sm:text-7xl lg:text-[clamp(4.5rem,12.4vh,6rem)] 2xl:text-[clamp(4.5rem,13vh,8rem)] short:mt-3"
                 >
-                  {/* The space is for whoever reads the text and not the line
-                      break: a search engine would get one word. */}
+                  {/* The space keeps the two names apart for crawlers. */}
                   {`${firstName} `}
                   <br />
                   <span className="text-accent">{lastName}</span>
@@ -243,12 +209,6 @@ export const CiudadHero = () => {
         </footer>
       </main>
 
-      {/* The readout belongs to the hero: it hangs from the menu's bar and
-          leaves with the first screen, so nothing ever runs under it. On a
-          low screen its live half (the lines hidden from screen readers)
-          would cover the towers, so only the first three lines stay.
-          It comes after the copy in the document, so whoever reads it in
-          order meets the person before the figures. */}
       <Hud
         lines={HUD_LINES}
         still={still}

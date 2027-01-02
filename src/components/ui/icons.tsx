@@ -1,12 +1,3 @@
-/**
- * Inline icons shared across sections.
- *
- * These paths were pasted per use site — the GitHub mark alone appeared four
- * times, at ~700 characters each. Every icon here is decorative: each one sits
- * inside a link or button that already carries an accessible name, so they are
- * hidden from assistive tech rather than labelled twice.
- */
-
 type IconProps = { className?: string };
 
 const stroke = {
@@ -51,31 +42,5 @@ export const ArrowUpRightIcon = ({ className = "w-3 h-3" }: IconProps) => (
     {...stroke}
   >
     <path d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-  </svg>
-);
-
-export const ChevronLeftIcon = ({ className }: IconProps) => (
-  <svg
-    className={className}
-    viewBox="0 0 24 24"
-    strokeWidth={2}
-    aria-hidden="true"
-    focusable="false"
-    {...stroke}
-  >
-    <path d="M15.75 19.5 8.25 12l7.5-7.5" />
-  </svg>
-);
-
-export const ChevronRightIcon = ({ className }: IconProps) => (
-  <svg
-    className={className}
-    viewBox="0 0 24 24"
-    strokeWidth={2}
-    aria-hidden="true"
-    focusable="false"
-    {...stroke}
-  >
-    <path d="m8.25 4.5 7.5 7.5-7.5 7.5" />
   </svg>
 );

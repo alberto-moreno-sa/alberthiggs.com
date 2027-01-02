@@ -19,18 +19,9 @@ const VALID_CONTENT_TYPES = [
 ];
 
 const IMAGE_DEFAULTS: Record<string, { w: number; q: number }> = {
-  // Up to 640 CSS px beside its card, on a screen of two pixels to one.
   experience: { w: 1200, q: 80 },
-  project: { w: 760, q: 80 },
-  testimonial: { w: 80, q: 80 },
 };
 
-/**
- * Returns a 400 Response when the URL is not one we are willing to fetch.
- *
- * Under Remix this threw a Response, which the framework caught. A Start server
- * handler returns its Response instead, so the caller forwards this one.
- */
 const validateAssetUrl = (url: string): Response | undefined => {
   const parsed = new URL(url);
   if (
@@ -42,7 +33,6 @@ const validateAssetUrl = (url: string): Response | undefined => {
   return undefined;
 };
 
-/** Append Contentful Images API params for resize + WebP conversion */
 const optimizeImageUrl = (url: string, type: string): string => {
   const defaults = IMAGE_DEFAULTS[type];
   if (!defaults) return url;
@@ -63,14 +53,6 @@ const resolveImageUrl = (
     case "experience": {
       const match = data.experience.find((e) => slugify(e.company) === slug);
       return match?.imageUrl;
-    }
-    case "project": {
-      const match = data.projects.find((p) => p.slug === slug);
-      return match?.imageUrl;
-    }
-    case "testimonial": {
-      const match = data.testimonials.find((t) => slugify(t.name) === slug);
-      return match?.avatarUrl;
     }
     default:
       return undefined;

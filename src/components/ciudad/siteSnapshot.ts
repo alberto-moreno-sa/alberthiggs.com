@@ -1,16 +1,4 @@
-/**
- * ciudad/siteSnapshot.ts — The site's content, frozen.
- *
- * A copy of what Contentful returned on 2026-12-25, in the exact shape the
- * loader produces (`SiteData`, after the data boundary in
- * lib/contentful.ts). The home's loader serves live CMS data whenever the
- * Worker has credentials and falls back to this when it does not — a fresh
- * worktree without .dev.vars, a Contentful outage — so the page never
- * renders empty stations. Image fields are left out on purpose: the page
- * draws no CMS images.
- *
- * Regenerate rather than edit: it is content, not code.
- */
+/** Contentful content as of 2026-12-25, served when the CMS is unavailable. */
 import type { SiteData } from "~/lib/contentful";
 
 export const SITE_SNAPSHOT: SiteData = {
@@ -560,7 +548,6 @@ export const SITE_SNAPSHOT: SiteData = {
   skills: [
     {
       title: "Frontend & UI",
-      iconId: "code",
       skills: [
         "React",
         "Next.js",
@@ -578,7 +565,6 @@ export const SITE_SNAPSHOT: SiteData = {
     },
     {
       title: "Backend & APIs",
-      iconId: "server",
       skills: [
         "Node.js",
         "NestJS",
@@ -596,7 +582,6 @@ export const SITE_SNAPSHOT: SiteData = {
     },
     {
       title: "Cloud & DevOps",
-      iconId: "cloud",
       skills: [
         "AWS",
         "Docker",
@@ -612,7 +597,6 @@ export const SITE_SNAPSHOT: SiteData = {
     },
     {
       title: "Testing & Quality",
-      iconId: "shield",
       skills: [
         "React Testing Library",
         "Cypress",
@@ -626,7 +610,6 @@ export const SITE_SNAPSHOT: SiteData = {
     },
     {
       title: "Databases",
-      iconId: "database",
       skills: [
         "PostgreSQL",
         "MongoDB",
@@ -638,7 +621,6 @@ export const SITE_SNAPSHOT: SiteData = {
     },
     {
       title: "Leadership",
-      iconId: "team",
       skills: [
         "Technical Leadership",
         "Mentorship",

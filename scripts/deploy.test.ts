@@ -14,11 +14,6 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 const SCRIPT = resolve("scripts/deploy.mjs");
 
-/**
- * A repository whose first commit is the live release, and stand-ins for npm
- * and wrangler: `npm run build` writes the assets the commit's `assets.txt`
- * names, and each deploy logs which release's worker went up, with which files.
- */
 let repo: string;
 let bin: string;
 let log: string;
@@ -40,7 +35,6 @@ const release = (name: string, assets: string[]): string => {
   return git("rev-parse", "HEAD");
 };
 
-/** What CI has already done when the script starts: the new release, built. */
 const build = (): void => {
   execFileSync("npm", ["run", "build"], { cwd: repo, env: env() });
 };

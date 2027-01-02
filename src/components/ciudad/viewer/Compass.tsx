@@ -6,7 +6,6 @@ import {
 import type { Opening } from "../opening";
 import { BUTTON, openView } from "./controls";
 
-/** Which way is north from where the camera looks; pressed, it takes the camera back to where the viewer opened. */
 export const Compass = ({ opening }: { opening?: Opening }) => {
   const viewer = useViewer();
   const path = useFlightPath();

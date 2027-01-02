@@ -30,7 +30,7 @@ describe("layerOpacity / layerTranslateY", () => {
   it("brings it in over the next 15 % of scroll", () => {
     expect(layerOpacity(0.275, 0.2)).toBeCloseTo(0.5, 6);
     expect(layerTranslateY(0.275, 0.2)).toBeCloseTo(10, 6);
-    // 0.35 − 0.2 is not quite 0.15 in floating point.
+    // 0.35 - 0.2 !== 0.15 in floating point.
     expect(layerOpacity(0.35, 0.2)).toBeCloseTo(1, 9);
     expect(layerTranslateY(0.35, 0.2)).toBeCloseTo(0, 9);
     expect(layerOpacity(1, 0.2)).toBe(1);

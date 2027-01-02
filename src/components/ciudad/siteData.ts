@@ -1,11 +1,4 @@
-/**
- * ciudad/siteData.ts — The home's data: live CMS when possible, snapshot
- * otherwise.
- *
- * One client and one query for the whole page. The snapshot is the fallback
- * for a Worker without Contentful credentials (a fresh worktree
- * without .dev.vars) or a CMS outage; the warning names which one happened.
- */
+/** Live CMS data, or the snapshot when Contentful is unavailable. */
 import { createServerFn } from "@tanstack/react-start";
 import { env } from "cloudflare:workers";
 import { ContentfulClient, type SiteData } from "~/lib/contentful";

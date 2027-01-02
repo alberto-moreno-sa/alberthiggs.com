@@ -1,15 +1,8 @@
-/**
- * previews/sync.ts — github-cms-sync: the repositories are listed, some are
- * ticked and numbered in the CMS, and those, in that order, become the
- * projects of a site: this one. The names are real repositories and the last
- * line is what the program prints.
- */
 import { INK, accent, cable, label, margins, panel, ramp } from "./brush";
 import { magnified, type Draw } from "./scene";
 
 const LOOP = 12;
 
-/** As GitHub lists them; `order` is the number typed in the CMS. */
 const REPOSITORIES: readonly { name: string; order?: number }[] = [
   { name: "github-cms-sync", order: 4 },
   { name: "alberthiggs.com", order: 2 },
@@ -21,7 +14,6 @@ const REPOSITORIES: readonly { name: string; order?: number }[] = [
   { name: "PrototypeUE" },
 ];
 
-/** The projects, first to last. */
 const PROJECTS = [
   "CDMX LiDAR",
   "alberthiggs.com",
@@ -30,7 +22,6 @@ const PROJECTS = [
   "Go Service Kit",
 ] as const;
 
-/** When the project numbered `order` is ticked, connected and published. */
 const ticked = (u: number, order: number) =>
   ramp(u, 1.8 + order * 0.42, 2.05 + order * 0.42);
 const connected = (u: number, order: number) =>

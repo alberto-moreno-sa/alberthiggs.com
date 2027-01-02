@@ -1,11 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
-/**
- * Unit tests for the pure modules and the scripts only. Kept apart from vite.config.ts because that one boots the
- * Cloudflare Workers environment and the TanStack Start plugin, neither of
- * which has any business running under a test.
- */
+/** Apart from vite.config.ts, which boots the Workers environment. */
 export default defineConfig({
   resolve: {
     alias: { "~": fileURLToPath(new URL("./src", import.meta.url)) },

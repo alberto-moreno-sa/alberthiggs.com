@@ -4,10 +4,6 @@ import { trackPageView } from "~/lib/analytics";
 
 const GA_ID_PATTERN = /^(G|UA)-[A-Z0-9-]+$/i;
 
-/**
- * Deferred GA4 loader — injects gtag.js only after the page is idle,
- * avoiding render-blocking and improving Lighthouse performance scores.
- */
 export const GoogleAnalytics = ({
   gaTrackingId,
 }: {
@@ -19,7 +15,6 @@ export const GoogleAnalytics = ({
   const safeId =
     gaTrackingId && GA_ID_PATTERN.test(gaTrackingId) ? gaTrackingId : null;
 
-  // Load GA script after the page is idle
   useEffect(() => {
     if (!safeId || loaded) return;
 
@@ -30,7 +25,8 @@ export const GoogleAnalytics = ({
         window.dataLayer.push(arguments);
       };
       window.gtag("js", new Date());
-      window.gtag("config", safeId, { send_page_view: true });
+      // trackPageView sends them, the first one too.
+      window.gtag("config", safeId, { send_page_view: false });
 
       const script = document.createElement("script");
       script.src = `https://www.googletagmanager.com/gtag/js?id=${safeId}`;
@@ -47,13 +43,7 @@ export const GoogleAnalytics = ({
     }
   }, [safeId, loaded]);
 
-  // Track page views on navigation.
-  //
-  // `location.href` — not `pathname + search`. Under Remix, `search` was the
-  // raw query string; TanStack Router parses it into an object, so
-  // concatenating threw "Cannot convert object to primitive value" at render.
-  // TypeScript allows `string + object`, so only the browser caught it.
-  // `href` is documented as pathname + search + hash, which is what GA wants.
+  // `href`, not `pathname + search`: TanStack parses `search` into an object.
   useEffect(() => {
     if (safeId && loaded) {
       trackPageView(safeId, location.href);
